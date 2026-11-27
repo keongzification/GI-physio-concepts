@@ -1,44 +1,476 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-<meta charset="UTF-8">
-<title>Physiology Quest V3</title>
-<style>
-body{font-family:Arial,sans-serif;background:#f5f7fb;max-width:900px;margin:auto;padding:20px;}
-.card{background:white;border-radius:20px;padding:25px;box-shadow:0 2px 10px rgba(0,0,0,.12)}
-.progress{width:100%;height:18px;background:#ddd;border-radius:20px;overflow:hidden;margin-bottom:10px}
-.progress-fill{height:100%;background:#58cc02;transition:.4s}
-button{padding:12px 18px;border:none;border-radius:12px;cursor:pointer;margin-top:10px}
-.primary{background:#58cc02;color:white}.option{display:block;width:100%;padding:12px;margin-top:10px;border-radius:12px;border:1px solid #ccc;background:white;text-align:left}
-.green{background:#d4f8d4!important}.red{background:#ffd8d8!important}.center{text-align:center}
-.match-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}
-.match-card{padding:15px;border:2px solid #ccc;border-radius:12px;cursor:pointer;background:white;text-align:center;transition:.2s}
-.match-card.selected{background:#ffe8a3;border:3px solid #ffb300;transform:scale(1.08)}
-.match-card.correct{background:#d4f8d4;border:3px solid #58cc02}
-.match-card.wrong{background:#ffd8d8;border:3px solid red}
-input[type=text]{width:100%;padding:12px;border-radius:12px;border:1px solid #ccc}
-.flash-wrap{perspective:1000px}.flash-inner{position:relative;width:100%;min-height:250px;transition:transform .7s;transform-style:preserve-3d}.flash-inner.flipped{transform:rotateY(180deg)}
-.flash-front,.flash-back{position:absolute;width:100%;min-height:250px;backface-visibility:hidden;border-radius:20px;padding:25px;box-sizing:border-box}.flash-front{background:white}.flash-back{transform:rotateY(180deg)}
-.flash-back.correct{background:#d4f8d4}.flash-back.wrong{background:#ffd8d8}
-</style></head><body><div id="app"></div>
-<script>
-const TOTAL_STEPS=8; let step=0,attempts=0,selected=null,matches=0; const app=document.getElementById('app');
-function progressBar(){let p=(step/TOTAL_STEPS)*100; return `<p>Exercise ${step} of ${TOTAL_STEPS}</p><div class='progress'><div class='progress-fill' style='width:${p}%'></div></div>`;}
-function startPage(){app.innerHTML=`<div class='card'><h1>Unit 1: ENS Structure</h1><h3>Lesson 1: Location and Function of ENS</h3><button class='primary' onclick='nextStep()'>Start Lesson</button></div>`}
-function nextStep(){step++;attempts=0;render()}
-function render(){switch(step){case 1:exercise1();break;case 2:exercise2();break;case 3:exercise3();break;case 4:exercise4();break;case 5:flashCard('Name the ENS in the muscularis externa',['myenteric plexus','myenteric'],6);break;case 6:flashCard('Name the ENS in the submucosa',['submucosal plexus','submucosal'],7);break;case 7:flashCard('Primary activity in the GI tract regulated by the myenteric plexus',['motility'],8);break;case 8:flashCard('Primary activity in the GI tract regulated by the submucosal plexus',['secretion and local blood flow','local blood flow and secretion','secretion'],9);break;default:finish();}}
-function correctNext(){app.innerHTML=`${progressBar()}<div class='card green center'><h2>✅ Correct</h2></div>`; setTimeout(nextStep,900)}
-function exercise1(){app.innerHTML=`${progressBar()}<div class='card'><h2>Exercise 1</h2><p>The ENS is located in which layer of the wall of the GI tract? Select all that apply.</p><label><input type='checkbox' value='muc'> Mucosa</label><br><br><label><input type='checkbox' value='sub'> Submucosa</label><br><br><label><input type='checkbox' value='mus'> Muscularis externa</label><br><br><label><input type='checkbox' value='ser'> Serosa</label><br><br><button class='primary' onclick='checkEx1()'>Submit</button></div>`}
-function checkEx1(){let c=[...document.querySelectorAll('input:checked')].map(x=>x.value); let ok=c.length===2&&c.includes('sub')&&c.includes('mus'); if(ok)correctNext(); else{attempts++; if(attempts==1){document.querySelector('.card').classList.add('red'); setTimeout(exercise1,1000)} else {app.innerHTML=`${progressBar()}<div class='card red'><h2>Answer</h2><ul><li>Submucosa</li><li>Muscularis externa</li></ul><button class='primary' onclick='nextStep()'>Continue</button></div>`}}}
-function exercise2(){selected=null;matches=0; app.innerHTML=`${progressBar()}<div class='card'><h2>Exercise 2</h2><p>The ENS can be divided into two: myenteric plexus and submucosal plexus.</p><p>Match the plexus to the correct location.</p><div class='match-grid'><div id='myenteric' class='match-card' onclick="pickLeft(this,'myenteric')">Myenteric plexus</div><div class='match-card' onclick="matchLocation(this,'submucosa')">Submucosa</div><div id='submucosal' class='match-card' onclick="pickLeft(this,'submucosal')">Submucosal plexus</div><div class='match-card' onclick="matchLocation(this,'muscularis')">Muscularis externa</div></div></div>`}
-function pickLeft(card,val){document.querySelectorAll('.match-card').forEach(c=>c.classList.remove('selected')); card.classList.add('selected'); selected=val;}
-function matchLocation(card,target){if(!selected)return; let ok=(selected==='myenteric'&&target==='muscularis')||(selected==='submucosal'&&target==='submucosa'); let left=document.getElementById(selected); if(ok){left.classList.remove('selected'); left.classList.add('correct'); card.classList.add('correct'); matches++; selected=null; if(matches===2)setTimeout(correctNext,700);} else {left.classList.add('wrong'); card.classList.add('wrong'); attempts++; setTimeout(()=>{if(attempts===1)exercise2(); else nextStep();},900)}}
-function exercise3(){selected=null;matches=0; app.innerHTML=`${progressBar()}<div class='card'><h2>Exercise 3</h2><p>Each plexus regulates a certain activity of the GI tract. Match the plexus to the primary activity that they regulate.</p><div class='match-grid'><div id='myenteric' class='match-card' onclick="pickLeft(this,'myenteric')">Myenteric plexus</div><div class='match-card' onclick="matchFunction(this,'secretion')">Secretion and local blood flow</div><div id='submucosal' class='match-card' onclick="pickLeft(this,'submucosal')">Submucosal plexus</div><div class='match-card' onclick="matchFunction(this,'motility')">Motility</div></div></div>`}
-function matchFunction(card,val){if(!selected)return; let ok=(selected==='myenteric'&&val==='motility')||(selected==='submucosal'&&val==='secretion'); let left=document.getElementById(selected); if(ok){left.classList.remove('selected'); left.classList.add('correct'); card.classList.add('correct'); matches++; selected=null; if(matches===2){app.innerHTML=`${progressBar()}<div class='card green'><h2>✅ Correct</h2><h3>Useful mnemonic</h3><p><b>M</b>yenteric → <b>M</b>otility</p><p><b>S</b>ubmucosal → <b>S</b>ecretion (and local blood flow)</p><button class='primary' onclick='nextStep()'>Continue</button></div>`}} else {left.classList.add('wrong'); card.classList.add('wrong'); attempts++; setTimeout(()=>{if(attempts===1)exercise3(); else nextStep();},900)}}
-function exercise4(){app.innerHTML=`${progressBar()}<div class='card'><h2>Exercise 4</h2><p>Hirschsprung disease also known as congenital aganglionic megacolon.</p><p>Aganglionic means absence of ganglion cells in the large intestine (colon).</p><p>What is expected to happen?</p><button class='option' onclick='hirsch(true)'>Reduced colonic motility causing constipation</button><button class='option' onclick='hirsch(false)'>Increased colonic motility causing diarrhea</button></div>`}
-function hirsch(correct){if(correct)correctNext(); else {attempts++; if(attempts===1){document.querySelector('.card').classList.add('red'); setTimeout(exercise4,1000)} else nextStep();}}
-function flashCard(question,answers,nextPos){attempts=0; app.innerHTML=`${progressBar()}<div class='flash-wrap'><div class='flash-inner' id='flash'><div class='flash-front card'><h2>Quick Recall</h2><p>${question}</p><input id='flashInput' type='text'><button class='primary' onclick='submitFlash(${JSON.stringify(answers)},${nextPos})'>Submit</button></div><div class='flash-back card' id='backCard'></div></div></div>`}
-function submitFlash(answers,nextPos){const flash=document.getElementById('flash'); const back=document.getElementById('backCard'); const ans=document.getElementById('flashInput').value.trim().toLowerCase(); if(answers.includes(ans)){back.className='flash-back card correct'; back.innerHTML=`<h2>✅ Correct</h2><p>${answers[0]}</p><button class='primary' onclick='step=${nextPos};render()'>Next Card</button>`; flash.classList.add('flipped');} else {attempts++; if(attempts===1){back.className='flash-back card wrong'; back.innerHTML='<h2>❌ Wrong</h2><p>Try again.</p>'; flash.classList.add('flipped'); setTimeout(()=>{flash.classList.remove('flipped'); document.getElementById("flashInput").focus();},1500);} else {back.className='flash-back card wrong'; back.innerHTML=`<h2>❌ Wrong</h2><p>Correct answer:</p><h3>${answers[0]}</h3><button class='primary' onclick='step=${nextPos};render()'>Next Card</button>`; flash.classList.add('flipped');}}}
-function finish(){app.innerHTML=`<div class='card green center'><h1>🏆 Lesson Complete</h1><p>You have mastered the basic structure and function of the ENS.</p></div>`}
-startPage();
-</script></body></html>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Physiology Quest V3</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f5f7fb;
+      max-width: 900px;
+      margin: auto;
+      padding: 20px;
+    }
+    .card {
+      background: white;
+      border-radius: 20px;
+      padding: 25px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
+    }
+    .progress {
+      width: 100%;
+      height: 18px;
+      background: #ddd;
+      border-radius: 20px;
+      overflow: hidden;
+      margin-bottom: 10px;
+    }
+    .progress-fill {
+      height: 100%;
+      background: #58cc02;
+      transition: 0.4s;
+    }
+    button {
+      padding: 12px 18px;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      margin-top: 10px;
+      font-weight: 600;
+    }
+    .primary { background: #58cc02; color: white; }
+    .option {
+      display: block;
+      width: 100%;
+      padding: 12px;
+      margin-top: 10px;
+      border-radius: 12px;
+      border: 1px solid #ccc;
+      background: white;
+      text-align: left;
+    }
+    .center { text-align: center; }
+    .submit-bar {
+      width: 100%;
+      display: block;
+      text-align: center;
+    }
+
+    .match-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 20px;
+    }
+    .match-card {
+      padding: 15px;
+      border: 2px solid #ccc;
+      border-radius: 12px;
+      cursor: pointer;
+      background: white;
+      text-align: center;
+      transition: 0.2s;
+      user-select: none;
+    }
+    .match-card.selected {
+      background: #ffe8a3;
+      border: 3px solid #ffb300;
+      transform: scale(1.03);
+    }
+    .match-card.correct {
+      background: #d4f8d4;
+      border: 3px solid #58cc02;
+      cursor: default;
+    }
+    .match-card.wrong {
+      background: #ffd8d8;
+      border: 3px solid red;
+    }
+
+    input[type="text"] {
+      width: 100%;
+      padding: 12px;
+      border-radius: 12px;
+      border: 1px solid #ccc;
+      margin-top: 8px;
+      box-sizing: border-box;
+    }
+
+    .feedback {
+      display: none;
+      margin-top: 16px;
+      border-radius: 14px;
+      padding: 16px;
+      box-shadow: 0 2px 8px rgba(0,0,0,.08);
+    }
+    .feedback.correct {
+      display: block;
+      background: #d4f8d4;
+      border: 1px solid #58cc02;
+    }
+    .feedback.wrong {
+      display: block;
+      background: #ffd8d8;
+      border: 1px solid #e74c3c;
+    }
+    .feedback h3 {
+      margin: 0 0 8px;
+    }
+    .feedback p, .feedback ul {
+      margin: 6px 0;
+    }
+  </style>
+</head>
+<body>
+  <div id="app"></div>
+
+  <script>
+    const TOTAL_STEPS = 8;
+    let step = 0;
+    let attempts = 0;
+    let selected = null;
+    let matches = 0;
+    let interactionLocked = false;
+    let pendingAction = null;
+    let currentFlashAnswers = [];
+
+    const app = document.getElementById("app");
+
+    function progressBar() {
+      const p = (step / TOTAL_STEPS) * 100;
+      return `
+        <p>${step} of ${TOTAL_STEPS}</p>
+        <div class="progress">
+          <div class="progress-fill" style="width:${p}%"></div>
+        </div>
+      `;
+    }
+
+    function renderWithFeedback(contentHtml) {
+      app.innerHTML = `
+        ${progressBar()}
+        <div class="card">${contentHtml}</div>
+        <div id="feedback" class="feedback"></div>
+      `;
+    }
+
+    function showFeedback(type, title, messageHtml, buttonText, actionFn) {
+      const box = document.getElementById("feedback");
+      if (!box) return;
+
+      pendingAction = actionFn;
+      box.className = `feedback ${type}`;
+      box.innerHTML = `
+        <h3>${title}</h3>
+        <div>${messageHtml}</div>
+        <button class="primary" onclick="runFeedbackAction()">${buttonText}</button>
+      `;
+      box.scrollIntoView({ behavior: "smooth", block: "end" });
+    }
+
+    function runFeedbackAction() {
+      if (typeof pendingAction === "function") {
+        const fn = pendingAction;
+        pendingAction = null;
+        fn();
+      }
+    }
+
+    function startPage() {
+      app.innerHTML = `
+        <div class="card center">
+          <h1>Unit 1: ENS Structure</h1>
+          <h3>Lesson 1: Location and Function of ENS</h3>
+          <button class="primary" onclick="nextStep()">Start Lesson</button>
+        </div>
+      `;
+    }
+
+    function nextStep() {
+      step++;
+      attempts = 0;
+      selected = null;
+      matches = 0;
+      interactionLocked = false;
+      render();
+    }
+
+    function render() {
+      switch (step) {
+        case 1: exercise1(); break;
+        case 2: exercise2(); break;
+        case 3: exercise3(); break;
+        case 4: exercise4(); break;
+        case 5: flashCard("Name the ENS in the muscularis externa", ["myenteric plexus", "myenteric"]); break;
+        case 6: flashCard("Name the ENS in the submucosa", ["submucosal plexus", "submucosal"]); break;
+        case 7: flashCard("Primary activity in the GI tract regulated by the myenteric plexus", ["motility"]); break;
+        case 8: flashCard("Primary activity in the GI tract regulated by the submucosal plexus", ["secretion and local blood flow", "local blood flow and secretion", "secretion"]); break;
+        default: finish();
+      }
+    }
+
+    // ---------------- Check 1 ----------------
+    function exercise1() {
+      renderWithFeedback(`
+        <h2>Check 1</h2>
+        <p>The ENS is located in which layer of the wall of the GI tract? Select all that apply.</p>
+
+        <label><input type="checkbox" value="muc"> Mucosa</label><br><br>
+        <label><input type="checkbox" value="sub"> Submucosa</label><br><br>
+        <label><input type="checkbox" value="mus"> Muscularis externa</label><br><br>
+        <label><input type="checkbox" value="ser"> Serosa</label><br><br>
+
+        <button class="primary submit-bar" onclick="checkEx1()">Submit</button>
+      `);
+    }
+
+    function checkEx1() {
+      const c = [...document.querySelectorAll("input[type='checkbox']:checked")].map(x => x.value);
+      const ok = c.length === 2 && c.includes("sub") && c.includes("mus");
+
+      if (ok) {
+        showFeedback("correct", "✅ Correct", "<p>Great job.</p>", "Continue", () => nextStep());
+      } else {
+        attempts++;
+        if (attempts === 1) {
+          showFeedback("wrong", "❌ Not quite", "<p>That is not correct yet.</p>", "Try again", () => exercise1());
+        } else {
+          showFeedback(
+            "wrong",
+            "❌ Not quite",
+            "<p>Correct answers:</p><ul><li>Submucosa</li><li>Muscularis externa</li></ul>",
+            "Continue",
+            () => nextStep()
+          );
+        }
+      }
+    }
+
+    // ---------------- Check 2 ----------------
+    function exercise2() {
+      selected = null;
+      matches = 0;
+      interactionLocked = false;
+
+      renderWithFeedback(`
+        <h2>Check 2</h2>
+        <p>The ENS can be divided into two: myenteric plexus and submucosal plexus.</p>
+        <p>Match the plexus to the correct location.</p>
+
+        <div class="match-grid">
+          <div id="myenteric" class="match-card" data-side="left" onclick="pickLeft(this,'myenteric')">Myenteric plexus</div>
+          <div class="match-card" onclick="matchLocation(this,'submucosa')">Submucosa</div>
+
+          <div id="submucosal" class="match-card" data-side="left" onclick="pickLeft(this,'submucosal')">Submucosal plexus</div>
+          <div class="match-card" onclick="matchLocation(this,'muscularis')">Muscularis externa</div>
+        </div>
+      `);
+    }
+
+    function pickLeft(card, val) {
+      if (interactionLocked || card.classList.contains("correct")) return;
+      document.querySelectorAll(".match-card[data-side='left']").forEach(c => c.classList.remove("selected"));
+      card.classList.add("selected");
+      selected = val;
+    }
+
+    function matchLocation(card, target) {
+      if (interactionLocked || !selected || card.classList.contains("correct")) return;
+
+      const ok =
+        (selected === "myenteric" && target === "muscularis") ||
+        (selected === "submucosal" && target === "submucosa");
+
+      const left = document.getElementById(selected);
+
+      if (ok) {
+        left.classList.remove("selected");
+        left.classList.add("correct");
+        card.classList.add("correct");
+        selected = null;
+        matches++;
+
+        if (matches === 2) {
+          interactionLocked = true;
+          showFeedback("correct", "✅ Correct", "<p>Excellent matching.</p>", "Continue", () => nextStep());
+        }
+      } else {
+        left.classList.add("wrong");
+        card.classList.add("wrong");
+        interactionLocked = true;
+        attempts++;
+
+        if (attempts === 1) {
+          showFeedback("wrong", "❌ Not quite", "<p>That pair is incorrect.</p>", "Try again", () => exercise2());
+        } else {
+          showFeedback(
+            "wrong",
+            "❌ Not quite",
+            "<p>Correct matches:</p><ul><li>Myenteric plexus → Muscularis externa</li><li>Submucosal plexus → Submucosa</li></ul>",
+            "Continue",
+            () => nextStep()
+          );
+        }
+      }
+    }
+
+    // ---------------- Check 3 ----------------
+    function exercise3() {
+      selected = null;
+      matches = 0;
+      interactionLocked = false;
+
+      renderWithFeedback(`
+        <h2>Check 3</h2>
+        <p>Each plexus regulates a certain activity of the GI tract. Match the plexus to the primary activity they regulate.</p>
+
+        <div class="match-grid">
+          <div id="myenteric" class="match-card" data-side="left" onclick="pickLeft(this,'myenteric')">Myenteric plexus</div>
+          <div class="match-card" onclick="matchFunction(this,'secretion')">Secretion and local blood flow</div>
+
+          <div id="submucosal" class="match-card" data-side="left" onclick="pickLeft(this,'submucosal')">Submucosal plexus</div>
+          <div class="match-card" onclick="matchFunction(this,'motility')">Motility</div>
+        </div>
+      `);
+    }
+
+    function matchFunction(card, val) {
+      if (interactionLocked || !selected || card.classList.contains("correct")) return;
+
+      const ok =
+        (selected === "myenteric" && val === "motility") ||
+        (selected === "submucosal" && val === "secretion");
+
+      const left = document.getElementById(selected);
+
+      if (ok) {
+        left.classList.remove("selected");
+        left.classList.add("correct");
+        card.classList.add("correct");
+        selected = null;
+        matches++;
+
+        if (matches === 2) {
+          interactionLocked = true;
+          showFeedback(
+            "correct",
+            "✅ Correct",
+            "<p><b>Useful mnemonic:</b><br><b>M</b>yenteric → <b>M</b>otility<br><b>S</b>ubmucosal → <b>S</b>ecretion (and local blood flow)</p>",
+            "Continue",
+            () => nextStep()
+          );
+        }
+      } else {
+        left.classList.add("wrong");
+        card.classList.add("wrong");
+        interactionLocked = true;
+        attempts++;
+
+        if (attempts === 1) {
+          showFeedback("wrong", "❌ Not quite", "<p>That pair is incorrect.</p>", "Try again", () => exercise3());
+        } else {
+          showFeedback(
+            "wrong",
+            "❌ Not quite",
+            "<p>Correct matches:</p><ul><li>Myenteric plexus → Motility</li><li>Submucosal plexus → Secretion and local blood flow</li></ul>",
+            "Continue",
+            () => nextStep()
+          );
+        }
+      }
+    }
+
+    // ---------------- Check 4 ----------------
+    function exercise4() {
+      renderWithFeedback(`
+        <h2>Check 4</h2>
+        <p>Hirschsprung disease is also known as congenital aganglionic megacolon.</p>
+        <p>Aganglionic means absence of ganglion cells in the large intestine (colon).</p>
+        <p>What is expected to happen?</p>
+
+        <button class="option" onclick="hirsch(true)">Reduced colonic motility causing constipation</button>
+        <button class="option" onclick="hirsch(false)">Increased colonic motility causing diarrhea</button>
+      `);
+    }
+
+    function hirsch(correct) {
+      if (correct) {
+        showFeedback("correct", "✅ Correct", "<p>Exactly.</p>", "Continue", () => nextStep());
+      } else {
+        attempts++;
+        if (attempts === 1) {
+          showFeedback("wrong", "❌ Not quite", "<p>That is not correct yet.</p>", "Try again", () => exercise4());
+        } else {
+          showFeedback(
+            "wrong",
+            "❌ Not quite",
+            "<p>Expected finding: <b>Reduced colonic motility causing constipation</b>.</p>",
+            "Continue",
+            () => nextStep()
+          );
+        }
+      }
+    }
+
+    // ---------------- Checks 5-8 (Flash recall) ----------------
+    function normalize(text) {
+      return text
+        .toLowerCase()
+        .replace(/[^\w\s]/g, "")
+        .replace(/\s+/g, " ")
+        .trim();
+    }
+
+    function flashCard(question, answers) {
+      currentFlashAnswers = answers;
+
+      renderWithFeedback(`
+        <h2>Check ${step}</h2>
+        <p><b>Quick Recall</b></p>
+        <p>${question}</p>
+        <input id="flashInput" type="text" />
+        <button class="primary submit-bar" onclick="submitFlash()">Submit</button>
+      `);
+
+      const input = document.getElementById("flashInput");
+      if (input) input.focus();
+    }
+
+    function submitFlash() {
+      const input = document.getElementById("flashInput");
+      const ans = normalize(input.value);
+      const accepted = currentFlashAnswers.map(normalize);
+
+      if (accepted.includes(ans)) {
+        showFeedback("correct", "✅ Correct", `<p>${currentFlashAnswers[0]}</p>`, "Continue", () => nextStep());
+      } else {
+        attempts++;
+        if (attempts === 1) {
+          showFeedback("wrong", "❌ Not quite", "<p>Try again.</p>", "Try again", () => render());
+        } else {
+          showFeedback(
+            "wrong",
+            "❌ Not quite",
+            `<p>Correct answer: <b>${currentFlashAnswers[0]}</b></p>`,
+            "Continue",
+            () => nextStep()
+          );
+        }
+      }
+    }
+
+    function finish() {
+      app.innerHTML = `
+        <div class="card center">
+          <h1>🏆 Lesson Complete</h1>
+          <p>You have mastered the basic structure and function of the ENS.</p>
+          <button class="primary" onclick="step=0;attempts=0;startPage()">Back to Start</button>
+        </div>
+      `;
+    }
+
+    startPage();
+  </script>
+</body>
+</html>
