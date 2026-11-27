@@ -367,11 +367,16 @@
       return true;
     }
     function progressHTML(){
-      const total = lessonTotalProgress(currentLesson);
-      const curr = currentProgress();
-      const pct = Math.min(100,(curr/total)*100);
-      return `<p class="progress-text">${curr} of ${total}</p><div class="progress"><div class="progress-fill' style='width:${pct}%'></div></div>`.replace("class='progress-fill'","class='progress-fill'");
-    }
+  const total = lessonTotalProgress(currentLesson);
+  const curr = currentProgress();
+  const pct = Math.min(100,(curr/total)*100);
+  return `
+    <p class="progress-text">${curr} of ${total}</p>
+    <div class="progress">
+      <div class="progress-fill" style="width:${pct}%"></div>
+    </div>
+  `;
+}
 
     function renderLayout(mainHtml, extraHtml=""){
       app.innerHTML = `
