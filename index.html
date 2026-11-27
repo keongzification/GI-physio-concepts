@@ -32,7 +32,7 @@
       cursor:pointer;font-weight:700;font-size:20px;color:#1f3c5b;text-align:center;
     }
 
-    .content{flex:1;max-width:1050px;margin:0 auto;padding:20px;width:100%;}
+    .content{flex:1;max-width:1100px;margin:0 auto;padding:20px;width:100%;}
     .progress-text{margin:0 0 8px;font-size:18px;color:#2c3e50;}
     .progress{width:100%;height:18px;background:#ddd;border-radius:20px;overflow:hidden;margin-bottom:14px;}
     .progress-fill{height:100%;background:var(--green);transition:.35s;}
@@ -84,8 +84,8 @@
     .unit-node{
       width:140px;height:140px;border-radius:50%;display:flex;align-items:center;justify-content:center;
       font-size:28px;font-weight:800;color:#fff;margin:0 auto 30px;box-shadow:0 4px 12px rgba(0,0,0,.15);
+      background:#2f80ed;
     }
-    .unit-active{background:#2f80ed;}
     .lesson-row{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin-bottom:26px;}
     .lesson-node{
       width:120px;height:120px;border-radius:50%;border:none;cursor:pointer;
@@ -93,7 +93,6 @@
       font-size:20px;font-weight:700;color:#fff;background:#58cc02;box-shadow:0 4px 10px rgba(0,0,0,.12);
     }
     .lesson-node small{font-size:14px;color:#f6fff0;}
-    .lesson-node.locked{background:#c6cbd3;color:#666;cursor:not-allowed;}
     .unit-lock-row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:8px;}
     .unit-lock-chip{
       background:#d2d7df;color:#5a616d;border-radius:999px;padding:10px 16px;font-size:18px;font-weight:700;
@@ -115,27 +114,30 @@
     }
 
     .flash-wrap{perspective:1000px;}
-    .flash-inner{position:relative;width:100%;min-height:340px;transition:transform .7s;transform-style:preserve-3d;}
+    .flash-inner{position:relative;width:100%;min-height:320px;transition:transform .7s;transform-style:preserve-3d;}
     .flash-inner.flipped{transform:rotateY(180deg);}
     .flash-front,.flash-back{
-      position:absolute;width:100%;min-height:340px;backface-visibility:hidden;border-radius:20px;padding:25px;
+      position:absolute;width:100%;min-height:320px;backface-visibility:hidden;border-radius:20px;padding:25px;
       box-sizing:border-box;box-shadow:0 2px 10px rgba(0,0,0,.12);background:#fff;
     }
     .flash-back{transform:rotateY(180deg);}
     .flash-back.correct{background:#d4f8d4;border:1px solid var(--green);}
     .flash-back.wrong{background:#ffd8d8;border:1px solid var(--red);}
-    /* Quick Fire font same as Fact/Check title */
     .flash-title{font-size:18px;color:#000;margin:0 0 12px;}
     .flash-front p,.flash-back p,.flash-front input[type=text]{font-size:18px;color:var(--darkBlue);}
 
+    /* Lesson 3 pathway */
     .path-wrap{display:grid;grid-template-columns:1.35fr 1fr;gap:18px;align-items:start;}
     .path-board{
-      position:relative;height:620px;border:2px dashed #d0d9e4;border-radius:14px;background:#fcfeff;
+      position:relative;height:640px;border:2px dashed #d0d9e4;border-radius:14px;background:#fcfeff;
       overflow:hidden;padding:8px;
     }
-    .path-board svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;}
+    .path-board svg{
+      position:absolute;inset:0;width:100%;height:100%;
+      z-index:5;pointer-events:none;
+    }
     .path-slot{
-      position:absolute;min-width:210px;min-height:52px;padding:8px 12px;
+      position:absolute;min-width:250px;min-height:52px;padding:8px 12px;
       border:2px dashed #556b82;border-radius:12px;background:#fff;
       display:flex;align-items:center;justify-content:center;text-align:center;cursor:pointer;
       z-index:2;font-size:20px;color:#163a5f;
@@ -147,7 +149,6 @@
       border:2px solid #000;border-radius:12px;background:#fff;display:flex;align-items:center;justify-content:center;
       font-size:30px;font-weight:700;color:#000;z-index:2;
     }
-
     .path-right{border:2px solid #d6dee8;border-radius:14px;padding:12px;background:#fff;}
     .token{
       border:2px solid #b7c5d5;border-radius:12px;padding:12px;margin:8px 0;background:#fff;
@@ -157,6 +158,45 @@
     .token.used{opacity:.45;cursor:not-allowed;}
     .path-controls{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;}
     .path-controls button{font-size:20px;}
+
+    /* Lesson 4 Check 1 chips */
+    .row{
+      border:2px solid #e2e8f0;border-radius:14px;padding:14px;margin:12px 0;background:#fbfdff;
+    }
+    .row-title{font-size:22px;font-weight:700;color:#000;margin-bottom:10px;}
+    .chip-grid{display:flex;flex-wrap:wrap;gap:10px;}
+    .chip-grid input[type="checkbox"]{position:absolute;opacity:0;pointer-events:none;}
+    .chip{
+      display:inline-flex;align-items:center;justify-content:center;border:2px solid #b7c5d5;border-radius:999px;
+      padding:10px 14px;font-size:18px;color:#163a5f;background:#fff;cursor:pointer;user-select:none;transition:.15s;
+    }
+    .chip-grid input[type="checkbox"]:checked + .chip{
+      background:#ffe8a3;border-color:#ffb300;transform:translateY(-1px);font-weight:700;
+    }
+
+    /* Lesson 4 Check 5 pathway */
+    .l4-wrap{display:grid;grid-template-columns:1.2fr 1fr;gap:20px;align-items:start;}
+    .l4-pathway{border:2px dashed #d5deea;border-radius:14px;background:#fcfeff;padding:16px;}
+    .l4-node{
+      border:2px solid #1f2d3d;border-radius:12px;padding:12px;text-align:center;
+      font-size:22px;color:#163a5f;background:#fff;font-weight:700;
+    }
+    .l4-final{font-size:24px;color:#000;border-color:#000;font-weight:800;}
+    .l4-link-row{min-height:72px;display:flex;align-items:center;justify-content:center;gap:14px;}
+    .l4-arrow{font-size:36px;color:#2b3f56;line-height:1;user-select:none;}
+    .l4-blank{
+      min-width:270px;min-height:52px;border:2px dashed #556b82;border-radius:12px;background:#fff;
+      display:flex;align-items:center;justify-content:center;text-align:center;padding:8px 12px;cursor:pointer;
+      color:#163a5f;font-size:18px;user-select:none;
+    }
+    .l4-blank.filled{border-style:solid;background:#eef7ff;font-weight:700;}
+    .l4-bank{border:2px solid #d6dee8;border-radius:14px;background:#fff;padding:14px;}
+    .l4-token{
+      border:2px solid #b7c5d5;border-radius:12px;padding:12px;margin:10px 0;text-align:center;
+      font-size:19px;color:#163a5f;background:#fff;cursor:pointer;user-select:none;
+    }
+    .l4-token.selected{background:#ffe8a3;border-color:#ffb300;font-weight:700;}
+    .l4-token.used{opacity:.45;cursor:not-allowed;}
 
     .flying-concept{
       position:fixed;z-index:9999;background:#fff8cc;border:2px solid #f3c623;border-radius:10px;padding:8px 10px;
@@ -205,8 +245,8 @@
     @media (max-width:980px){
       .layout{flex-direction:column;}
       .sidebar{width:100%;height:auto;position:relative;border-right:none;border-bottom:1px solid #e5e7eb;}
-      .path-wrap{grid-template-columns:1fr;}
-      .path-board{height:680px;}
+      .path-wrap,.l4-wrap{grid-template-columns:1fr;}
+      .path-board{height:700px;}
       .quick-text{font-size:40px;}
       .fire-icon{font-size:56px;}
     }
@@ -226,7 +266,6 @@
     let lessonCompleted = {1:false,2:false,3:false,4:false};
 
     let selected = null, matches = 0, interactionLocked = false;
-
     let l2selLeft = null, l2selMid = null, l2matched = 0;
 
     let l3Path = {
@@ -235,6 +274,8 @@
       selectedToken: null,
       wrongSlots: []
     };
+
+    let l4Path = { b1:null, b2:null, b3:null, selectedToken:null };
 
     let flashState = null;
     const app = document.getElementById("app");
@@ -279,12 +320,9 @@
       { q:"Name the neurotransmitter released by postganglionic sympathetic nerves that synapse with the neurons in the ENS.", answers:["norepinephrine","noradrenaline"], feedback:"Norepinephrine (noradrenaline)" }
     ];
 
-    function normalize(t){
-      return (t || "").toLowerCase().replace(/[^\w\s&+]/g,"").replace(/\s+/g," ").trim();
-    }
-    function inAnswers(input, answers){
-      return answers.map(normalize).includes(normalize(input));
-    }
+    function normalize(t){ return (t||"").toLowerCase().replace(/[^\w\s&+]/g,"").replace(/\s+/g," ").trim(); }
+    function inAnswers(input, answers){ return answers.map(normalize).includes(normalize(input)); }
+
     function lessonBaseFlashCount(lesson){
       if(lesson===1) return L1_FLASH.length;
       if(lesson===2) return L2_ONLY_FLASH.length + L1_FLASH.length;
@@ -295,6 +333,7 @@
       if(lesson===1) return 7 + lessonBaseFlashCount(1);
       if(lesson===2) return 4 + lessonBaseFlashCount(2);
       if(lesson===3) return 9 + lessonBaseFlashCount(3);
+      if(lesson===4) return 9; // Fact1, Fact2, Check1, Fact3, Fact4, Check2, Check3, Check4, Check5
       return 1;
     }
     function currentProgress(){
@@ -314,20 +353,24 @@
         if(step===10 && flashState) return 8 + Math.min(flashState.idx+1, flashState.baseDeck.length);
         if(step===11) return lessonTotalProgress(3);
       }
+      if(currentLesson===4){
+        if(step<=9) return step;
+      }
       return 0;
     }
     function showProgressBar(){
       if(mode!=="lesson") return false;
       if((currentLesson===1 && (step===7 || step===10)) ||
          (currentLesson===2 && (step===4 || step===7)) ||
-         (currentLesson===3 && (step===9 || step===12))) return false;
+         (currentLesson===3 && (step===9 || step===12)) ||
+         (currentLesson===4 && step===10)) return false;
       return true;
     }
     function progressHTML(){
       const total = lessonTotalProgress(currentLesson);
       const curr = currentProgress();
       const pct = Math.min(100,(curr/total)*100);
-      return `<p class="progress-text">${curr} of ${total}</p><div class="progress"><div class="progress-fill" style="width:${pct}%"></div></div>`;
+      return `<p class="progress-text">${curr} of ${total}</p><div class="progress"><div class="progress-fill' style='width:${pct}%'></div></div>`.replace("class='progress-fill'","class='progress-fill'");
     }
 
     function renderLayout(mainHtml, extraHtml=""){
@@ -343,7 +386,6 @@
               Concept Inventory (<span id="invCount">${collectedConcepts.length}</span>)
             </div>
           </aside>
-
           <main class="content">
             ${showProgressBar() ? progressHTML() : ""}
             ${mainHtml}
@@ -374,10 +416,7 @@
       `;
     }
 
-    function openInventoryModal(){
-      refreshInventoryModalContent();
-      document.getElementById("inventoryModal")?.classList.add("show");
-    }
+    function openInventoryModal(){ refreshInventoryModalContent(); document.getElementById("inventoryModal")?.classList.add("show"); }
     function closeInventoryModal(evt){
       if(!evt || evt.target.id==="inventoryModal" || evt.target.classList.contains("close-x")){
         document.getElementById("inventoryModal")?.classList.remove("show");
@@ -392,17 +431,9 @@
       box.innerHTML = `<h3>${title}</h3><div>${msg}</div><button class="primary" onclick="runFeedbackAction()">${btn}</button>`;
       box.scrollIntoView({behavior:"smooth", block:"end"});
     }
-    function runFeedbackAction(){
-      if(typeof pendingAction==="function"){
-        const fn = pendingAction;
-        pendingAction = null;
-        fn();
-      }
-    }
+    function runFeedbackAction(){ if(typeof pendingAction==="function"){ const fn = pendingAction; pendingAction=null; fn(); } }
 
-    function goMainFromSidebar(){
-      renderMainPage();
-    }
+    function goMainFromSidebar(){ renderMainPage(); }
 
     function nextStep(){
       step++;
@@ -416,14 +447,13 @@
     function saveGame(){
       const state = {
         mode,currentLesson,step,attempts,collectedConcepts,lessonCompleted,
-        selected,matches,interactionLocked,l2selLeft,l2selMid,l2matched,l3Path,flashState
+        selected,matches,interactionLocked,l2selLeft,l2selMid,l2matched,l3Path,l4Path,flashState
       };
-      localStorage.setItem("ens_save_v5", JSON.stringify(state));
+      localStorage.setItem("ens_save_v6", JSON.stringify(state));
       alert("Game saved!");
     }
-
     function loadGame(){
-      const raw = localStorage.getItem("ens_save_v5");
+      const raw = localStorage.getItem("ens_save_v6");
       if(!raw){ alert("No saved game found."); return; }
       try{
         const s = JSON.parse(raw);
@@ -440,29 +470,23 @@
         l2selMid = s.l2selMid ?? null;
         l2matched = s.l2matched ?? 0;
         l3Path = s.l3Path || {slots:{L1:null,L2:null,L3:null,L4:null,L5:null,R1:null,R2:null,R3:null},history:[],selectedToken:null,wrongSlots:[]};
+        l4Path = s.l4Path || {b1:null,b2:null,b3:null,selectedToken:null};
         flashState = s.flashState ?? null;
-
         render();
         alert("Game loaded!");
-      }catch(e){
-        alert("Failed to load save.");
-      }
+      }catch(e){ alert("Failed to load save."); }
     }
 
     function renderMainPage(){
-      mode = "main";
-      currentLesson = null;
-      step = 0;
-      flashState = null;
-
+      mode = "main"; currentLesson = null; step = 0; flashState = null;
       renderLayout(`
         <div class="card roadmap">
-          <div class="unit-node unit-active">Unit 1</div>
+          <div class="unit-node">Unit 1</div>
           <div class="lesson-row">
             <button class="lesson-node" onclick="startLesson(1)">Lesson 1 <small>${lessonCompleted[1] ? "Completed" : "Open"}</small></button>
             <button class="lesson-node" onclick="startLesson(2)">Lesson 2 <small>${lessonCompleted[2] ? "Completed" : "Open"}</small></button>
             <button class="lesson-node" onclick="startLesson(3)">Lesson 3 <small>${lessonCompleted[3] ? "Completed" : "Open"}</small></button>
-            <button class="lesson-node locked" disabled>Lesson 4 <small>Coming soon</small></button>
+            <button class="lesson-node" onclick="startLesson(4)">Lesson 4 <small>${lessonCompleted[4] ? "Completed" : "Open"}</small></button>
           </div>
           <div class="unit-lock-row">
             <span class="unit-lock-chip">Unit 2 (Locked)</span>
@@ -475,33 +499,21 @@
     }
 
     function startLesson(n){
-      mode = "lesson";
-      currentLesson = n;
-      step = 1;
-      attempts = 0;
+      mode = "lesson"; currentLesson = n; step = 1; attempts = 0;
       selected = null; matches = 0; interactionLocked = false;
       l2selLeft = null; l2selMid = null; l2matched = 0;
       l3Path = {slots:{L1:null,L2:null,L3:null,L4:null,L5:null,R1:null,R2:null,R3:null},history:[],selectedToken:null,wrongSlots:[]};
+      l4Path = {b1:null,b2:null,b3:null,selectedToken:null};
       flashState = null;
       render();
     }
 
-    // LESSON 1
+    // ----- LESSON 1 (unchanged content) -----
     function l1Fact1(){ renderLayout(`<div class="card"><h2 class="check-title">Fact 1</h2><p>The ENS is located within the submucosa and muscularis externa of the GI tract wall.</p><button class="primary submit-bar" onclick="nextStep()">Continue</button></div>`); }
     function l1Fact2(){ renderLayout(`<div class="card"><h2 class="check-title">Fact 2</h2><p>The ENS can be divided into two plexuses:</p><ol><li>Myenteric plexus is located in the muscularis externa and primarily regulates motility.</li><li>Submucosal plexus is located in the submucosa and primarily regulates secretion and local blood flow.</li></ol><button class="primary submit-bar" onclick="nextStep()">Continue</button></div>`); }
+
     function l1Check1(){
-      renderLayout(`
-        <div class="card">
-          <h2 class="check-title">Check 1</h2>
-          <p>The ENS is located in which layer of the wall of the GI tract? Select all that apply.</p>
-          <label><input type="checkbox" value="muc">Mucosa</label><br><br>
-          <label><input type="checkbox" value="sub">Submucosa</label><br><br>
-          <label><input type="checkbox" value="mus">Muscularis externa</label><br><br>
-          <label><input type="checkbox" value="ser">Serosa</label><br><br>
-          <button class="primary submit-bar" onclick="l1SubmitCheck1()">Submit</button>
-          <div id="feedback" class="feedback"></div>
-        </div>
-      `);
+      renderLayout(`<div class="card"><h2 class="check-title">Check 1</h2><p>The ENS is located in which layer of the wall of the GI tract? Select all that apply.</p><label><input type="checkbox" value="muc">Mucosa</label><br><br><label><input type="checkbox" value="sub">Submucosa</label><br><br><label><input type="checkbox" value="mus">Muscularis externa</label><br><br><label><input type="checkbox" value="ser">Serosa</label><br><br><button class="primary submit-bar" onclick="l1SubmitCheck1()">Submit</button><div id="feedback" class="feedback"></div></div>`);
     }
     function l1SubmitCheck1(){
       const picked = [...document.querySelectorAll("input[type='checkbox']:checked")].map(x=>x.value);
@@ -523,32 +535,16 @@
 
     function l1Check2(){
       selected=null;matches=0;interactionLocked=false;
-      renderLayout(`
-        <div class="card">
-          <h2 class="check-title">Check 2</h2>
-          <p>The ENS can be divided into two: myenteric plexus and submucosal plexus.</p>
-          <p>Match the plexus to the correct location.</p>
-          <p class="hint-grey">Tap an item on the left, and match it to a corresponding item on the right</p>
-          <div class="match-grid-2">
-            <div id="myenteric" class="match-card" data-side="left" onclick="pickLeft(this,'myenteric')">Myenteric plexus</div>
-            <div class="match-card" onclick="l1MatchLocation(this,'submucosa')">Submucosa</div>
-            <div id="submucosal" class="match-card" data-side="left" onclick="pickLeft(this,'submucosal')">Submucosal plexus</div>
-            <div class="match-card" onclick="l1MatchLocation(this,'muscularis')">Muscularis externa</div>
-          </div>
-          <div id="feedback" class="feedback"></div>
-        </div>
-      `);
+      renderLayout(`<div class="card"><h2 class="check-title">Check 2</h2><p>The ENS can be divided into two: myenteric plexus and submucosal plexus.</p><p>Match the plexus to the correct location.</p><p class="hint-grey">Tap an item on the left, and match it to a corresponding item on the right</p><div class="match-grid-2"><div id="myenteric" class="match-card" data-side="left" onclick="pickLeft(this,'myenteric')">Myenteric plexus</div><div class="match-card" onclick="l1MatchLocation(this,'submucosa')">Submucosa</div><div id="submucosal" class="match-card" data-side="left" onclick="pickLeft(this,'submucosal')">Submucosal plexus</div><div class="match-card" onclick="l1MatchLocation(this,'muscularis')">Muscularis externa</div></div><div id="feedback" class="feedback"></div></div>`);
     }
     function l1MatchLocation(card,target){
       if(interactionLocked || !selected || card.classList.contains("correct")) return;
       const ok = (selected==="myenteric" && target==="muscularis") || (selected==="submucosal" && target==="submucosa");
       const left = document.getElementById(selected);
-      if(ok){
-        left.classList.remove("selected"); left.classList.add("correct"); card.classList.add("correct");
-        selected=null; matches++;
-        if(matches===2){ interactionLocked=true; showFeedback("correct","✅ Correct","<p>Excellent matching.</p>","Continue",()=>nextStep()); }
+      if(ok){ left.classList.remove("selected"); left.classList.add("correct"); card.classList.add("correct"); selected=null; matches++;
+        if(matches===2) showFeedback("correct","✅ Correct","<p>Excellent matching.</p>","Continue",()=>nextStep());
       }else{
-        left.classList.add("wrong"); card.classList.add("wrong"); interactionLocked=true; attempts++;
+        attempts++; interactionLocked=true; left.classList.add("wrong"); card.classList.add("wrong");
         if(attempts===1) showFeedback("wrong","❌ Not quite","<p>That pair is incorrect.</p>","Try again",()=>render());
         else showFeedback("wrong","❌ Not quite","<p>Correct matches:</p><ul><li>Myenteric plexus → Muscularis externa</li><li>Submucosal plexus → Submucosa</li></ul>","Continue",()=>nextStep());
       }
@@ -556,51 +552,23 @@
 
     function l1Check3(){
       selected=null;matches=0;interactionLocked=false;
-      renderLayout(`
-        <div class="card">
-          <h2 class="check-title">Check 3</h2>
-          <p>Each plexus regulates a certain activity of the GI tract. Match the plexus to the primary activity they regulate.</p>
-          <p class="hint-grey">Tap an item on the left, and match it to a corresponding item on the right</p>
-          <div class="match-grid-2">
-            <div id="myenteric" class="match-card" data-side="left" onclick="pickLeft(this,'myenteric')">Myenteric plexus</div>
-            <div class="match-card" onclick="l1MatchFunction(this,'secretion')">Secretion and local blood flow</div>
-            <div id="submucosal" class="match-card" data-side="left" onclick="pickLeft(this,'submucosal')">Submucosal plexus</div>
-            <div class="match-card" onclick="l1MatchFunction(this,'motility')">Motility</div>
-          </div>
-          <div id="feedback" class="feedback"></div>
-        </div>
-      `);
+      renderLayout(`<div class="card"><h2 class="check-title">Check 3</h2><p>Each plexus regulates a certain activity of the GI tract. Match the plexus to the primary activity they regulate.</p><p class="hint-grey">Tap an item on the left, and match it to a corresponding item on the right</p><div class="match-grid-2"><div id="myenteric" class="match-card" data-side="left" onclick="pickLeft(this,'myenteric')">Myenteric plexus</div><div class="match-card" onclick="l1MatchFunction(this,'secretion')">Secretion and local blood flow</div><div id="submucosal" class="match-card" data-side="left" onclick="pickLeft(this,'submucosal')">Submucosal plexus</div><div class="match-card" onclick="l1MatchFunction(this,'motility')">Motility</div></div><div id="feedback" class="feedback"></div></div>`);
     }
     function l1MatchFunction(card,val){
       if(interactionLocked || !selected || card.classList.contains("correct")) return;
       const ok = (selected==="myenteric" && val==="motility") || (selected==="submucosal" && val==="secretion");
       const left = document.getElementById(selected);
-      if(ok){
-        left.classList.remove("selected"); left.classList.add("correct"); card.classList.add("correct");
-        selected=null; matches++;
-        if(matches===2){
-          interactionLocked=true;
-          showFeedback("correct","✅ Correct","<p><b>Useful mnemonic:</b><br><b>M</b>yenteric → <b>M</b>otility<br><b>S</b>ubmucosal → <b>S</b>ecretion (and local blood flow)</p>","Continue",()=>nextStep());
-        }
+      if(ok){ left.classList.remove("selected"); left.classList.add("correct"); card.classList.add("correct"); selected=null; matches++;
+        if(matches===2) showFeedback("correct","✅ Correct","<p><b>Useful mnemonic:</b><br><b>M</b>yenteric → <b>M</b>otility<br><b>S</b>ubmucosal → <b>S</b>ecretion (and local blood flow)</p>","Continue",()=>nextStep());
       }else{
-        left.classList.add("wrong"); card.classList.add("wrong"); interactionLocked=true; attempts++;
+        attempts++; interactionLocked=true; left.classList.add("wrong"); card.classList.add("wrong");
         if(attempts===1) showFeedback("wrong","❌ Not quite","<p>That pair is incorrect.</p>","Try again",()=>render());
         else showFeedback("wrong","❌ Not quite","<p>Correct matches:</p><ul><li>Myenteric plexus → Motility</li><li>Submucosal plexus → Secretion and local blood flow</li></ul>","Continue",()=>nextStep());
       }
     }
 
     function l1Check4(){
-      renderLayout(`
-        <div class="card">
-          <h2 class="check-title">Check 4</h2>
-          <p>Hirschsprung disease is also known as congenital aganglionic megacolon.</p>
-          <p>Aganglionic means absence of ganglion cells (the neurons) in the wall of the large intestine (colon).</p>
-          <p>What is expected to happen?</p>
-          <button class="option" onclick="l1SubmitCheck4(true)">Reduced colonic motility causing constipation</button>
-          <button class="option" onclick="l1SubmitCheck4(false)">Increased colonic motility causing diarrhea</button>
-          <div id="feedback" class="feedback"></div>
-        </div>
-      `);
+      renderLayout(`<div class="card"><h2 class="check-title">Check 4</h2><p>Hirschsprung disease is also known as congenital aganglionic megacolon.</p><p>Aganglionic means absence of ganglion cells (the neurons) in the wall of the large intestine (colon).</p><p>What is expected to happen?</p><button class="option" onclick="l1SubmitCheck4(true)">Reduced colonic motility causing constipation</button><button class="option" onclick="l1SubmitCheck4(false)">Increased colonic motility causing diarrhea</button><div id="feedback" class="feedback"></div></div>`);
     }
     function l1SubmitCheck4(correct){
       if(correct) showFeedback("correct","✅ Correct","<p>Exactly.</p>","Continue",()=>nextStep());
@@ -611,42 +579,17 @@
       }
     }
 
-    // LESSON 2
+    // ----- LESSON 2 -----
     function l2Fact1(){ renderLayout(`<div class="card"><h2 class="check-title">Fact 1</h2><p>There are neurons in the two plexuses.<br>These neurons can be grouped into:</p><ul><li>Intrinsic primary afferent neurons (IPANs)</li><li>Interneurons</li><li>Motor neurons</li><li>Secretomotor neurons</li></ul><button class="primary submit-bar" onclick="nextStep()">Continue</button></div>`); }
     function l2Fact2(){ renderLayout(`<div class="card"><h2 class="check-title">Fact 2</h2><p>The IPANs and interneurons in the two plexuses function to <b>receive and integrate local and extrinsic input signals</b>.</p><p>Upon activation, the IPANs and interneurons release neurotransmitters that will bind to the <b>motor and secretomotor neurons</b>.</p><button class="primary submit-bar" onclick="nextStep()">Continue</button></div>`); }
 
     function l2Check1(){
       l2selLeft=null; l2selMid=null; l2matched=0; interactionLocked=false;
-      renderLayout(`
-        <div class="card">
-          <h2 class="check-title">Check 1</h2>
-          <p>Different neurons in ENS controls a different effector and function. Match the neurons, effector, and function.</p>
-          <p class="hint-grey">Tap one item on the left, followed by the middle, then the right.</p>
-          <div class="match-grid-3">
-            <div class="match-card" data-col="left" data-key="motor" onclick="l2PickLeft(this,'motor')">Motor neurons</div>
-            <div class="match-card" data-col="mid" data-key="smooth" onclick="l2PickMid(this,'smooth')">Smooth muscles</div>
-            <div class="match-card" data-col="right" data-key="motility" onclick="l2PickRight(this,'motility')">Motility</div>
-            <div class="match-card" data-col="left" data-key="secretomotor" onclick="l2PickLeft(this,'secretomotor')">Secretomotor neurons</div>
-            <div class="match-card" data-col="mid" data-key="glands" onclick="l2PickMid(this,'glands')">Glands</div>
-            <div class="match-card" data-col="right" data-key="secretion" onclick="l2PickRight(this,'secretion')">Secretion</div>
-          </div>
-          <div id="feedback" class="feedback"></div>
-        </div>
-      `);
+      renderLayout(`<div class="card"><h2 class="check-title">Check 1</h2><p>Different neurons in ENS controls a different effector and function. Match the neurons, effector, and function.</p><p class="hint-grey">Tap one item on the left, followed by the middle, then the right.</p><div class="match-grid-3"><div class="match-card" data-col="left" data-key="motor" onclick="l2PickLeft(this,'motor')">Motor neurons</div><div class="match-card" data-col="mid" data-key="smooth" onclick="l2PickMid(this,'smooth')">Smooth muscles</div><div class="match-card" data-col="right" data-key="motility" onclick="l2PickRight(this,'motility')">Motility</div><div class="match-card" data-col="left" data-key="secretomotor" onclick="l2PickLeft(this,'secretomotor')">Secretomotor neurons</div><div class="match-card" data-col="mid" data-key="glands" onclick="l2PickMid(this,'glands')">Glands</div><div class="match-card" data-col="right" data-key="secretion" onclick="l2PickRight(this,'secretion')">Secretion</div></div><div id="feedback" class="feedback"></div></div>`);
     }
-    function l2ClearCol(col){
-      document.querySelectorAll(`.match-card[data-col='${col}']`).forEach(el=>{ if(!el.classList.contains("correct")) el.classList.remove("selected"); });
-    }
-    function l2PickLeft(el,key){
-      if(interactionLocked || el.classList.contains("correct")) return;
-      l2ClearCol("left"); l2ClearCol("mid"); l2ClearCol("right");
-      el.classList.add("selected"); l2selLeft = key; l2selMid = null;
-    }
-    function l2PickMid(el,key){
-      if(interactionLocked || !l2selLeft || el.classList.contains("correct")) return;
-      l2ClearCol("mid"); l2ClearCol("right");
-      el.classList.add("selected"); l2selMid = key;
-    }
+    function l2ClearCol(col){ document.querySelectorAll(`.match-card[data-col='${col}']`).forEach(el=>{ if(!el.classList.contains("correct")) el.classList.remove("selected"); }); }
+    function l2PickLeft(el,key){ if(interactionLocked || el.classList.contains("correct")) return; l2ClearCol("left"); l2ClearCol("mid"); l2ClearCol("right"); el.classList.add("selected"); l2selLeft=key; l2selMid=null; }
+    function l2PickMid(el,key){ if(interactionLocked || !l2selLeft || el.classList.contains("correct")) return; l2ClearCol("mid"); l2ClearCol("right"); el.classList.add("selected"); l2selMid=key; }
     function l2PickRight(el,key){
       if(interactionLocked || !l2selLeft || !l2selMid || el.classList.contains("correct")) return;
       l2ClearCol("right"); el.classList.add("selected");
@@ -658,10 +601,7 @@
         document.querySelector(`.match-card[data-col='right'][data-key='${key}']`).classList.add("correct");
         document.querySelectorAll(".match-card.selected").forEach(x=>x.classList.remove("selected"));
         l2matched++; l2selLeft=null; l2selMid=null;
-        if(l2matched===2){
-          interactionLocked=true;
-          showFeedback("correct","✅ Correct","<p>Motor neurons in the ENS release neurotransmitters that bind to smooth muscles to regulate GI motility.<br>Secretomotor neurons in the ENS release neurotransmitters that bind to glands to regulate GI secretion.</p>","Continue",()=>nextStep());
-        }
+        if(l2matched===2) showFeedback("correct","✅ Correct","<p>Motor neurons in the ENS release neurotransmitters that bind to smooth muscles to regulate GI motility.<br>Secretomotor neurons in the ENS release neurotransmitters that bind to glands to regulate GI secretion.</p>","Continue",()=>nextStep());
       }else{
         attempts++; interactionLocked=true;
         if(attempts===1) showFeedback("wrong","❌ Not quite","<p>That combination is incorrect.</p>","Try again",()=>render());
@@ -669,22 +609,11 @@
       }
     }
 
-    // LESSON 3
+    // ----- LESSON 3 -----
     function l3Fact1(){ renderLayout(`<div class="card"><h2 class="check-title">Fact 1</h2><p>Bolus/chyme entering the GI tract stretches the wall of the tract.</p><p>Chyme entering the duodenum and undergoing digestion forms different digested products.</p><p>The <b>local stretch</b> and the <b>digested products</b> serve as <b>local input signals</b>.</p><button class="primary submit-bar" onclick="nextStep()">Continue</button></div>`); }
 
     function l3Check1(){
-      renderLayout(`
-        <div class="card">
-          <h2 class="check-title">Check 1</h2>
-          <p>Select all local input signals</p>
-          <label><input type="checkbox" value="stretch">Stretch of the GI wall</label><br><br>
-          <label><input type="checkbox" value="products">Digested products</label><br><br>
-          <label><input type="checkbox" value="ap">Action potentials from motor neurons</label><br><br>
-          <label><input type="checkbox" value="vip">VIP released from glands</label><br><br>
-          <button class="primary submit-bar" onclick="l3SubmitCheck1()">Submit</button>
-          <div id="feedback" class="feedback"></div>
-        </div>
-      `);
+      renderLayout(`<div class="card"><h2 class="check-title">Check 1</h2><p>Select all local input signals</p><label><input type="checkbox" value="stretch">Stretch of the GI wall</label><br><br><label><input type="checkbox" value="products">Digested products</label><br><br><label><input type="checkbox" value="ap">Action potentials from motor neurons</label><br><br><label><input type="checkbox" value="vip">VIP released from glands</label><br><br><button class="primary submit-bar" onclick="l3SubmitCheck1()">Submit</button><div id="feedback" class="feedback"></div></div>`);
     }
     function l3SubmitCheck1(){
       const picked = [...document.querySelectorAll("input[type='checkbox']:checked")].map(x=>x.value);
@@ -701,24 +630,7 @@
 
     function l3Check2(){
       selected=null; matches=0; interactionLocked=false;
-      renderLayout(`
-        <div class="card">
-          <h2 class="check-title">Check 2</h2>
-          <p>Match’em up</p>
-          <p class="hint-grey">Tap an item on the left, and match it to a corresponding item on the right</p>
-          <div class="match-grid-2">
-            <div id="ec" class="match-card" data-side="left" onclick="pickLeft(this,'ec')">EC cells</div>
-            <div class="match-card" onclick="l3Match2(this,'serotonin')">Serotonin</div>
-            <div id="ipans" class="match-card" data-side="left" onclick="pickLeft(this,'ipans')">IPANs</div>
-            <div class="match-card" onclick="l3Match2(this,'receptors')">Serotonin receptors</div>
-            <div id="stretch" class="match-card" data-side="left" onclick="pickLeft(this,'stretch')">Local stretch</div>
-            <div class="match-card" onclick="l3Match2(this,'ipansTarget')">IPANs</div>
-            <div id="products" class="match-card" data-side="left" onclick="pickLeft(this,'products')">Digested products</div>
-            <div class="match-card" onclick="l3Match2(this,'ecTarget')">EC cells</div>
-          </div>
-          <div id="feedback" class="feedback"></div>
-        </div>
-      `);
+      renderLayout(`<div class="card"><h2 class="check-title">Check 2</h2><p>Match’em up</p><p class="hint-grey">Tap an item on the left, and match it to a corresponding item on the right</p><div class="match-grid-2"><div id="ec" class="match-card" data-side="left" onclick="pickLeft(this,'ec')">EC cells</div><div class="match-card" onclick="l3Match2(this,'serotonin')">Serotonin</div><div id="ipans" class="match-card" data-side="left" onclick="pickLeft(this,'ipans')">IPANs</div><div class="match-card" onclick="l3Match2(this,'receptors')">Serotonin receptors</div><div id="stretch" class="match-card" data-side="left" onclick="pickLeft(this,'stretch')">Local stretch</div><div class="match-card" onclick="l3Match2(this,'ipansTarget')">IPANs</div><div id="products" class="match-card" data-side="left" onclick="pickLeft(this,'products')">Digested products</div><div class="match-card" onclick="l3Match2(this,'ecTarget')">EC cells</div></div><div id="feedback" class="feedback"></div></div>`);
     }
     function l3Match2(card,target){
       if(interactionLocked || !selected || card.classList.contains("correct")) return;
@@ -730,13 +642,9 @@
       if(ok){
         left.classList.remove("selected"); left.classList.add("correct"); card.classList.add("correct");
         selected=null; matches++;
-        if(matches===4){
-          interactionLocked=true;
-          showFeedback("correct","✅ Correct","<p>Great matching.</p>","Continue",()=>{ step=5; render(); });
-        }
+        if(matches===4) showFeedback("correct","✅ Correct","<p>Great matching.</p>","Continue",()=>{ step=5; render(); });
       }else{
-        left.classList.add("wrong"); card.classList.add("wrong");
-        interactionLocked=true; attempts++;
+        attempts++; interactionLocked=true; left.classList.add("wrong"); card.classList.add("wrong");
         if(attempts===1) showFeedback("wrong","❌ Not quite","<p>That pair is incorrect.</p>","Try again",()=>render());
         else showFeedback("wrong","❌ Not quite","<p>Correct pairs:<br>EC cells → Serotonin<br>IPANs → Serotonin receptors<br>Digested products → EC cells<br>Local stretch → IPANs</p>","Continue",()=>{ step=5; render(); });
       }
@@ -746,27 +654,10 @@
       try{
         if(!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
         const now = audioCtx.currentTime;
-
-        const o1 = audioCtx.createOscillator();
-        const g1 = audioCtx.createGain();
-        o1.type = "sine";
-        o1.frequency.setValueAtTime(880, now);
-        o1.frequency.exponentialRampToValueAtTime(1320, now + 0.08);
-        g1.gain.setValueAtTime(0.0001, now);
-        g1.gain.exponentialRampToValueAtTime(0.18, now + 0.01);
-        g1.gain.exponentialRampToValueAtTime(0.0001, now + 0.25);
-        o1.connect(g1).connect(audioCtx.destination);
-        o1.start(now); o1.stop(now + 0.26);
-
-        const o2 = audioCtx.createOscillator();
-        const g2 = audioCtx.createGain();
-        o2.type = "triangle";
-        o2.frequency.setValueAtTime(1320, now + 0.03);
-        g2.gain.setValueAtTime(0.0001, now + 0.03);
-        g2.gain.exponentialRampToValueAtTime(0.08, now + 0.05);
-        g2.gain.exponentialRampToValueAtTime(0.0001, now + 0.20);
-        o2.connect(g2).connect(audioCtx.destination);
-        o2.start(now + 0.03); o2.stop(now + 0.22);
+        const o1 = audioCtx.createOscillator(), g1 = audioCtx.createGain();
+        o1.type = "sine"; o1.frequency.setValueAtTime(880, now); o1.frequency.exponentialRampToValueAtTime(1320, now+0.08);
+        g1.gain.setValueAtTime(0.0001, now); g1.gain.exponentialRampToValueAtTime(0.18, now+0.01); g1.gain.exponentialRampToValueAtTime(0.0001, now+0.25);
+        o1.connect(g1).connect(audioCtx.destination); o1.start(now); o1.stop(now+0.26);
       }catch(e){}
     }
 
@@ -796,7 +687,6 @@
         refreshInventoryModalContent();
         document.getElementById("pharmaBtns").innerHTML = `<button class="primary submit-bar" onclick="afterPharmaContinue()">Continue</button>`;
       };
-
       if(!missing.length){ done(); return; }
 
       const inv = document.getElementById("inventoryBtn").getBoundingClientRect();
@@ -805,18 +695,13 @@
           const srcEl = document.getElementById(i===0 ? "pharma-c0" : "pharma-c1");
           if(!srcEl) return;
           const src = srcEl.getBoundingClientRect();
-
           const fly = document.createElement("div");
           fly.className = "flying-concept";
           fly.textContent = concept;
-          fly.style.left = src.left + "px";
-          fly.style.top = src.top + "px";
+          fly.style.left = src.left + "px"; fly.style.top = src.top + "px";
           document.body.appendChild(fly);
-
-          const dx = inv.left - src.left + 30;
-          const dy = inv.top - src.top + 20;
+          const dx = inv.left - src.left + 30, dy = inv.top - src.top + 20;
           fly.animate([{transform:"translate(0,0) scale(1)",opacity:1},{transform:`translate(${dx}px,${dy}px) scale(.35)`,opacity:.7}],{duration:700,easing:"ease-in-out"});
-
           setTimeout(()=>{
             fly.remove();
             if(!collectedConcepts.includes(concept)) collectedConcepts.push(concept);
@@ -825,30 +710,15 @@
           },700);
         }, i*350);
       });
-
-      setTimeout(done, 1300);
+      setTimeout(done,1300);
     }
-
     function afterPharmaContinue(){ step=6; render(); }
 
     function l3Fact3(){ renderLayout(`<div class="card"><h2 class="check-title">Fact 3</h2><p>Extrinsic input to the ENS is primarily the autonomic nerves.</p><p>Specifically, the preganglionic parasympathetic neurons in the vagus nerve and pelvic splanchnic nerves; and the postganglionic sympathetic neurons from the prevertebral ganglia.</p><p>These neurons release acetylcholine and norepinephrine that bind to their respective receptors found on interneurons, motor neurons, and secretomotor neurons.</p><button class="primary submit-bar" onclick="nextStep()">Continue</button></div>`); }
 
     function l3Check3(){
       selected=null; matches=0; interactionLocked=false;
-      renderLayout(`
-        <div class="card">
-          <h2 class="check-title">Check 3</h2>
-          <p>Match the neurons to the neurotransmitter that they release based on your knowledge about autonomic nervous system.</p>
-          <p class="hint-grey">Tap one item on the left, and match to the right.</p>
-          <div class="match-grid-2">
-            <div id="para" class="match-card" data-side="left" onclick="pickLeft(this,'para')">Preganglionic parasympathetic neuron</div>
-            <div class="match-card" onclick="l3Match3(this,'ne')">Norepinephrine</div>
-            <div id="sym" class="match-card" data-side="left" onclick="pickLeft(this,'sym')">Postganglionic sympathetic neuron</div>
-            <div class="match-card" onclick="l3Match3(this,'ach')">Acetylcholine</div>
-          </div>
-          <div id="feedback" class="feedback"></div>
-        </div>
-      `);
+      renderLayout(`<div class="card"><h2 class="check-title">Check 3</h2><p>Match the neurons to the neurotransmitter that they release based on your knowledge about autonomic nervous system.</p><p class="hint-grey">Tap one item on the left, and match to the right.</p><div class="match-grid-2"><div id="para" class="match-card" data-side="left" onclick="pickLeft(this,'para')">Preganglionic parasympathetic neuron</div><div class="match-card" onclick="l3Match3(this,'ne')">Norepinephrine</div><div id="sym" class="match-card" data-side="left" onclick="pickLeft(this,'sym')">Postganglionic sympathetic neuron</div><div class="match-card" onclick="l3Match3(this,'ach')">Acetylcholine</div></div><div id="feedback" class="feedback"></div></div>`);
     }
     function l3Match3(card,val){
       if(interactionLocked || !selected || card.classList.contains("correct")) return;
@@ -859,8 +729,7 @@
         selected=null; matches++;
         if(matches===2) showFeedback("correct","✅ Correct","<p>Preganglionic parasympathetic neuron → Acetylcholine<br>Postganglionic sympathetic neuron → Norepinephrine</p>","Continue",()=>nextStep());
       }else{
-        attempts++;
-        left.classList.add("wrong"); card.classList.add("wrong"); interactionLocked=true;
+        attempts++; interactionLocked=true; left.classList.add("wrong"); card.classList.add("wrong");
         if(attempts===1) showFeedback("wrong","❌ Not quite","<p>That pair is incorrect.</p>","Try again",()=>render());
         else showFeedback("wrong","❌ Not quite","<p>Correct mapping:<br>Preganglionic parasympathetic neuron → Acetylcholine<br>Postganglionic sympathetic neuron → Norepinephrine</p>","Continue",()=>nextStep());
       }
@@ -875,10 +744,7 @@
 
           <div class="path-wrap">
             <div>
-              <div class="path-board">
-                ${l3PathSVG()}
-                ${l3PathSlotsHTML()}
-              </div>
+              <div class="path-board">${l3PathSVG()}${l3PathSlotsHTML()}</div>
               <div class="path-controls">
                 <button class="secondary" onclick="l3UndoOne()">Reset</button>
                 <button class="secondary" onclick="l3ResetAll()">Reset All</button>
@@ -895,190 +761,101 @@
 
     function l3PathSVG(){
       return `
-      <svg viewBox="0 0 860 620" preserveAspectRatio="none">
+      <svg viewBox="0 0 1240 640" preserveAspectRatio="none">
         <defs>
-          <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-            <path d="M 0 0 L 10 5 L 0 10 z" fill="#333"></path>
+          <marker id="arrowHeadL3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+            <path d="M 0 0 L 10 5 L 0 10 z" fill="#1f2d3d"></path>
           </marker>
         </defs>
 
-        <!-- left vertical chain -->
-        <line x1="225" y1="92"  x2="225" y2="145" stroke="#333" stroke-width="2.2" marker-end="url(#arrow)"/>
-        <line x1="225" y1="192" x2="225" y2="245" stroke="#333" stroke-width="2.2" marker-end="url(#arrow)"/>
-        <line x1="225" y1="292" x2="225" y2="345" stroke="#333" stroke-width="2.2" marker-end="url(#arrow)"/>
-        <line x1="225" y1="392" x2="225" y2="445" stroke="#333" stroke-width="2.2" marker-end="url(#arrow)"/>
-        <line x1="225" y1="492" x2="225" y2="545" stroke="#333" stroke-width="2.2" marker-end="url(#arrow)"/>
+        <line x1="250" y1="120" x2="250" y2="160" stroke="#1f2d3d" stroke-width="3" marker-end="url(#arrowHeadL3)"/>
+        <line x1="250" y1="220" x2="250" y2="260" stroke="#1f2d3d" stroke-width="3" marker-end="url(#arrowHeadL3)"/>
+        <line x1="250" y1="320" x2="250" y2="360" stroke="#1f2d3d" stroke-width="3" marker-end="url(#arrowHeadL3)"/>
+        <line x1="250" y1="420" x2="250" y2="460" stroke="#1f2d3d" stroke-width="3" marker-end="url(#arrowHeadL3)"/>
+        <line x1="250" y1="520" x2="250" y2="560" stroke="#1f2d3d" stroke-width="3" marker-end="url(#arrowHeadL3)"/>
 
-        <!-- top-right -> top-left -->
-        <line x1="470" y1="70" x2="322" y2="70" stroke="#333" stroke-width="2.2" marker-end="url(#arrow)"/>
-        <!-- mid-right -> third-left -->
-        <line x1="470" y1="270" x2="322" y2="270" stroke="#333" stroke-width="2.2" marker-end="url(#arrow)"/>
-        <!-- bottom-right -> fourth-left -->
-        <polyline points="470,470 470,370 322,370" fill="none" stroke="#333" stroke-width="2.2" marker-end="url(#arrow)"/>
-        <!-- bottom-right -> fifth-left -->
-        <line x1="470" y1="470" x2="322" y2="470" stroke="#333" stroke-width="2.2" marker-end="url(#arrow)"/>
+        <line x1="700" y1="89" x2="410" y2="89" stroke="#1f2d3d" stroke-width="3" marker-end="url(#arrowHeadL3)"/>
+        <line x1="700" y1="289" x2="410" y2="289" stroke="#1f2d3d" stroke-width="3" marker-end="url(#arrowHeadL3)"/>
+        <polyline points="700,489 640,489 640,389 410,389" fill="none" stroke="#1f2d3d" stroke-width="3" marker-end="url(#arrowHeadL3)"/>
+        <line x1="700" y1="489" x2="410" y2="489" stroke="#1f2d3d" stroke-width="3" marker-end="url(#arrowHeadL3)"/>
       </svg>`;
     }
-
     function slotClass(key){
       const cls = ["path-slot"];
       if(l3Path.slots[key]) cls.push("filled");
       if(l3Path.wrongSlots.includes(key)) cls.push("wrong");
       return cls.join(" ");
     }
-
     function l3PathSlotsHTML(){
       const s = l3Path.slots;
       return `
-        <div class="${slotClass("L1")}" style="left:35px; top:42px; width:260px;" onclick="l3PlaceToSlot('L1')">${s.L1 || "Blank 1"}</div>
-        <div class="${slotClass("L2")}" style="left:35px; top:142px; width:260px;" onclick="l3PlaceToSlot('L2')">${s.L2 || "Blank 2"}</div>
-        <div class="${slotClass("L3")}" style="left:35px; top:242px; width:260px;" onclick="l3PlaceToSlot('L3')">${s.L3 || "Blank 3"}</div>
-        <div class="${slotClass("L4")}" style="left:35px; top:342px; width:260px;" onclick="l3PlaceToSlot('L4')">${s.L4 || "Blank 4"}</div>
-        <div class="${slotClass("L5")}" style="left:35px; top:442px; width:260px;" onclick="l3PlaceToSlot('L5')">${s.L5 || "Blank 5"}</div>
+        <div class="${slotClass("L1")}" style="left:110px; top:60px; width:300px;" onclick="l3PlaceToSlot('L1')">${s.L1 || ""}</div>
+        <div class="${slotClass("L2")}" style="left:110px; top:160px; width:300px;" onclick="l3PlaceToSlot('L2')">${s.L2 || ""}</div>
+        <div class="${slotClass("L3")}" style="left:110px; top:260px; width:300px;" onclick="l3PlaceToSlot('L3')">${s.L3 || ""}</div>
+        <div class="${slotClass("L4")}" style="left:110px; top:360px; width:300px;" onclick="l3PlaceToSlot('L4')">${s.L4 || ""}</div>
+        <div class="${slotClass("L5")}" style="left:110px; top:460px; width:300px;" onclick="l3PlaceToSlot('L5')">${s.L5 || ""}</div>
 
-        <div class="${slotClass("R1")}" style="left:370px; top:42px; width:250px;" onclick="l3PlaceToSlot('R1')">${s.R1 || "Branch A"}</div>
-        <div class="${slotClass("R2")}" style="left:370px; top:242px; width:250px;" onclick="l3PlaceToSlot('R2')">${s.R2 || "Branch B"}</div>
-        <div class="${slotClass("R3")}" style="left:370px; top:442px; width:250px;" onclick="l3PlaceToSlot('R3')">${s.R3 || "Branch C"}</div>
+        <div class="${slotClass("R1")}" style="left:700px; top:60px; width:300px;" onclick="l3PlaceToSlot('R1')">${s.R1 || ""}</div>
+        <div class="${slotClass("R2")}" style="left:700px; top:260px; width:300px;" onclick="l3PlaceToSlot('R2')">${s.R2 || ""}</div>
+        <div class="${slotClass("R3")}" style="left:700px; top:460px; width:300px;" onclick="l3PlaceToSlot('R3')">${s.R3 || ""}</div>
 
-        <div class="path-final" style="left:35px; top:542px;">Motility and secretion</div>
+        <div class="path-final" style="left:110px; top:560px;">Motility and secretion</div>
       `;
     }
-
     function l3PathTokensHTML(){
-      const tokens = [
-        "Digested products",
-        "Stretch of the GI wall",
-        "IPANs",
-        "Interneurons",
-        "EC cells",
-        "Motor and secretomotor neurons",
-        "Local signal",
-        "Extrinsic signal"
-      ];
+      const tokens = ["Digested products","Stretch of the GI wall","IPANs","Interneurons","EC cells","Motor and secretomotor neurons","Local signal","Extrinsic signal"];
       const used = new Set(Object.values(l3Path.slots).filter(Boolean));
-      return tokens.map(t => `
-        <div class="token ${l3Path.selectedToken===t ? "selected" : ""} ${used.has(t) ? "used" : ""}" onclick="l3SelectToken('${t.replace(/'/g,"\\'")}')">${t}</div>
-      `).join("");
+      return tokens.map(t=>`<div class="token ${l3Path.selectedToken===t?"selected":""} ${used.has(t)?"used":""}" onclick="l3SelectToken('${t.replace(/'/g,"\\'")}')">${t}</div>`).join("");
     }
-
-    function l3SelectToken(token){
-      if(Object.values(l3Path.slots).includes(token)) return;
-      l3Path.selectedToken = token;
-      l3Check4();
-    }
-
-    function l3PlaceToSlot(slotKey){
-      if(!l3Path.selectedToken) return;
-      l3Path.slots[slotKey] = l3Path.selectedToken;
-      l3Path.history.push(slotKey);
-      l3Path.selectedToken = null;
-      l3Path.wrongSlots = [];
-      l3Check4();
-    }
-
-    function l3UndoOne(){
-      const last = l3Path.history.pop();
-      if(!last) return;
-      l3Path.slots[last] = null;
-      l3Path.wrongSlots = [];
-      l3Check4();
-    }
-
-    function l3ResetAll(){
-      l3Path = {slots:{L1:null,L2:null,L3:null,L4:null,L5:null,R1:null,R2:null,R3:null},history:[],selectedToken:null,wrongSlots:[]};
-      l3Check4();
-    }
-
+    function l3SelectToken(token){ if(Object.values(l3Path.slots).includes(token)) return; l3Path.selectedToken = token; l3Check4(); }
+    function l3PlaceToSlot(key){ if(!l3Path.selectedToken) return; l3Path.slots[key]=l3Path.selectedToken; l3Path.history.push(key); l3Path.selectedToken=null; l3Path.wrongSlots=[]; l3Check4(); }
+    function l3UndoOne(){ const last=l3Path.history.pop(); if(!last) return; l3Path.slots[last]=null; l3Path.wrongSlots=[]; l3Check4(); }
+    function l3ResetAll(){ l3Path={slots:{L1:null,L2:null,L3:null,L4:null,L5:null,R1:null,R2:null,R3:null},history:[],selectedToken:null,wrongSlots:[]}; l3Check4(); }
     function l3SubmitPath(){
       const expected = {
-        L1:"Digested products",
-        L2:"EC cells",
-        L3:"IPANs",
-        L4:"Interneurons",
-        L5:"Motor and secretomotor neurons",
-        R1:"Local signal",
-        R2:"Stretch of the GI wall",
-        R3:"Extrinsic signal"
+        L1:"Digested products",L2:"EC cells",L3:"IPANs",L4:"Interneurons",L5:"Motor and secretomotor neurons",
+        R1:"Local signal",R2:"Stretch of the GI wall",R3:"Extrinsic signal"
       };
-
-      const wrong = [];
-      Object.keys(expected).forEach(k=>{
-        if(l3Path.slots[k] !== expected[k]) wrong.push(k);
-      });
+      const wrong=[]; Object.keys(expected).forEach(k=>{ if(l3Path.slots[k]!==expected[k]) wrong.push(k); });
       l3Path.wrongSlots = wrong;
-
-      if(wrong.length===0){
-        showFeedback("correct","✅ Correct","<p>Well done building the pathway.</p>","Continue",()=>nextStep());
-      }else{
+      if(!wrong.length) showFeedback("correct","✅ Correct","<p>Well done building the pathway.</p>","Continue",()=>nextStep());
+      else{
         l3Check4();
         attempts++;
-        if(attempts===1){
-          showFeedback("wrong","❌ Not quite","<p>Some placements are incorrect. The wrong ones are highlighted in red.</p>","Try again",()=>l3Check4());
-        }else{
-          showFeedback(
-            "wrong","❌ Not quite",
-            "<p>Correct pathway:<br>Left: Digested products → EC cells → IPANs → Interneurons → Motor and secretomotor neurons → Motility and secretion<br>Branches: Local signal (top-right), Stretch of the GI wall (mid-right), Extrinsic signal (bottom-right)</p>",
-            "Continue",()=>nextStep()
-          );
-        }
+        if(attempts===1) showFeedback("wrong","❌ Not quite","<p>Some placements are incorrect. The wrong ones are highlighted in red.</p>","Try again",()=>l3Check4());
+        else showFeedback("wrong","❌ Not quite","<p>Correct pathway:<br>Left: Digested products → EC cells → IPANs → Interneurons → Motor and secretomotor neurons → Motility and secretion<br>Branches: Local signal (top-right), Stretch of the GI wall (mid-right), Extrinsic signal (bottom-right)</p>","Continue",()=>nextStep());
       }
     }
 
+    // ----- QUICK FIRE -----
     function quickFireIntro(){
-      renderLayout(`
-        <div class="card quick-intro-screen">
-          <div class="quick-wrap">
-            <div class="fire-icon">🔥</div>
-            <div class="quick-text">Quick Fire Round</div>
-          </div>
-        </div>
-      `);
+      renderLayout(`<div class="card quick-intro-screen"><div class="quick-wrap"><div class="fire-icon">🔥</div><div class="quick-text">Quick Fire Round</div></div></div>`);
       setTimeout(()=>nextStep(),1300);
     }
-
     function initFlashForLesson(){
-      let base = [];
-      if(currentLesson===1) base = [...L1_FLASH];
-      if(currentLesson===2) base = [...L2_ONLY_FLASH, ...L1_FLASH];
-      if(currentLesson===3) base = [...L3_ONLY_FLASH, ...L1_FLASH, ...L2_ONLY_FLASH];
+      let base=[];
+      if(currentLesson===1) base=[...L1_FLASH];
+      if(currentLesson===2) base=[...L2_ONLY_FLASH,...L1_FLASH];
+      if(currentLesson===3) base=[...L3_ONLY_FLASH,...L1_FLASH,...L2_ONLY_FLASH];
       flashState = { phase:"base", baseDeck:[...base], deck:[...base], idx:0, wrong:[] };
     }
-
     function quickFireStep(){
       if(!flashState) initFlashForLesson();
-
       if(flashState.phase==="reviewIntro"){
         renderLayout(`<div class="card center"><h2 class="check-title">Review questions you got wrong</h2><p>Let's reinforce the tricky ones.</p><button class="primary" onclick="startReviewRound()">Continue</button></div>`);
         return;
       }
-
       const card = flashState.deck[flashState.idx];
       if(!card){ endQuickFire(); return; }
 
-      renderLayout(`
-        <div class="flash-wrap">
-          <div class="flash-inner" id="flashInner">
-            <div class="flash-front">
-              <h2 class="flash-title">Quick Fire</h2>
-              <p>${card.q}</p>
-              <input id="flashInput" type="text" autocomplete="off" />
-              <button class="primary submit-bar" onclick="submitFlash()">Submit</button>
-            </div>
-            <div class="flash-back" id="flashBack"></div>
-          </div>
-        </div>
-      `);
-
+      renderLayout(`<div class="flash-wrap"><div class="flash-inner" id="flashInner"><div class="flash-front"><h2 class="flash-title">Quick Fire</h2><p>${card.q}</p><input id="flashInput" type="text" autocomplete="off" /><button class="primary submit-bar" onclick="submitFlash()">Submit</button></div><div class="flash-back" id="flashBack"></div></div></div>`);
       document.getElementById("flashInput")?.focus();
     }
-
     function submitFlash(){
       const card = flashState.deck[flashState.idx];
-      const user = document.getElementById("flashInput").value;
-      const ok = inAnswers(user, card.answers);
+      const ok = inAnswers(document.getElementById("flashInput").value, card.answers);
       const back = document.getElementById("flashBack");
       const inner = document.getElementById("flashInner");
-
       if(ok){
         back.className = "flash-back correct";
         back.innerHTML = `<h2 class="flash-title">✅ Correct</h2><p>${card.feedback}</p><button class="primary submit-bar" onclick="continueFlash()">Continue</button>`;
@@ -1087,85 +864,53 @@
         back.className = "flash-back wrong";
         back.innerHTML = `<h2 class="flash-title">❌ Not quite</h2><p>Feedback: <b>${card.feedback}</b></p><button class="primary submit-bar" onclick="continueFlash()">Continue</button>`;
       }
-
       inner.classList.add("flipped");
     }
-
     function continueFlash(){ flashState.idx++; quickFireStep(); }
     function endQuickFire(){
       if(flashState.phase==="base"){
-        if(flashState.wrong.length>0){
-          flashState.phase="reviewIntro";
-          quickFireStep();
-        }else{
-          flashState=null;
-          nextStep();
-        }
-        return;
-      }
-      if(flashState.phase==="review"){
-        flashState=null;
-        nextStep();
+        if(flashState.wrong.length){ flashState.phase="reviewIntro"; quickFireStep(); }
+        else{ flashState=null; nextStep(); }
+      }else if(flashState.phase==="review"){
+        flashState=null; nextStep();
       }
     }
-    function startReviewRound(){
-      flashState.phase="review";
-      flashState.deck=[...flashState.wrong];
-      flashState.idx=0;
-      quickFireStep();
-    }
+    function startReviewRound(){ flashState.phase="review"; flashState.deck=[...flashState.wrong]; flashState.idx=0; quickFireStep(); }
 
+    // ----- CONCEPTS + CELEBRATION -----
     function getCurrentLessonConcepts(){
       if(currentLesson===1) return L1_CONCEPTS;
       if(currentLesson===2) return L2_CONCEPTS;
       if(currentLesson===3) return L3_CONCEPTS;
       return [];
     }
-
     function conceptsScreen(){
       const list = getCurrentLessonConcepts();
-      renderLayout(`
-        <div class="card">
-          <h2 class="check-title">Concepts earned:</h2>
-          <ul>${list.map((c,i)=>`<li id="concept-${i}">${c}</li>`).join("")}</ul>
-          <button class="primary submit-bar" onclick="collectLessonConcepts()">Collect Concepts</button>
-          <div id="conceptNote" class="concept-note">The concepts are now in your Concept Inventory!</div>
-          <div id="conceptContinueWrap" style="display:none;"><button class="primary submit-bar" onclick="nextStep()">Continue</button></div>
-        </div>
-      `);
+      renderLayout(`<div class="card"><h2 class="check-title">Concepts earned:</h2><ul>${list.map((c,i)=>`<li id="concept-${i}">${c}</li>`).join("")}</ul><button class="primary submit-bar" onclick="collectLessonConcepts()">Collect Concepts</button><div id="conceptNote" class="concept-note">The concepts are now in your Concept Inventory!</div><div id="conceptContinueWrap" style="display:none;"><button class="primary submit-bar" onclick="nextStep()">Continue</button></div></div>`);
     }
-
     function collectLessonConcepts(){
       const concepts = getCurrentLessonConcepts();
       const missing = concepts.filter(c=>!collectedConcepts.includes(c));
-
       const done = () => {
         document.getElementById("conceptNote").style.display = "block";
         refreshInventoryModalContent();
         setTimeout(()=>{ document.getElementById("conceptContinueWrap").style.display = "block"; }, 3200);
       };
-
       if(!missing.length){ done(); return; }
 
       const inv = document.getElementById("inventoryBtn").getBoundingClientRect();
-
       missing.forEach((concept,i)=>{
         setTimeout(()=>{
           const srcEl = document.getElementById(`concept-${concepts.indexOf(concept)}`);
           if(!srcEl) return;
           const src = srcEl.getBoundingClientRect();
-
           const fly = document.createElement("div");
           fly.className = "flying-concept";
           fly.textContent = concept;
-          fly.style.left = src.left + "px";
-          fly.style.top = src.top + "px";
+          fly.style.left = src.left + "px"; fly.style.top = src.top + "px";
           document.body.appendChild(fly);
-
-          const dx = inv.left - src.left + 30;
-          const dy = inv.top - src.top + 15;
+          const dx = inv.left - src.left + 30, dy = inv.top - src.top + 15;
           fly.animate([{transform:"translate(0,0) scale(1)",opacity:1},{transform:`translate(${dx}px,${dy}px) scale(.35)`,opacity:.7}],{duration:700,easing:"ease-in-out"});
-
           setTimeout(()=>{
             fly.remove();
             if(!collectedConcepts.includes(concept)) collectedConcepts.push(concept);
@@ -1174,7 +919,6 @@
           },700);
         }, i*420);
       });
-
       setTimeout(done, missing.length*420 + 900);
     }
 
@@ -1198,9 +942,269 @@
       `);
     }
 
+    // ----- LESSON 4 -----
+    function l4Fact1(){
+      renderLayout(`
+        <div class="card">
+          <h2 class="check-title">Fact 1</h2>
+          <p>Activated IPANs release neurotransmitters including CGRP and Acetylcholine.</p>
+          <p>These neurotransmitters bind to their receptors (CGRP and nicotinic receptors) on ENS interneurons.</p>
+          <button class="primary submit-bar" onclick="nextStep()">Continue</button>
+        </div>
+      `);
+    }
+
+    function l4Fact2(){
+      renderLayout(`
+        <div class="card">
+          <h2 class="check-title">Fact 2</h2>
+          <p>ENS interneurons receive these signals and release neurotransmitters including Acetylcholine, Enkephalin, and Dopamine.</p>
+          <p>These neurotransmitters bind to their receptors (nicotinic, opioid, dopaminergic receptors) on motor neurons and secretomotor neurons.</p>
+          <button class="primary submit-bar" onclick="nextStep()">Continue</button>
+        </div>
+      `);
+    }
+
+    function l4Check1(){
+      renderLayout(`
+        <div class="card">
+          <h2 class="check-title">Check 1</h2>
+          <p>Match the neuron/cell to the neurotransmitters released.</p>
+          <p class="hint-grey">Tap all neurotransmitters that apply for each row.</p>
+
+          <div class="row">
+            <div class="row-title">IPANs</div>
+            <div class="chip-grid">
+              ${chip("ipans","cgrp","CGRP")}
+              ${chip("ipans","enkephalin","Enkephalin")}
+              ${chip("ipans","serotonin","Serotonin")}
+              ${chip("ipans","acetylcholine","Acetylcholine")}
+              ${chip("ipans","dopamine","Dopamine")}
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="row-title">Interneurons</div>
+            <div class="chip-grid">
+              ${chip("interneurons","cgrp","CGRP")}
+              ${chip("interneurons","enkephalin","Enkephalin")}
+              ${chip("interneurons","serotonin","Serotonin")}
+              ${chip("interneurons","acetylcholine","Acetylcholine")}
+              ${chip("interneurons","dopamine","Dopamine")}
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="row-title">EC cells</div>
+            <div class="chip-grid">
+              ${chip("ec","cgrp","CGRP")}
+              ${chip("ec","enkephalin","Enkephalin")}
+              ${chip("ec","serotonin","Serotonin")}
+              ${chip("ec","acetylcholine","Acetylcholine")}
+              ${chip("ec","dopamine","Dopamine")}
+            </div>
+          </div>
+
+          <button class="primary submit-bar" onclick="l4SubmitCheck1()">Submit</button>
+          <div id="feedback" class="feedback"></div>
+        </div>
+      `);
+    }
+    function chip(name,val,label){
+      return `<label><input type="checkbox" name="${name}" value="${val}"><span class="chip">${label}</span></label>`;
+    }
+    function getChecked(name){
+      return [...document.querySelectorAll(`input[name="${name}"]:checked`)].map(x=>x.value).sort();
+    }
+    function sameSet(a,b){ return a.length===b.length && a.every((v,i)=>v===b[i]); }
+    function l4SubmitCheck1(){
+      const correct = {
+        ipans:["acetylcholine","cgrp"].sort(),
+        interneurons:["acetylcholine","dopamine","enkephalin"].sort(),
+        ec:["serotonin"].sort()
+      };
+      const user = {
+        ipans:getChecked("ipans"),
+        interneurons:getChecked("interneurons"),
+        ec:getChecked("ec")
+      };
+      const ok = sameSet(user.ipans,correct.ipans) && sameSet(user.interneurons,correct.interneurons) && sameSet(user.ec,correct.ec);
+
+      if(ok){
+        showFeedback("correct","✅ Correct","<p>Excellent mapping.</p>","Continue",()=>nextStep());
+      }else{
+        attempts++;
+        if(attempts===1){
+          showFeedback("wrong","❌ Not quite","<p>Some selections are incorrect.</p>","Try again",()=>render());
+        }else{
+          showFeedback("wrong","❌ Not quite","<p>Correct mapping:<br><b>IPANs:</b> CGRP, Acetylcholine<br><b>Interneurons:</b> Acetylcholine, Enkephalin, Dopamine<br><b>EC cells:</b> Serotonin</p>","Continue",()=>nextStep());
+        }
+      }
+    }
+
+    function l4Fact3(){
+      renderLayout(`
+        <div class="card">
+          <h2 class="check-title">Fact 3</h2>
+          <p>Motor neurons and secretomotor neurons in the myenteric plexus and submucosal plexus, respectively, release neurotransmitters that act on smooth muscle and glands, respectively!</p>
+          <button class="primary submit-bar" onclick="nextStep()">Continue</button>
+        </div>
+      `);
+    }
+
+    function l4Fact4(){
+      renderLayout(`
+        <div class="card">
+          <h2 class="check-title">Fact 4</h2>
+          <p>Secretomotor neurons in the submucosal plexus also release substance P, acetylcholine, VIP, and NO to cause local vasodilation.</p>
+          <button class="primary submit-bar" onclick="nextStep()">Continue</button>
+        </div>
+      `);
+    }
+
+    function l4Check2(){
+      renderLayout(`
+        <div class="card">
+          <h2 class="check-title">Check 2</h2>
+          <p>Substance P and acetylcholine cause (select all that apply)</p>
+          <label><input type="checkbox" value="contraction">GI smooth muscles contraction</label><br><br>
+          <label><input type="checkbox" value="relaxation">GI smooth muscles relaxation</label><br><br>
+          <label><input type="checkbox" value="vasodilation">Local vasodilation</label><br><br>
+          <label><input type="checkbox" value="secretion">Increased GI secretion</label><br><br>
+          <button class="primary submit-bar" onclick="l4SubmitCheck2()">Submit</button>
+          <div id="feedback" class="feedback"></div>
+        </div>
+      `);
+    }
+    function l4SubmitCheck2(){
+      const c = [...document.querySelectorAll("input[type='checkbox']:checked")].map(x=>x.value);
+      const ok = c.length===2 && c.includes("contraction") && c.includes("vasodilation");
+      if(ok) showFeedback("correct","✅ Correct","<p>Well done.</p>","Continue",()=>nextStep());
+      else{
+        attempts++;
+        if(attempts===1) showFeedback("wrong","❌ Not quite","<p>Try again.</p>","Try again",()=>render());
+        else showFeedback("wrong","❌ Not quite","<p>Correct answers: GI smooth muscles contraction, Local vasodilation.</p>","Continue",()=>nextStep());
+      }
+    }
+
+    function l4Check3(){
+      renderLayout(`
+        <div class="card">
+          <h2 class="check-title">Check 3</h2>
+          <p>VIP and NO causes (select all that apply)</p>
+          <label><input type="checkbox" value="contraction">GI smooth muscles contraction</label><br><br>
+          <label><input type="checkbox" value="relaxation">GI smooth muscles relaxation</label><br><br>
+          <label><input type="checkbox" value="vasodilation">Local vasodilation</label><br><br>
+          <label><input type="checkbox" value="secretion">Increased GI secretion</label><br><br>
+          <button class="primary submit-bar" onclick="l4SubmitCheck3()">Submit</button>
+          <div id="feedback" class="feedback"></div>
+        </div>
+      `);
+    }
+    function l4SubmitCheck3(){
+      const c = [...document.querySelectorAll("input[type='checkbox']:checked")].map(x=>x.value);
+      const ok = c.length===2 && c.includes("relaxation") && c.includes("vasodilation");
+      if(ok) showFeedback("correct","✅ Correct","<p>Well done.</p>","Continue",()=>nextStep());
+      else{
+        attempts++;
+        if(attempts===1) showFeedback("wrong","❌ Not quite","<p>Try again.</p>","Try again",()=>render());
+        else showFeedback("wrong","❌ Not quite","<p>Correct answers: GI smooth muscles relaxation, Local vasodilation.</p>","Continue",()=>nextStep());
+      }
+    }
+
+    function l4Check4(){
+      renderLayout(`
+        <div class="card">
+          <h2 class="check-title">Check 4</h2>
+          <p>Acetylcholine and VIP causes (select all that apply)</p>
+          <label><input type="checkbox" value="contraction">GI smooth muscles contraction</label><br><br>
+          <label><input type="checkbox" value="relaxation">GI smooth muscles relaxation</label><br><br>
+          <label><input type="checkbox" value="vasodilation">Local vasodilation</label><br><br>
+          <label><input type="checkbox" value="secretion">Increased GI secretion</label><br><br>
+          <button class="primary submit-bar" onclick="l4SubmitCheck4()">Submit</button>
+          <div id="feedback" class="feedback"></div>
+        </div>
+      `);
+    }
+    function l4SubmitCheck4(){
+      const c = [...document.querySelectorAll("input[type='checkbox']:checked")].map(x=>x.value);
+      const ok = c.length===3 && c.includes("relaxation") && c.includes("vasodilation") && c.includes("secretion");
+      if(ok) showFeedback("correct","✅ Correct","<p>Well done.</p>","Continue",()=>nextStep());
+      else{
+        attempts++;
+        if(attempts===1) showFeedback("wrong","❌ Not quite","<p>Try again.</p>","Try again",()=>render());
+        else showFeedback("wrong","❌ Not quite","<p>Correct answers: GI smooth muscles relaxation, Local vasodilation, Increased GI secretion.</p>","Continue",()=>nextStep());
+      }
+    }
+
+    function l4Check5(){
+      renderLayout(`
+        <div class="card">
+          <h2 class="check-title">Check 5</h2>
+          <p>Fill the neurotransmitter blanks beside the arrows.</p>
+
+          <div class="l4-wrap">
+            <div class="l4-pathway">
+              <div class="l4-node">EC cells</div>
+              <div class="l4-link-row"><div class="l4-arrow">↓</div><div class="l4-blank ${l4Path.b1?'filled':''}" onclick="l4Place('b1')">${l4Path.b1 || ""}</div></div>
+
+              <div class="l4-node">IPANs</div>
+              <div class="l4-link-row"><div class="l4-arrow">↓</div><div class="l4-blank ${l4Path.b2?'filled':''}" onclick="l4Place('b2')">${l4Path.b2 || ""}</div></div>
+
+              <div class="l4-node">Interneurons</div>
+              <div class="l4-link-row"><div class="l4-arrow">↓</div><div class="l4-blank ${l4Path.b3?'filled':''}" onclick="l4Place('b3')">${l4Path.b3 || ""}</div></div>
+
+              <div class="l4-node">Motor and secretomotor neurons</div>
+              <div class="l4-link-row"><div class="l4-arrow">↓</div></div>
+              <div class="l4-node l4-final">Motility and secretion</div>
+            </div>
+
+            <div class="l4-bank">
+              ${l4Token("Serotonin")}
+              ${l4Token("CGRP and acetylcholine")}
+              ${l4Token("Enkephalin, acetylcholine, dopamine")}
+              <button class="secondary" style="font-size:18px;margin-top:8px;" onclick="l4ResetAllPath()">Reset All</button>
+              <button class="primary" style="font-size:18px;margin-top:8px;" onclick="l4SubmitCheck5()">Submit</button>
+            </div>
+          </div>
+
+          <div id="feedback" class="feedback"></div>
+        </div>
+      `);
+    }
+    function l4Token(txt){
+      const used = [l4Path.b1,l4Path.b2,l4Path.b3].includes(txt);
+      return `<div class="l4-token ${l4Path.selectedToken===txt?'selected':''} ${used?'used':''}" onclick="l4SelectToken('${txt.replace(/'/g,"\\'")}')">${txt}</div>`;
+    }
+    function l4SelectToken(token){
+      if([l4Path.b1,l4Path.b2,l4Path.b3].includes(token)) return;
+      l4Path.selectedToken = token;
+      l4Check5();
+    }
+    function l4Place(slot){
+      if(!l4Path.selectedToken) return;
+      l4Path[slot] = l4Path.selectedToken;
+      l4Path.selectedToken = null;
+      l4Check5();
+    }
+    function l4ResetAllPath(){ l4Path = {b1:null,b2:null,b3:null,selectedToken:null}; l4Check5(); }
+    function l4SubmitCheck5(){
+      const ok = l4Path.b1==="Serotonin" &&
+                 l4Path.b2==="CGRP and acetylcholine" &&
+                 l4Path.b3==="Enkephalin, acetylcholine, dopamine";
+      if(ok){
+        showFeedback("correct","✅ Correct","<p>Great pathway mapping.</p>","Continue",()=>nextStep());
+      }else{
+        attempts++;
+        if(attempts===1) showFeedback("wrong","❌ Not quite","<p>Some placements are incorrect.</p>","Try again",()=>l4Check5());
+        else showFeedback("wrong","❌ Not quite","<p>Correct order: Serotonin → CGRP and acetylcholine → Enkephalin, acetylcholine, dopamine.</p>","Continue",()=>nextStep());
+      }
+    }
+
     function render(){
       if(mode==="main"){ renderMainPage(); return; }
 
+      // Lesson 1
       if(currentLesson===1){
         if(step===1) return l1Fact1();
         if(step===2) return l1Fact2();
@@ -1214,6 +1218,7 @@
         if(step===10) return celebrationScreen();
       }
 
+      // Lesson 2
       if(currentLesson===2){
         if(step===1) return l2Fact1();
         if(step===2) return l2Fact2();
@@ -1224,6 +1229,7 @@
         if(step===7) return celebrationScreen();
       }
 
+      // Lesson 3
       if(currentLesson===3){
         if(step===1) return l3Fact1();
         if(step===2) return l3Check1();
@@ -1237,6 +1243,20 @@
         if(step===10) return quickFireStep();
         if(step===11) return conceptsScreen();
         if(step===12) return celebrationScreen();
+      }
+
+      // Lesson 4
+      if(currentLesson===4){
+        if(step===1) return l4Fact1();
+        if(step===2) return l4Fact2();
+        if(step===3) return l4Check1();
+        if(step===4) return l4Fact3();
+        if(step===5) return l4Fact4();
+        if(step===6) return l4Check2();
+        if(step===7) return l4Check3();
+        if(step===8) return l4Check4();
+        if(step===9) return l4Check5();
+        if(step===10) return celebrationScreen();
       }
 
       renderMainPage();
