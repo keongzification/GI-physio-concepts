@@ -3,11 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Physiology Quest V4</title>
+  <title>Physiology Quest</title>
   <style>
     :root{
       --green:#58cc02;
       --darkBlue:#163a5f;
+      --gray:#7a7a7a;
     }
     *{box-sizing:border-box}
     body{
@@ -16,26 +17,17 @@
       background:#f5f7fb;
     }
 
-    .layout{
-      display:flex;
-      min-height:100vh;
-    }
-
-    /* LEFT SIDEBAR */
+    .layout{display:flex;min-height:100vh;}
     .sidebar{
       width:280px;
-      background:#ffffff;
+      background:#fff;
       border-right:1px solid #e5e7eb;
       padding:18px;
       position:sticky;
       top:0;
       height:100vh;
     }
-    .sidebar h2{
-      margin:0 0 14px;
-      font-size:22px;
-      color:#000;
-    }
+    .sidebar h2{margin:0 0 12px;font-size:22px;color:#000;}
     .side-btn{
       width:100%;
       border:none;
@@ -66,270 +58,141 @@
       max-width:980px;
       margin:0 auto;
       padding:20px;
+      width:100%;
     }
 
-    .progress-text{
-      margin:0 0 8px;
-      font-size:18px;
-      color:#2c3e50;
-    }
+    .progress-text{margin:0 0 8px;font-size:18px;color:#2c3e50;}
     .progress{
-      width:100%;
-      height:18px;
-      background:#ddd;
-      border-radius:20px;
-      overflow:hidden;
-      margin-bottom:14px;
+      width:100%;height:18px;background:#ddd;border-radius:20px;overflow:hidden;margin-bottom:14px;
     }
-    .progress-fill{
-      height:100%;
-      background:var(--green);
-      transition:.4s;
-    }
+    .progress-fill{height:100%;background:var(--green);transition:.4s;}
 
     .card{
-      background:#fff;
-      border-radius:20px;
-      padding:25px;
-      box-shadow:0 2px 10px rgba(0,0,0,.12);
+      background:#fff;border-radius:20px;padding:25px;box-shadow:0 2px 10px rgba(0,0,0,.12);
     }
-    .center{text-align:center}
+    .center{text-align:center;}
 
-    /* Requested typography */
-    .check-title{
-      font-size:22px;
-      color:#000;
-      margin:0 0 14px;
-    }
-    .card p, .card li, .card label, .match-card, .option, input[type=text]{
-      font-size:24px;
-      color:var(--darkBlue);
-      line-height:1.35;
+    /* Requested */
+    .check-title{font-size:18px;color:#000;margin:0 0 14px;}
+    .card p,.card li,.card label,.match-card,.option,input[type=text]{
+      font-size:24px;color:var(--darkBlue);line-height:1.35;
     }
 
     button{
-      border:none;
-      border-radius:12px;
-      cursor:pointer;
-      margin-top:10px;
-      font-weight:700;
-      font-size:24px;
-      padding:12px 18px;
+      border:none;border-radius:12px;cursor:pointer;margin-top:10px;font-weight:700;
+      font-size:24px;padding:12px 18px;
     }
     .primary{background:var(--green);color:#fff;}
     .submit-bar{display:block;width:100%;text-align:center;}
 
-    /* Larger checkbox */
-    input[type=checkbox]{
-      transform:scale(1.35);
-      margin-right:10px;
-      vertical-align:middle;
-    }
+    /* Check 1 checkbox larger again */
+    input[type=checkbox]{transform:scale(1.55);margin-right:12px;vertical-align:middle;}
 
     .option{
-      display:block;
-      width:100%;
-      border:1px solid #ccc;
-      background:#fff;
-      text-align:left;
-      border-radius:12px;
-      margin-top:12px;
-      padding:14px;
+      display:block;width:100%;border:1px solid #ccc;background:#fff;text-align:left;border-radius:12px;
+      margin-top:12px;padding:14px;
     }
 
-    .match-grid{
-      display:grid;
-      grid-template-columns:1fr 1fr;
-      gap:12px;
-      margin-top:16px;
+    .hint-grey{
+      color:var(--gray)!important;
+      font-size:20px!important;
+      margin-top:8px;
+    }
+
+    .match-grid-2{
+      display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px;
+    }
+    .match-grid-3{
+      display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-top:16px;
     }
     .match-card{
-      padding:15px;
-      border:2px solid #ccc;
-      border-radius:12px;
-      cursor:pointer;
-      background:#fff;
-      text-align:center;
-      transition:.2s;
-      user-select:none;
+      padding:15px;border:2px solid #ccc;border-radius:12px;cursor:pointer;background:#fff;text-align:center;
+      transition:.2s;user-select:none;
     }
     .match-card.selected{background:#ffe8a3;border:3px solid #ffb300;transform:scale(1.03);}
     .match-card.correct{background:#d4f8d4;border:3px solid var(--green);cursor:default;}
     .match-card.wrong{background:#ffd8d8;border:3px solid red;}
 
     input[type=text]{
-      width:100%;
-      padding:12px;
-      border-radius:12px;
-      border:1px solid #ccc;
-      margin-top:8px;
+      width:100%;padding:12px;border-radius:12px;border:1px solid #ccc;margin-top:8px;
     }
 
     .feedback{
-      display:none;
-      margin-top:16px;
-      border-radius:14px;
-      padding:16px;
-      box-shadow:0 2px 8px rgba(0,0,0,.08);
+      display:none;margin-top:16px;border-radius:14px;padding:16px;box-shadow:0 2px 8px rgba(0,0,0,.08);
     }
     .feedback.correct{display:block;background:#d4f8d4;border:1px solid var(--green);}
     .feedback.wrong{display:block;background:#ffd8d8;border:1px solid #e74c3c;}
     .feedback h3{margin:0 0 8px;font-size:26px;color:#000;}
 
-    /* Quick Fire intro */
-    .quick-intro{
-      min-height:300px;
-      display:flex;
-      align-items:center;
-      justify-content:center;
+    /* Quick Fire intro centered + animated fire */
+    .quick-intro-screen{
+      min-height:65vh;display:flex;align-items:center;justify-content:center;text-align:center;
     }
-    .quick-intro h1{
-      margin:0;
-      font-size:58px;
-      color:#ff5a1f;
-      text-align:center;
+    .quick-wrap{display:flex;align-items:center;gap:14px;}
+    .fire-icon{
+      font-size:70px;line-height:1;
+      animation:flicker .9s infinite alternate;
+      filter:drop-shadow(0 0 8px rgba(255,90,31,.55));
+      transform-origin:center bottom;
+    }
+    .quick-text{font-size:54px;color:#ff5a1f;font-weight:800;}
+    @keyframes flicker{
+      0%{transform:scale(1) rotate(-2deg);}
+      25%{transform:scale(1.08) rotate(2deg);}
+      50%{transform:scale(0.96) rotate(-1deg);}
+      75%{transform:scale(1.1) rotate(1deg);}
+      100%{transform:scale(1) rotate(-2deg);}
     }
 
     /* Flashcard */
     .flash-wrap{perspective:1000px;}
-    .flash-inner{
-      position:relative;
-      width:100%;
-      min-height:360px;
-      transition:transform .7s;
-      transform-style:preserve-3d;
-    }
+    .flash-inner{position:relative;width:100%;min-height:360px;transition:transform .7s;transform-style:preserve-3d;}
     .flash-inner.flipped{transform:rotateY(180deg);}
     .flash-front,.flash-back{
-      position:absolute;
-      width:100%;
-      min-height:360px;
-      backface-visibility:hidden;
-      border-radius:20px;
-      padding:25px;
-      box-sizing:border-box;
-      box-shadow:0 2px 10px rgba(0,0,0,.12);
-      background:#fff;
+      position:absolute;width:100%;min-height:360px;backface-visibility:hidden;border-radius:20px;padding:25px;
+      box-sizing:border-box;box-shadow:0 2px 10px rgba(0,0,0,.12);background:#fff;
     }
     .flash-back{transform:rotateY(180deg);}
     .flash-back.correct{background:#d4f8d4;border:1px solid var(--green);}
     .flash-back.wrong{background:#ffd8d8;border:1px solid #e74c3c;}
     .flash-title{font-size:30px;color:#000;margin:0 0 12px;}
 
-    /* Concepts fly animation */
+    /* Concept fly */
     .flying-concept{
-      position:fixed;
-      z-index:9999;
-      background:#fff8cc;
-      border:2px solid #f3c623;
-      border-radius:10px;
-      padding:8px 10px;
-      font-size:16px;
-      color:#5b4b00;
-      box-shadow:0 4px 10px rgba(0,0,0,.15);
-      pointer-events:none;
+      position:fixed;z-index:9999;background:#fff8cc;border:2px solid #f3c623;border-radius:10px;padding:8px 10px;
+      font-size:16px;color:#5b4b00;box-shadow:0 4px 10px rgba(0,0,0,.15);pointer-events:none;
     }
-
     .concept-note{
-      margin-top:14px;
-      padding:12px;
-      border-radius:10px;
-      background:#ecfdf3;
-      border:1px solid #9ee6b1;
-      color:#116530;
-      font-size:20px;
-      font-weight:700;
-      display:none;
+      margin-top:14px;padding:12px;border-radius:10px;background:#ecfdf3;border:1px solid #9ee6b1;color:#116530;
+      font-size:20px;font-weight:700;display:none;
     }
 
-    /* Inventory modal */
+    /* Modal */
     .modal{
-      display:none;
-      position:fixed;
-      inset:0;
-      background:rgba(0,0,0,.45);
-      z-index:2000;
-      align-items:center;
-      justify-content:center;
+      display:none;position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:2000;align-items:center;justify-content:center;
     }
     .modal.show{display:flex;}
     .modal-content{
-      width:min(720px,92vw);
-      max-height:80vh;
-      overflow:auto;
-      background:#fff;
-      border-radius:18px;
-      padding:22px;
-      position:relative;
+      width:min(720px,92vw);max-height:80vh;overflow:auto;background:#fff;border-radius:18px;padding:22px;position:relative;
       box-shadow:0 12px 30px rgba(0,0,0,.3);
     }
-    .close-x{
-      position:absolute;
-      right:14px;
-      top:10px;
-      font-size:30px;
-      line-height:1;
-      cursor:pointer;
-      color:#333;
-      font-weight:700;
-    }
-    .modal-content h3{
-      margin:0 0 12px;
-      font-size:28px;
-      color:#000;
-    }
-    .modal-content li{
-      font-size:22px;
-      color:var(--darkBlue);
-      margin:8px 0;
-    }
+    .close-x{position:absolute;right:14px;top:10px;font-size:30px;line-height:1;cursor:pointer;color:#333;font-weight:700;}
+    .modal-content h3{margin:0 0 12px;font-size:28px;color:#000;}
+    .modal-content li{font-size:22px;color:var(--darkBlue);margin:8px 0;}
 
     /* Celebration */
     .celebration{
-      position:relative;
-      overflow:hidden;
-      min-height:520px;
-      display:flex;
-      align-items:center;
-      justify-content:center;
-      text-align:center;
+      position:relative;overflow:hidden;min-height:520px;display:flex;align-items:center;justify-content:center;text-align:center;
     }
-    .trophy-wrap{
-      position:relative;
-      z-index:5;
-    }
-    .trophy{
-      font-size:180px;
-      line-height:1;
-      filter:drop-shadow(0 6px 12px rgba(0,0,0,.2));
-    }
+    .trophy-wrap{position:relative;z-index:5;}
+    .trophy{font-size:180px;line-height:1;filter:drop-shadow(0 6px 12px rgba(0,0,0,.2));}
     .trophy-label{
-      margin-top:10px;
-      display:inline-block;
-      background:#fff;
-      color:#000;
-      padding:10px 16px;
-      border-radius:12px;
-      font-size:34px;
-      font-weight:800;
-      border:3px solid #ffd54a;
+      margin-top:10px;display:inline-block;background:#fff;color:#000;padding:10px 16px;border-radius:12px;
+      font-size:34px;font-weight:800;border:3px solid #ffd54a;
     }
-    .firework{
-      position:absolute;
-      width:8px;height:8px;
-      border-radius:50%;
-      opacity:0;
-      animation:boom 2s infinite;
-    }
-    .firework::before, .firework::after{
-      content:"";
-      position:absolute;
-      inset:-2px;
-      border-radius:50%;
-      border:2px solid currentColor;
-      transform:scale(0.2);
-      opacity:.8;
-      animation:ring 2s infinite;
+    .firework{position:absolute;width:8px;height:8px;border-radius:50%;opacity:0;animation:boom 2s infinite;}
+    .firework::before,.firework::after{
+      content:"";position:absolute;inset:-2px;border-radius:50%;border:2px solid currentColor;transform:scale(.2);opacity:.8;animation:ring 2s infinite;
     }
     @keyframes boom{
       0%{transform:translate(0,0) scale(.1);opacity:1;}
@@ -341,593 +204,872 @@
       100%{transform:scale(4.5);opacity:0;}
     }
 
+    .lesson-btn{width:100%;margin:10px 0;}
+    .lesson-btn.locked{background:#ccc;color:#666;cursor:not-allowed;}
+
     @media (max-width:980px){
       .layout{flex-direction:column;}
       .sidebar{
-        width:100%;
-        height:auto;
-        position:relative;
-        border-right:none;
-        border-bottom:1px solid #e5e7eb;
+        width:100%;height:auto;position:relative;border-right:none;border-bottom:1px solid #e5e7eb;
       }
+      .quick-text{font-size:40px;}
+      .fire-icon{font-size:56px;}
     }
   </style>
 </head>
 <body>
-<div id="app"></div>
+  <div id="app"></div>
 
-<script>
-  // ---------------- STATE ----------------
-  let step = 0;
-  let attempts = 0;
-  let selected = null;
-  let matches = 0;
-  let interactionLocked = false;
-  let pendingAction = null;
+  <script>
+    // ---------- GLOBAL STATE ----------
+    let mode = "main"; // main | lesson
+    let currentLesson = null; // 1 | 2
+    let step = 0;
+    let attempts = 0;
+    let pendingAction = null;
 
-  const TOTAL_PROGRESS_STEPS = 11; // Fact1, Fact2, Check1-4, Flash1-4, Concepts earned
-  const LESSON_CONCEPTS = [
-    "1-1 ENS located in submucosa and muscularis externa.",
-    "1-2 Myenteric plexus regulates motility.",
-    "1-3 Submucosal plexus regulates secretion and local blood flow."
-  ];
-  let collectedConcepts = [];
-  let flashAttempts = [0,0,0,0];
+    let collectedConcepts = [];
+    let lessonCompleted = {1:false, 2:false};
 
-  const flashcards = [
-    { q:"Name the ENS in the muscularis externa", answers:["myenteric plexus","myenteric"] },
-    { q:"Name the ENS in the submucosa", answers:["submucosal plexus","submucosal"] },
-    { q:"Primary activity in the GI tract regulated by the myenteric plexus", answers:["motility"] },
-    { q:"Primary activity in the GI tract regulated by the submucosal plexus", answers:["secretion and local blood flow","local blood flow and secretion","secretion"] }
-  ];
+    // Check states
+    let selected = null, matches = 0, interactionLocked = false;
+    let l2selLeft = null, l2selMid = null, l2matched = 0;
 
-  const app = document.getElementById("app");
+    // Flash state
+    let flashState = null; // {phase, baseDeck, deck, idx, wrong[]}
 
-  // ---------------- UTILS ----------------
-  function getProgressIndex(s){
-    if (s===1) return 1;
-    if (s===2) return 2;
-    if (s===3) return 3;
-    if (s===4) return 4;
-    if (s===5) return 5;
-    if (s===6) return 6;
-    if (s===8) return 7;
-    if (s===9) return 8;
-    if (s===10) return 9;
-    if (s===11) return 10;
-    if (s===12) return 11;
-    return 0;
-  }
+    const app = document.getElementById("app");
 
-  function progressBar(){
-    const idx = getProgressIndex(step);
-    const p = (idx / TOTAL_PROGRESS_STEPS) * 100;
-    return `
-      <p class="progress-text">${idx} of ${TOTAL_PROGRESS_STEPS}</p>
-      <div class="progress"><div class="progress-fill" style="width:${p}%"></div></div>
-    `;
-  }
+    // ---------- CONTENT ----------
+    const lesson1Concepts = [
+      "1-1 ENS located in submucosa and muscularis externa.",
+      "1-2 Myenteric plexus regulates motility.",
+      "1-3 Submucosal plexus regulates secretion and local blood flow."
+    ];
+    const lesson2Concepts = [
+      "1-4 IPANs and interneurons integrate local and extrinsic signals.",
+      "1-5 Motor neurons regulate smooth muscle and motility.",
+      "1-6 Secretomotor neurons regulate glands and secretion."
+    ];
 
-  function renderLayout(mainHtml,{showProgress=true}={}){
-    app.innerHTML = `
-      <div class="layout">
-        <aside class="sidebar">
-          <h2>Game Panel</h2>
-          <button class="side-btn save" onclick="saveGame()">💾 Save Game</button>
-          <button class="side-btn load" onclick="loadGame()">📂 Load Game</button>
+    const lesson1Flash = [
+      { q:"Name the ENS in the muscularis externa", answers:["myenteric plexus","myenteric"], feedback:"Myenteric plexus" },
+      { q:"Name the ENS in the submucosa", answers:["submucosal plexus","submucosal"], feedback:"Submucosal plexus" },
+      { q:"Primary activity in the GI tract regulated by the myenteric plexus", answers:["motility"], feedback:"Motility" },
+      { q:"Primary activity in the GI tract regulated by the submucosal plexus", answers:["secretion and local blood flow","local blood flow and secretion","secretion"], feedback:"Secretion and local blood flow" }
+    ];
 
-          <div id="inventoryBtn" class="inventory" onclick="openInventoryModal()">
-            Concept Inventory (<span id="invCount">${collectedConcepts.length}</span>)
-          </div>
-        </aside>
+    const lesson2FlashOnly = [
+      { q:"Name the neurons in the plexus that release neurotransmitters to smooth muscles.", answers:["motor neurons","motor neuron"], feedback:"Motor neurons" },
+      { q:"Name the neurons in the plexus that release neurotransmitters to glands.", answers:["secretomotor neurons","secretomotor neuron"], feedback:"Secretomotor neurons" },
+      { q:"Name the neurons that integrate local and extrinsic input signals.", answers:["ipans and interneurons","intrinsic primary afferent neurons and interneurons","ipans & interneurons","ipans"], feedback:"IPANs and interneurons" }
+    ];
 
-        <main class="content">
-          ${showProgress ? progressBar() : ""}
-          ${mainHtml}
-        </main>
-      </div>
-
-      <div id="inventoryModal" class="modal" onclick="closeInventoryModal(event)">
-        <div class="modal-content" onclick="event.stopPropagation()">
-          <div class="close-x" onclick="closeInventoryModal()">×</div>
-          <h3>Concept Inventory (${collectedConcepts.length})</h3>
-          ${
-            collectedConcepts.length
-              ? `<ul>${collectedConcepts.map(c=>`<li>${c}</li>`).join("")}</ul>`
-              : `<p style="font-size:22px;color:#555;">No concepts collected yet.</p>`
-          }
-        </div>
-      </div>
-    `;
-  }
-
-  function showFeedback(type,title,messageHtml,buttonText,actionFn){
-    const box = document.getElementById("feedback");
-    if(!box) return;
-    pendingAction = actionFn;
-    box.className = `feedback ${type}`;
-    box.innerHTML = `
-      <h3>${title}</h3>
-      <div>${messageHtml}</div>
-      <button class="primary" onclick="runFeedbackAction()">${buttonText}</button>
-    `;
-    box.scrollIntoView({behavior:"smooth",block:"end"});
-  }
-
-  function runFeedbackAction(){
-    if(typeof pendingAction === "function"){
-      const fn = pendingAction;
-      pendingAction = null;
-      fn();
+    // ---------- HELPERS ----------
+    function normalize(t){
+      return (t || "").toLowerCase().replace(/[^\w\s&]/g,"").replace(/\s+/g," ").trim();
     }
-  }
 
-  function nextStep(){
-    step++;
-    attempts = 0;
-    selected = null;
-    matches = 0;
-    interactionLocked = false;
-    render();
-  }
-
-  function normalize(t){
-    return t.toLowerCase().replace(/[^\w\s]/g,"").replace(/\s+/g," ").trim();
-  }
-
-  // ---------------- SAVE / LOAD ----------------
-  function saveGame(){
-    const state = {
-      step, attempts, collectedConcepts, flashAttempts
-    };
-    localStorage.setItem("ens_save_v1", JSON.stringify(state));
-    alert("Game saved!");
-  }
-
-  function loadGame(){
-    const raw = localStorage.getItem("ens_save_v1");
-    if(!raw){ alert("No saved game found."); return; }
-    try{
-      const s = JSON.parse(raw);
-      step = s.step ?? 0;
-      attempts = s.attempts ?? 0;
-      collectedConcepts = Array.isArray(s.collectedConcepts) ? s.collectedConcepts : [];
-      flashAttempts = Array.isArray(s.flashAttempts) ? s.flashAttempts : [0,0,0,0];
-      render();
-      alert("Game loaded!");
-    }catch(e){
-      alert("Failed to load save.");
+    function getProgressTotal(lesson){
+      // Lesson 1: 2 facts + 4 checks + 4 flash + concept = 11
+      // Lesson 2: 2 facts + 1 check + 7 flash + concept = 11
+      return 11;
     }
-  }
 
-  // ---------------- INVENTORY MODAL ----------------
-  function openInventoryModal(){
-    const m = document.getElementById("inventoryModal");
-    if(m) m.classList.add("show");
-  }
-  function closeInventoryModal(evt){
-    if(!evt || evt.target.id==="inventoryModal" || evt.target.classList.contains("close-x")){
-      const m = document.getElementById("inventoryModal");
-      if(m) m.classList.remove("show");
-    }
-  }
-
-  // ---------------- SCREENS ----------------
-  function startPage(){
-    renderLayout(`
-      <div class="card center">
-        <h1 style="font-size:42px;color:#000;margin:0 0 10px;">Unit 1: ENS Structure</h1>
-        <h3 style="font-size:28px;color:#163a5f;margin:0 0 18px;">Lesson 1: Location and Function of ENS</h3>
-        <button class="primary" onclick="nextStep()">Start Lesson</button>
-      </div>
-    `,{showProgress:false});
-  }
-
-  function fact1(){
-    renderLayout(`
-      <div class="card">
-        <h2 class="check-title">Fact 1</h2>
-        <p>The ENS is located within the submucosa and muscularis externa of the GI tract wall.</p>
-        <button class="primary submit-bar" onclick="nextStep()">Next</button>
-      </div>
-    `);
-  }
-
-  function fact2(){
-    renderLayout(`
-      <div class="card">
-        <h2 class="check-title">Fact 2</h2>
-        <p>The ENS can be divided into two plexuses:</p>
-        <ol>
-          <li>Myenteric plexus is located in the muscularis externa and primarily regulates motility.</li>
-          <li>Submucosal plexus is located in the submucosa and primarily regulates secretion and local blood flow.</li>
-        </ol>
-        <button class="primary submit-bar" onclick="nextStep()">Next</button>
-      </div>
-    `);
-  }
-
-  function check1(){
-    renderLayout(`
-      <div class="card">
-        <h2 class="check-title">Check 1</h2>
-        <p>The ENS is located in which layer of the wall of the GI tract? Select all that apply.</p>
-
-        <label><input type="checkbox" value="muc">Mucosa</label><br><br>
-        <label><input type="checkbox" value="sub">Submucosa</label><br><br>
-        <label><input type="checkbox" value="mus">Muscularis externa</label><br><br>
-        <label><input type="checkbox" value="ser">Serosa</label><br><br>
-
-        <button class="primary submit-bar" onclick="submitCheck1()">Submit</button>
-        <div id="feedback" class="feedback"></div>
-      </div>
-    `);
-  }
-
-  function submitCheck1(){
-    const c = [...document.querySelectorAll("input[type='checkbox']:checked")].map(x=>x.value);
-    const ok = c.length===2 && c.includes("sub") && c.includes("mus");
-
-    if(ok){
-      showFeedback("correct","✅ Correct","<p>Great job.</p>","Continue",()=>nextStep());
-    }else{
-      attempts++;
-      if(attempts===1){
-        showFeedback("wrong","❌ Not quite","<p>That is not correct yet.</p>","Try again",()=>render());
-      }else{
-        showFeedback(
-          "wrong",
-          "❌ Not quite",
-          "<p>The ENS is located within the submucosa and muscularis externa of the GI tract wall</p>",
-          "Continue",
-          ()=>nextStep()
-        );
+    function getProgressCurrent(){
+      if(mode!=="lesson") return 0;
+      if(currentLesson===1){
+        if(step===1) return 1;
+        if(step===2) return 2;
+        if(step===3) return 3;
+        if(step===4) return 4;
+        if(step===5) return 5;
+        if(step===6) return 6;
+        if(step===8 && flashState){
+          if(flashState.phase==="base") return 6 + Math.min(flashState.idx+1, flashState.baseDeck.length);
+          return 10; // reinforcement phase
+        }
+        if(step===9) return 11;
       }
+      if(currentLesson===2){
+        if(step===1) return 1;
+        if(step===2) return 2;
+        if(step===3) return 3;
+        if(step===5 && flashState){
+          if(flashState.phase==="base") return 3 + Math.min(flashState.idx+1, flashState.baseDeck.length);
+          return 10;
+        }
+        if(step===6) return 11;
+      }
+      return 0;
     }
-  }
 
-  function check2(){
-    selected = null; matches = 0; interactionLocked = false;
-    renderLayout(`
-      <div class="card">
-        <h2 class="check-title">Check 2</h2>
-        <p>The ENS can be divided into two: myenteric plexus and submucosal plexus.</p>
-        <p>Match the plexus to the correct location.</p>
-
-        <div class="match-grid">
-          <div id="myenteric" class="match-card" data-side="left" onclick="pickLeft(this,'myenteric')">Myenteric plexus</div>
-          <div class="match-card" onclick="matchLocation(this,'submucosa')">Submucosa</div>
-
-          <div id="submucosal" class="match-card" data-side="left" onclick="pickLeft(this,'submucosal')">Submucosal plexus</div>
-          <div class="match-card" onclick="matchLocation(this,'muscularis')">Muscularis externa</div>
-        </div>
-
-        <div id="feedback" class="feedback"></div>
-      </div>
-    `);
-  }
-
-  function pickLeft(card,val){
-    if(interactionLocked || card.classList.contains("correct")) return;
-    document.querySelectorAll(".match-card[data-side='left']").forEach(c=>c.classList.remove("selected"));
-    card.classList.add("selected");
-    selected = val;
-  }
-
-  function matchLocation(card,target){
-    if(interactionLocked || !selected || card.classList.contains("correct")) return;
-    const ok = (selected==="myenteric" && target==="muscularis") || (selected==="submucosal" && target==="submucosa");
-    const left = document.getElementById(selected);
-
-    if(ok){
-      left.classList.remove("selected");
-      left.classList.add("correct");
-      card.classList.add("correct");
-      selected = null;
-      matches++;
-      if(matches===2){
-        interactionLocked = true;
-        showFeedback("correct","✅ Correct","<p>Excellent matching.</p>","Continue",()=>nextStep());
-      }
-    }else{
-      left.classList.add("wrong");
-      card.classList.add("wrong");
-      interactionLocked = true;
-      attempts++;
-      if(attempts===1){
-        showFeedback("wrong","❌ Not quite","<p>That pair is incorrect.</p>","Try again",()=>render());
-      }else{
-        showFeedback(
-          "wrong",
-          "❌ Not quite",
-          "<p>Correct matches:</p><ul><li>Myenteric plexus → Muscularis externa</li><li>Submucosal plexus → Submucosa</li></ul>",
-          "Continue",
-          ()=>nextStep()
-        );
-      }
+    function showProgressForStep(){
+      if(mode!=="lesson") return false;
+      if(currentLesson===1 && (step===7 || step===10)) return false; // intro + celebration
+      if(currentLesson===2 && (step===4 || step===7)) return false;
+      return true;
     }
-  }
 
-  function check3(){
-    selected = null; matches = 0; interactionLocked = false;
-    renderLayout(`
-      <div class="card">
-        <h2 class="check-title">Check 3</h2>
-        <p>Each plexus regulates a certain activity of the GI tract. Match the plexus to the primary activity they regulate.</p>
-
-        <div class="match-grid">
-          <div id="myenteric" class="match-card" data-side="left" onclick="pickLeft(this,'myenteric')">Myenteric plexus</div>
-          <div class="match-card" onclick="matchFunction(this,'secretion')">Secretion and local blood flow</div>
-
-          <div id="submucosal" class="match-card" data-side="left" onclick="pickLeft(this,'submucosal')">Submucosal plexus</div>
-          <div class="match-card" onclick="matchFunction(this,'motility')">Motility</div>
-        </div>
-
-        <div id="feedback" class="feedback"></div>
-      </div>
-    `);
-  }
-
-  function matchFunction(card,val){
-    if(interactionLocked || !selected || card.classList.contains("correct")) return;
-    const ok = (selected==="myenteric" && val==="motility") || (selected==="submucosal" && val==="secretion");
-    const left = document.getElementById(selected);
-
-    if(ok){
-      left.classList.remove("selected");
-      left.classList.add("correct");
-      card.classList.add("correct");
-      selected = null;
-      matches++;
-      if(matches===2){
-        interactionLocked = true;
-        showFeedback(
-          "correct",
-          "✅ Correct",
-          "<p><b>Useful mnemonic:</b><br><b>M</b>yenteric → <b>M</b>otility<br><b>S</b>ubmucosal → <b>S</b>ecretion (and local blood flow)</p>",
-          "Continue",
-          ()=>nextStep()
-        );
-      }
-    }else{
-      left.classList.add("wrong");
-      card.classList.add("wrong");
-      interactionLocked = true;
-      attempts++;
-      if(attempts===1){
-        showFeedback("wrong","❌ Not quite","<p>That pair is incorrect.</p>","Try again",()=>render());
-      }else{
-        showFeedback(
-          "wrong",
-          "❌ Not quite",
-          "<p>Correct matches:</p><ul><li>Myenteric plexus → Motility</li><li>Submucosal plexus → Secretion and local blood flow</li></ul>",
-          "Continue",
-          ()=>nextStep()
-        );
-      }
-    }
-  }
-
-  function check4(){
-    renderLayout(`
-      <div class="card">
-        <h2 class="check-title">Check 4</h2>
-        <p>Hirschsprung disease is also known as congenital aganglionic megacolon.</p>
-        <p>Aganglionic means absence of ganglion cells (the neurons) in the wall of the large intestine (colon).</p>
-        <p>What is expected to happen?</p>
-
-        <button class="option" onclick="submitCheck4(true)">Reduced colonic motility causing constipation</button>
-        <button class="option" onclick="submitCheck4(false)">Increased colonic motility causing diarrhea</button>
-
-        <div id="feedback" class="feedback"></div>
-      </div>
-    `);
-  }
-
-  function submitCheck4(correct){
-    if(correct){
-      showFeedback("correct","✅ Correct","<p>Exactly.</p>","Continue",()=>nextStep());
-    }else{
-      attempts++;
-      if(attempts===1){
-        showFeedback("wrong","❌ Not quite","<p>That is not correct yet.</p>","Try again",()=>render());
-      }else{
-        showFeedback(
-          "wrong",
-          "❌ Not quite",
-          "<p>Expected finding: <b>Reduced colonic motility causing constipation</b>.</p>",
-          "Continue",
-          ()=>nextStep()
-        );
-      }
-    }
-  }
-
-  function quickFireIntro(){
-    renderLayout(`
-      <div class="card quick-intro center">
-        <h1>🔥 Quick Fire Round</h1>
-      </div>
-    `,{showProgress:false});
-    setTimeout(()=>nextStep(),1400);
-  }
-
-  function renderFlash(idx){
-    const item = flashcards[idx];
-    renderLayout(`
-      <div class="flash-wrap">
-        <div class="flash-inner" id="flashInner">
-          <div class="flash-front">
-            <h2 class="flash-title">Quick Fire</h2>
-            <p>${item.q}</p>
-            <input id="flashInput" type="text" autocomplete="off" />
-            <button class="primary submit-bar" onclick="submitFlash(${idx})">Submit</button>
-          </div>
-          <div class="flash-back" id="flashBack"></div>
-        </div>
-      </div>
-    `);
-
-    const inp = document.getElementById("flashInput");
-    if(inp) inp.focus();
-  }
-
-  function submitFlash(idx){
-    const item = flashcards[idx];
-    const ans = normalize(document.getElementById("flashInput").value);
-    const accepted = item.answers.map(normalize);
-    const flashInner = document.getElementById("flashInner");
-    const flashBack = document.getElementById("flashBack");
-
-    if(accepted.includes(ans)){
-      flashBack.className = "flash-back correct";
-      flashBack.innerHTML = `
-        <h2 class="flash-title">✅ Correct</h2>
-        <p>${item.answers[0]}</p>
-        <button class="primary submit-bar" onclick="nextStep()">Continue</button>
+    function progressBarHTML(){
+      const current = getProgressCurrent();
+      const total = getProgressTotal(currentLesson);
+      const pct = (current/total)*100;
+      return `
+        <p class="progress-text">${current} of ${total}</p>
+        <div class="progress"><div class="progress-fill" style="width:${pct}%"></div></div>
       `;
-      flashInner.classList.add("flipped");
-    }else{
-      flashAttempts[idx]++;
-      if(flashAttempts[idx]===1){
-        flashBack.className = "flash-back wrong";
-        flashBack.innerHTML = `
-          <h2 class="flash-title">❌ Not quite</h2>
-          <p>Try again.</p>
-          <button class="primary submit-bar" onclick="flashTryAgain()">Try again</button>
-        `;
-      }else{
-        flashBack.className = "flash-back wrong";
-        flashBack.innerHTML = `
-          <h2 class="flash-title">❌ Not quite</h2>
-          <p>Correct answer: <b>${item.answers[0]}</b></p>
-          <button class="primary submit-bar" onclick="nextStep()">Continue</button>
-        `;
-      }
-      flashInner.classList.add("flipped");
     }
-  }
 
-  function flashTryAgain(){
-    const flashInner = document.getElementById("flashInner");
-    flashInner.classList.remove("flipped");
-    setTimeout(()=>{
+    function renderLayout(mainHTML){
+      const showProgress = showProgressForStep();
+      app.innerHTML = `
+        <div class="layout">
+          <aside class="sidebar">
+            <h2>Game Panel</h2>
+            <button class="side-btn save" onclick="saveGame()">💾 Save Game</button>
+            <button class="side-btn load" onclick="loadGame()">📂 Load Game</button>
+
+            <div id="inventoryBtn" class="inventory" onclick="openInventoryModal()">
+              Concept Inventory (<span id="invCount">${collectedConcepts.length}</span>)
+            </div>
+          </aside>
+
+          <main class="content">
+            ${showProgress ? progressBarHTML() : ""}
+            ${mainHTML}
+          </main>
+        </div>
+
+        <div id="inventoryModal" class="modal" onclick="closeInventoryModal(event)">
+          <div class="modal-content" onclick="event.stopPropagation()">
+            <div class="close-x" onclick="closeInventoryModal()">×</div>
+            <h3>Concept Inventory (${collectedConcepts.length})</h3>
+            ${
+              collectedConcepts.length
+                ? `<ul>${collectedConcepts.map(c=>`<li>${c}</li>`).join("")}</ul>`
+                : `<p style="font-size:22px;color:#555;">No concepts collected yet.</p>`
+            }
+          </div>
+        </div>
+      `;
+    }
+
+    function showFeedback(type,title,message,buttonText,fn){
+      const box = document.getElementById("feedback");
+      if(!box) return;
+      pendingAction = fn;
+      box.className = `feedback ${type}`;
+      box.innerHTML = `
+        <h3>${title}</h3>
+        <div>${message}</div>
+        <button class="primary" onclick="runFeedbackAction()">${buttonText}</button>
+      `;
+      box.scrollIntoView({behavior:"smooth", block:"end"});
+    }
+
+    function runFeedbackAction(){
+      if(typeof pendingAction==="function"){
+        const f = pendingAction;
+        pendingAction = null;
+        f();
+      }
+    }
+
+    function nextStep(){
+      step++;
+      attempts = 0;
+      selected = null;
+      matches = 0;
+      interactionLocked = false;
+      render();
+    }
+
+    // ---------- SAVE/LOAD ----------
+    function saveGame(){
+      const state = {
+        mode, currentLesson, step, attempts,
+        collectedConcepts, lessonCompleted,
+        selected, matches, interactionLocked,
+        l2selLeft, l2selMid, l2matched,
+        flashState
+      };
+      localStorage.setItem("ens_save_v2", JSON.stringify(state));
+      alert("Game saved!");
+    }
+
+    function loadGame(){
+      const raw = localStorage.getItem("ens_save_v2");
+      if(!raw){ alert("No saved game found."); return; }
+      try{
+        const s = JSON.parse(raw);
+        mode = s.mode ?? "main";
+        currentLesson = s.currentLesson ?? null;
+        step = s.step ?? 0;
+        attempts = s.attempts ?? 0;
+        collectedConcepts = Array.isArray(s.collectedConcepts) ? s.collectedConcepts : [];
+        lessonCompleted = s.lessonCompleted || {1:false,2:false};
+        selected = s.selected ?? null;
+        matches = s.matches ?? 0;
+        interactionLocked = !!s.interactionLocked;
+        l2selLeft = s.l2selLeft ?? null;
+        l2selMid = s.l2selMid ?? null;
+        l2matched = s.l2matched ?? 0;
+        flashState = s.flashState ?? null;
+        render();
+        alert("Game loaded!");
+      }catch(e){
+        alert("Failed to load save.");
+      }
+    }
+
+    // ---------- INVENTORY ----------
+    function openInventoryModal(){
+      const m = document.getElementById("inventoryModal");
+      if(m) m.classList.add("show");
+    }
+    function closeInventoryModal(evt){
+      if(!evt || evt.target.id==="inventoryModal" || evt.target.classList.contains("close-x")){
+        const m = document.getElementById("inventoryModal");
+        if(m) m.classList.remove("show");
+      }
+    }
+
+    // ---------- MAIN PAGE ----------
+    function renderMainPage(){
+      mode = "main";
+      currentLesson = null;
+      step = 0;
+      flashState = null;
+
+      renderLayout(`
+        <div class="card">
+          <h2 class="check-title" style="font-size:28px;">Unit 1</h2>
+          <button class="primary lesson-btn" onclick="startLesson(1)">Lesson 1 ${lessonCompleted[1] ? "✅" : ""}</button>
+          <button class="primary lesson-btn" onclick="startLesson(2)">Lesson 2 ${lessonCompleted[2] ? "✅" : ""}</button>
+          <button class="lesson-btn locked" disabled>Lesson 3 (Coming soon)</button>
+          <button class="lesson-btn locked" disabled>Lesson 4 (Coming soon)</button>
+        </div>
+      `);
+    }
+
+    function startLesson(n){
+      mode = "lesson";
+      currentLesson = n;
+      step = 1;
+      attempts = 0;
+      selected = null;
+      matches = 0;
+      interactionLocked = false;
+      l2selLeft = null;
+      l2selMid = null;
+      l2matched = 0;
+      flashState = null;
+      render();
+    }
+
+    // ---------- LESSON 1 ----------
+    function l1Fact1(){
+      renderLayout(`
+        <div class="card">
+          <h2 class="check-title">Fact 1</h2>
+          <p>The ENS is located within the submucosa and muscularis externa of the GI tract wall.</p>
+          <button class="primary submit-bar" onclick="nextStep()">Continue</button>
+        </div>
+      `);
+    }
+
+    function l1Fact2(){
+      renderLayout(`
+        <div class="card">
+          <h2 class="check-title">Fact 2</h2>
+          <p>The ENS can be divided into two plexuses:</p>
+          <ol>
+            <li>Myenteric plexus is located in the muscularis externa and primarily regulates motility.</li>
+            <li>Submucosal plexus is located in the submucosa and primarily regulates secretion and local blood flow.</li>
+          </ol>
+          <button class="primary submit-bar" onclick="nextStep()">Continue</button>
+        </div>
+      `);
+    }
+
+    function l1Check1(){
+      renderLayout(`
+        <div class="card">
+          <h2 class="check-title">Check 1</h2>
+          <p>The ENS is located in which layer of the wall of the GI tract? Select all that apply.</p>
+
+          <label><input type="checkbox" value="muc">Mucosa</label><br><br>
+          <label><input type="checkbox" value="sub">Submucosa</label><br><br>
+          <label><input type="checkbox" value="mus">Muscularis externa</label><br><br>
+          <label><input type="checkbox" value="ser">Serosa</label><br><br>
+
+          <button class="primary submit-bar" onclick="l1SubmitCheck1()">Submit</button>
+          <div id="feedback" class="feedback"></div>
+        </div>
+      `);
+    }
+
+    function l1SubmitCheck1(){
+      const c = [...document.querySelectorAll("input[type='checkbox']:checked")].map(x=>x.value);
+      const ok = c.length===2 && c.includes("sub") && c.includes("mus");
+
+      if(ok){
+        showFeedback("correct","✅ Correct","<p>Great job.</p>","Continue",()=>nextStep());
+      }else{
+        attempts++;
+        if(attempts===1){
+          showFeedback("wrong","❌ Not quite","<p>That is not correct yet.</p>","Try again",()=>render());
+        }else{
+          showFeedback(
+            "wrong",
+            "❌ Not quite",
+            "<p>The ENS is located within the submucosa and muscularis externa of the GI tract wall</p>",
+            "Continue",
+            ()=>nextStep()
+          );
+        }
+      }
+    }
+
+    function l1Check2(){
+      selected=null;matches=0;interactionLocked=false;
+      renderLayout(`
+        <div class="card">
+          <h2 class="check-title">Check 2</h2>
+          <p>The ENS can be divided into two: myenteric plexus and submucosal plexus.</p>
+          <p>Match the plexus to the correct location.</p>
+          <p class="hint-grey">Tap an item on the left, and match it to a corresponding item on the right</p>
+
+          <div class="match-grid-2">
+            <div id="myenteric" class="match-card" data-side="left" onclick="pickLeft(this,'myenteric')">Myenteric plexus</div>
+            <div class="match-card" onclick="l1MatchLocation(this,'submucosa')">Submucosa</div>
+
+            <div id="submucosal" class="match-card" data-side="left" onclick="pickLeft(this,'submucosal')">Submucosal plexus</div>
+            <div class="match-card" onclick="l1MatchLocation(this,'muscularis')">Muscularis externa</div>
+          </div>
+
+          <div id="feedback" class="feedback"></div>
+        </div>
+      `);
+    }
+
+    function pickLeft(card,val){
+      if(interactionLocked || card.classList.contains("correct")) return;
+      document.querySelectorAll(".match-card[data-side='left']").forEach(c=>c.classList.remove("selected"));
+      card.classList.add("selected");
+      selected = val;
+    }
+
+    function l1MatchLocation(card,target){
+      if(interactionLocked || !selected || card.classList.contains("correct")) return;
+      const ok = (selected==="myenteric" && target==="muscularis") || (selected==="submucosal" && target==="submucosa");
+      const left = document.getElementById(selected);
+
+      if(ok){
+        left.classList.remove("selected");
+        left.classList.add("correct");
+        card.classList.add("correct");
+        selected=null; matches++;
+        if(matches===2){
+          interactionLocked=true;
+          showFeedback("correct","✅ Correct","<p>Excellent matching.</p>","Continue",()=>nextStep());
+        }
+      }else{
+        left.classList.add("wrong");
+        card.classList.add("wrong");
+        interactionLocked=true;
+        attempts++;
+        if(attempts===1){
+          showFeedback("wrong","❌ Not quite","<p>That pair is incorrect.</p>","Try again",()=>render());
+        }else{
+          showFeedback(
+            "wrong","❌ Not quite",
+            "<p>Correct matches:</p><ul><li>Myenteric plexus → Muscularis externa</li><li>Submucosal plexus → Submucosa</li></ul>",
+            "Continue",()=>nextStep()
+          );
+        }
+      }
+    }
+
+    function l1Check3(){
+      selected=null;matches=0;interactionLocked=false;
+      renderLayout(`
+        <div class="card">
+          <h2 class="check-title">Check 3</h2>
+          <p>Each plexus regulates a certain activity of the GI tract. Match the plexus to the primary activity they regulate.</p>
+          <p class="hint-grey">Tap an item on the left, and match it to a corresponding item on the right</p>
+
+          <div class="match-grid-2">
+            <div id="myenteric" class="match-card" data-side="left" onclick="pickLeft(this,'myenteric')">Myenteric plexus</div>
+            <div class="match-card" onclick="l1MatchFunction(this,'secretion')">Secretion and local blood flow</div>
+
+            <div id="submucosal" class="match-card" data-side="left" onclick="pickLeft(this,'submucosal')">Submucosal plexus</div>
+            <div class="match-card" onclick="l1MatchFunction(this,'motility')">Motility</div>
+          </div>
+
+          <div id="feedback" class="feedback"></div>
+        </div>
+      `);
+    }
+
+    function l1MatchFunction(card,val){
+      if(interactionLocked || !selected || card.classList.contains("correct")) return;
+      const ok = (selected==="myenteric" && val==="motility") || (selected==="submucosal" && val==="secretion");
+      const left = document.getElementById(selected);
+
+      if(ok){
+        left.classList.remove("selected");
+        left.classList.add("correct");
+        card.classList.add("correct");
+        selected=null; matches++;
+        if(matches===2){
+          interactionLocked=true;
+          showFeedback(
+            "correct","✅ Correct",
+            "<p><b>Useful mnemonic:</b><br><b>M</b>yenteric → <b>M</b>otility<br><b>S</b>ubmucosal → <b>S</b>ecretion (and local blood flow)</p>",
+            "Continue",()=>nextStep()
+          );
+        }
+      }else{
+        left.classList.add("wrong");
+        card.classList.add("wrong");
+        interactionLocked=true;
+        attempts++;
+        if(attempts===1){
+          showFeedback("wrong","❌ Not quite","<p>That pair is incorrect.</p>","Try again",()=>render());
+        }else{
+          showFeedback(
+            "wrong","❌ Not quite",
+            "<p>Correct matches:</p><ul><li>Myenteric plexus → Motility</li><li>Submucosal plexus → Secretion and local blood flow</li></ul>",
+            "Continue",()=>nextStep()
+          );
+        }
+      }
+    }
+
+    function l1Check4(){
+      renderLayout(`
+        <div class="card">
+          <h2 class="check-title">Check 4</h2>
+          <p>Hirschsprung disease is also known as congenital aganglionic megacolon.</p>
+          <p>Aganglionic means absence of ganglion cells (the neurons) in the wall of the large intestine (colon).</p>
+          <p>What is expected to happen?</p>
+
+          <button class="option" onclick="l1SubmitCheck4(true)">Reduced colonic motility causing constipation</button>
+          <button class="option" onclick="l1SubmitCheck4(false)">Increased colonic motility causing diarrhea</button>
+
+          <div id="feedback" class="feedback"></div>
+        </div>
+      `);
+    }
+
+    function l1SubmitCheck4(correct){
+      if(correct){
+        showFeedback("correct","✅ Correct","<p>Exactly.</p>","Continue",()=>nextStep());
+      }else{
+        attempts++;
+        if(attempts===1){
+          showFeedback("wrong","❌ Not quite","<p>That is not correct yet.</p>","Try again",()=>render());
+        }else{
+          showFeedback(
+            "wrong","❌ Not quite",
+            "<p>Expected finding: <b>Reduced colonic motility causing constipation</b>.</p>",
+            "Continue",()=>nextStep()
+          );
+        }
+      }
+    }
+
+    // ---------- LESSON 2 ----------
+    function l2Fact1(){
+      renderLayout(`
+        <div class="card">
+          <h2 class="check-title">Fact 1</h2>
+          <p>There are neurons in the two plexuses.<br>These neurons can be grouped into:</p>
+          <ul>
+            <li>Intrinsic primary afferent neurons (IPANs)</li>
+            <li>Interneurons</li>
+            <li>Motor neurons</li>
+            <li>Secretomotor neurons</li>
+          </ul>
+          <button class="primary submit-bar" onclick="nextStep()">Continue</button>
+        </div>
+      `);
+    }
+
+    function l2Fact2(){
+      renderLayout(`
+        <div class="card">
+          <h2 class="check-title">Fact 2</h2>
+          <p>The IPANs and interneurons in the two plexuses function to <b>receive and integrate local and extrinsic input signals</b>.</p>
+          <p>Upon activation, the IPANs and interneurons release neurotransmitters that will bind to the <b>motor and secretomotor neurons</b>.</p>
+          <button class="primary submit-bar" onclick="nextStep()">Continue</button>
+        </div>
+      `);
+    }
+
+    function l2Check1(){
+      l2selLeft = null; l2selMid = null; l2matched = 0; interactionLocked = false;
+      renderLayout(`
+        <div class="card">
+          <h2 class="check-title">Check 1</h2>
+          <p>Different neurons in ENS controls a different effector and function. Match the neurons, effector, and function.</p>
+          <p class="hint-grey">Tap one item on the left, followed by the middle, then the right.</p>
+
+          <div class="match-grid-3">
+            <div class="match-card" data-col="left" data-key="motor" onclick="l2PickLeft(this,'motor')">Motor neurons</div>
+            <div class="match-card" data-col="mid" data-key="smooth" onclick="l2PickMid(this,'smooth')">Smooth muscles</div>
+            <div class="match-card" data-col="right" data-key="motility" onclick="l2PickRight(this,'motility')">Motility</div>
+
+            <div class="match-card" data-col="left" data-key="secretomotor" onclick="l2PickLeft(this,'secretomotor')">Secretomotor neurons</div>
+            <div class="match-card" data-col="mid" data-key="glands" onclick="l2PickMid(this,'glands')">Glands</div>
+            <div class="match-card" data-col="right" data-key="secretion" onclick="l2PickRight(this,'secretion')">Secretion</div>
+          </div>
+
+          <div id="feedback" class="feedback"></div>
+        </div>
+      `);
+    }
+
+    function clearColumnSelection(col){
+      document.querySelectorAll(`.match-card[data-col='${col}']`).forEach(el=>{
+        if(!el.classList.contains("correct")) el.classList.remove("selected");
+      });
+    }
+
+    function l2PickLeft(el,key){
+      if(interactionLocked || el.classList.contains("correct")) return;
+      clearColumnSelection("left");
+      el.classList.add("selected");
+      l2selLeft = key;
+      l2selMid = null;
+      clearColumnSelection("mid");
+      clearColumnSelection("right");
+    }
+
+    function l2PickMid(el,key){
+      if(interactionLocked || !l2selLeft || el.classList.contains("correct")) return;
+      clearColumnSelection("mid");
+      el.classList.add("selected");
+      l2selMid = key;
+      clearColumnSelection("right");
+    }
+
+    function l2PickRight(el,key){
+      if(interactionLocked || !l2selLeft || !l2selMid || el.classList.contains("correct")) return;
+      clearColumnSelection("right");
+      el.classList.add("selected");
+
+      const expected = {
+        motor:{mid:"smooth", right:"motility"},
+        secretomotor:{mid:"glands", right:"secretion"}
+      };
+      const ok = expected[l2selLeft] && expected[l2selLeft].mid===l2selMid && expected[l2selLeft].right===key;
+
+      if(ok){
+        // mark selected trio as correct
+        document.querySelector(`.match-card[data-col='left'][data-key='${l2selLeft}']`).classList.add("correct");
+        document.querySelector(`.match-card[data-col='mid'][data-key='${l2selMid}']`).classList.add("correct");
+        document.querySelector(`.match-card[data-col='right'][data-key='${key}']`).classList.add("correct");
+
+        document.querySelectorAll(".match-card.selected").forEach(x=>x.classList.remove("selected"));
+        l2matched++;
+        l2selLeft = null;
+        l2selMid = null;
+
+        if(l2matched===2){
+          interactionLocked = true;
+          showFeedback(
+            "correct",
+            "✅ Correct",
+            "<p>Motor neurons in the ENS release neurotransmitters that bind to smooth muscles to regulate GI motility.<br>Secretomotor neurons in the ENS release neurotransmitters that bind to glands to regulate GI secretion.</p>",
+            "Continue",
+            ()=>nextStep()
+          );
+        }
+      }else{
+        attempts++;
+        interactionLocked = true;
+        if(attempts===1){
+          showFeedback("wrong","❌ Not quite","<p>That combination is incorrect.</p>","Try again",()=>render());
+        }else{
+          showFeedback(
+            "wrong",
+            "❌ Not quite",
+            "<p>Motor neurons in the ENS release neurotransmitters that bind to smooth muscles to regulate GI motility.<br>Secretomotor neurons in the ENS release neurotransmitters that bind to glands to regulate GI secretion.</p>",
+            "Continue",
+            ()=>nextStep()
+          );
+        }
+      }
+    }
+
+    // ---------- QUICK FIRE (consistent for all lessons) ----------
+    function quickFireIntro(){
+      renderLayout(`
+        <div class="card quick-intro-screen">
+          <div class="quick-wrap">
+            <div class="fire-icon">🔥</div>
+            <div class="quick-text">Quick Fire Round</div>
+          </div>
+        </div>
+      `);
+      setTimeout(()=>nextStep(),1300);
+    }
+
+    function initFlashForLesson(){
+      if(currentLesson===1){
+        flashState = {
+          phase:"base", // base | reinforceIntro | reinforce
+          baseDeck:[...lesson1Flash],
+          deck:[...lesson1Flash],
+          idx:0,
+          wrong:[]
+        };
+      }else{
+        const deck = [...lesson2FlashOnly, ...lesson1Flash];
+        flashState = {
+          phase:"base",
+          baseDeck:[...deck],
+          deck:[...deck],
+          idx:0,
+          wrong:[]
+        };
+      }
+    }
+
+    function quickFireStep(){
+      if(!flashState) initFlashForLesson();
+
+      if(flashState.phase==="reinforceIntro"){
+        renderLayout(`
+          <div class="card center">
+            <h2 class="check-title">Reinforcement Round</h2>
+            <p>You will review questions you got wrong.</p>
+            <button class="primary" onclick="startReinforcement()">Continue</button>
+          </div>
+        `);
+        return;
+      }
+
+      const card = flashState.deck[flashState.idx];
+      if(!card){
+        endQuickFire();
+        return;
+      }
+
+      renderLayout(`
+        <div class="flash-wrap">
+          <div class="flash-inner" id="flashInner">
+            <div class="flash-front">
+              <h2 class="flash-title">Quick Fire</h2>
+              <p>${card.q}</p>
+              <input id="flashInput" type="text" autocomplete="off" />
+              <button class="primary submit-bar" onclick="submitFlash()">Submit</button>
+            </div>
+            <div class="flash-back" id="flashBack"></div>
+          </div>
+        </div>
+      `);
+
       const inp = document.getElementById("flashInput");
       if(inp) inp.focus();
-    },350);
-  }
-
-  function conceptsEarnedScreen(){
-    renderLayout(`
-      <div class="card">
-        <h2 class="check-title">Concepts earned:</h2>
-        <ul>
-          <li id="concept-0">1-1 ENS located in submucosa and muscularis externa.</li>
-          <li id="concept-1">1-2 Myenteric plexus regulates motility.</li>
-          <li id="concept-2">1-3 Submucosal plexus regulates secretion and local blood flow.</li>
-        </ul>
-
-        <button class="primary submit-bar" onclick="collectConcepts()">Collect Concepts</button>
-        <div id="conceptNote" class="concept-note">The concept is now available in your Concept Inventory!</div>
-      </div>
-    `);
-  }
-
-  function collectConcepts(){
-    const missing = LESSON_CONCEPTS.filter(c => !collectedConcepts.includes(c));
-    if(!missing.length){
-      step = 13;
-      render();
-      return;
     }
 
-    const inventoryBtn = document.getElementById("inventoryBtn");
-    const invRect = inventoryBtn.getBoundingClientRect();
+    function submitFlash(){
+      const card = flashState.deck[flashState.idx];
+      const ans = normalize(document.getElementById("flashInput").value);
+      const accepted = card.answers.map(normalize);
+      const isCorrect = accepted.includes(ans);
 
-    missing.forEach((concept, i) => {
-      setTimeout(() => {
-        const srcIndex = LESSON_CONCEPTS.indexOf(concept);
-        const srcEl = document.getElementById("concept-" + srcIndex);
-        if(!srcEl) return;
+      const flashInner = document.getElementById("flashInner");
+      const flashBack = document.getElementById("flashBack");
 
-        const srcRect = srcEl.getBoundingClientRect();
-        const fly = document.createElement("div");
-        fly.className = "flying-concept";
-        fly.textContent = concept;
-        fly.style.left = srcRect.left + "px";
-        fly.style.top = srcRect.top + "px";
-        document.body.appendChild(fly);
+      if(isCorrect){
+        flashBack.className = "flash-back correct";
+        flashBack.innerHTML = `
+          <h2 class="flash-title">✅ Correct</h2>
+          <p>${card.feedback || card.answers[0]}</p>
+          <button class="primary submit-bar" onclick="continueFlash()">Continue</button>
+        `;
+      }else{
+        // One attempt only. Save wrong only in base phase for reinforcement.
+        if(flashState.phase==="base"){
+          flashState.wrong.push(card);
+        }
+        flashBack.className = "flash-back wrong";
+        flashBack.innerHTML = `
+          <h2 class="flash-title">❌ Not quite</h2>
+          <p>Feedback: <b>${card.feedback || card.answers[0]}</b></p>
+          <button class="primary submit-bar" onclick="continueFlash()">Continue</button>
+        `;
+      }
 
-        const dx = invRect.left - srcRect.left + 30;
-        const dy = invRect.top - srcRect.top + 15;
-        fly.animate([
-          { transform:"translate(0,0) scale(1)", opacity:1 },
-          { transform:`translate(${dx}px, ${dy}px) scale(.35)`, opacity:.7 }
-        ], { duration:700, easing:"ease-in-out" });
+      flashInner.classList.add("flipped");
+    }
 
-        setTimeout(() => {
-          fly.remove();
-          if(!collectedConcepts.includes(concept)) collectedConcepts.push(concept);
-          const countEl = document.getElementById("invCount");
-          if(countEl) countEl.textContent = collectedConcepts.length;
-        },700);
-      }, i * 420);
-    });
+    function continueFlash(){
+      flashState.idx++;
+      quickFireStep();
+    }
 
-    setTimeout(() => {
-      const note = document.getElementById("conceptNote");
-      if(note) note.style.display = "block";
-    }, missing.length * 420 + 500);
+    function endQuickFire(){
+      if(flashState.phase==="base" && flashState.wrong.length>0){
+        flashState.phase = "reinforceIntro";
+        quickFireStep();
+        return;
+      }
 
-    setTimeout(() => {
-      step = 13;
-      render();
-    }, missing.length * 420 + 1700);
-  }
+      if(flashState.phase==="base" && flashState.wrong.length===0){
+        flashState = null;
+        nextStep(); // move to concepts
+        return;
+      }
 
-  function celebrationScreen(){
-    renderLayout(`
-      <div class="card celebration">
-        <div class="firework" style="left:12%;top:20%;color:#ff5252;--tx:60px;--ty:-40px;animation-delay:0s"></div>
-        <div class="firework" style="left:25%;top:65%;color:#ffd400;--tx:20px;--ty:-90px;animation-delay:.3s"></div>
-        <div class="firework" style="left:40%;top:30%;color:#00c2ff;--tx:-80px;--ty:-20px;animation-delay:.6s"></div>
-        <div class="firework" style="left:55%;top:70%;color:#8dff5a;--tx:90px;--ty:-70px;animation-delay:.9s"></div>
-        <div class="firework" style="left:70%;top:24%;color:#ff7ad9;--tx:-40px;--ty:-80px;animation-delay:1.2s"></div>
-        <div class="firework" style="left:85%;top:62%;color:#ff9f1a;--tx:-70px;--ty:-30px;animation-delay:1.5s"></div>
+      if(flashState.phase==="reinforce"){
+        flashState = null;
+        nextStep();
+      }
+    }
 
-        <div class="trophy-wrap">
-          <div class="trophy">🏆</div>
-          <div class="trophy-label">Lesson Complete!</div><br>
-          <button class="primary" style="margin-top:18px;" onclick="alert('Main page not built yet.')">Back to Main Page</button>
+    function startReinforcement(){
+      flashState.phase = "reinforce";
+      flashState.deck = [...flashState.wrong];
+      flashState.idx = 0;
+      quickFireStep();
+    }
+
+    // ---------- CONCEPTS + CELEBRATION ----------
+    function conceptScreen(){
+      const concepts = currentLesson===1 ? lesson1Concepts : lesson2Concepts;
+
+      renderLayout(`
+        <div class="card">
+          <h2 class="check-title">Concepts earned:</h2>
+          <ul>
+            ${concepts.map((c,i)=>`<li id="concept-${i}">${c}</li>`).join("")}
+          </ul>
+          <button class="primary submit-bar" onclick="collectConcepts(${currentLesson})">Collect Concepts</button>
+          <div id="conceptNote" class="concept-note">The concept is now available in your Concept Inventory!</div>
         </div>
-      </div>
-    `,{showProgress:false});
-  }
-
-  // ---------------- ROUTER ----------------
-  function render(){
-    switch(step){
-      case 0: startPage(); break;
-      case 1: fact1(); break;
-      case 2: fact2(); break;
-      case 3: check1(); break;
-      case 4: check2(); break;
-      case 5: check3(); break;
-      case 6: check4(); break;
-      case 7: quickFireIntro(); break;
-      case 8: renderFlash(0); break;
-      case 9: renderFlash(1); break;
-      case 10: renderFlash(2); break;
-      case 11: renderFlash(3); break;
-      case 12: conceptsEarnedScreen(); break;
-      case 13: celebrationScreen(); break;
-      default:
-        step = 0;
-        render();
+      `);
     }
-  }
 
-  render();
-</script>
+    function collectConcepts(lessonNo){
+      const concepts = lessonNo===1 ? lesson1Concepts : lesson2Concepts;
+      const missing = concepts.filter(c=>!collectedConcepts.includes(c));
+
+      if(!missing.length){
+        const note = document.getElementById("conceptNote");
+        if(note){ note.style.display = "block"; note.textContent = "All concepts from this lesson are already collected."; }
+        setTimeout(()=>nextStep(),900);
+        return;
+      }
+
+      const inventoryBtn = document.getElementById("inventoryBtn");
+      const invRect = inventoryBtn.getBoundingClientRect();
+
+      missing.forEach((concept,i)=>{
+        setTimeout(()=>{
+          const srcIndex = concepts.indexOf(concept);
+          const srcEl = document.getElementById("concept-" + srcIndex);
+          if(!srcEl) return;
+
+          const srcRect = srcEl.getBoundingClientRect();
+          const fly = document.createElement("div");
+          fly.className = "flying-concept";
+          fly.textContent = concept;
+          fly.style.left = srcRect.left + "px";
+          fly.style.top = srcRect.top + "px";
+          document.body.appendChild(fly);
+
+          const dx = invRect.left - srcRect.left + 30;
+          const dy = invRect.top - srcRect.top + 15;
+
+          fly.animate([
+            { transform:"translate(0,0) scale(1)", opacity:1 },
+            { transform:`translate(${dx}px, ${dy}px) scale(.35)`, opacity:.7 }
+          ], { duration:700, easing:"ease-in-out" });
+
+          setTimeout(()=>{
+            fly.remove();
+            if(!collectedConcepts.includes(concept)) collectedConcepts.push(concept);
+            const countEl = document.getElementById("invCount");
+            if(countEl) countEl.textContent = collectedConcepts.length;
+          },700);
+        }, i*380);
+      });
+
+      setTimeout(()=>{
+        const note = document.getElementById("conceptNote");
+        if(note) note.style.display = "block";
+      }, missing.length*380 + 480);
+
+      setTimeout(()=>nextStep(), missing.length*380 + 1400);
+    }
+
+    function celebrationScreen(){
+      if(currentLesson) lessonCompleted[currentLesson] = true;
+      renderLayout(`
+        <div class="card celebration">
+          <div class="firework" style="left:12%;top:20%;color:#ff5252;--tx:60px;--ty:-40px;animation-delay:0s"></div>
+          <div class="firework" style="left:25%;top:65%;color:#ffd400;--tx:20px;--ty:-90px;animation-delay:.3s"></div>
+          <div class="firework" style="left:40%;top:30%;color:#00c2ff;--tx:-80px;--ty:-20px;animation-delay:.6s"></div>
+          <div class="firework" style="left:55%;top:70%;color:#8dff5a;--tx:90px;--ty:-70px;animation-delay:.9s"></div>
+          <div class="firework" style="left:70%;top:24%;color:#ff7ad9;--tx:-40px;--ty:-80px;animation-delay:1.2s"></div>
+          <div class="firework" style="left:85%;top:62%;color:#ff9f1a;--tx:-70px;--ty:-30px;animation-delay:1.5s"></div>
+
+          <div class="trophy-wrap">
+            <div class="trophy">🏆</div>
+            <div class="trophy-label">Lesson Complete!</div><br>
+            <button class="primary" style="margin-top:18px;" onclick="backToMainPage()">Back to Main Page</button>
+          </div>
+        </div>
+      `);
+    }
+
+    function backToMainPage(){
+      renderMainPage();
+    }
+
+    // ---------- ROUTER ----------
+    function render(){
+      if(mode==="main"){
+        renderMainPage();
+        return;
+      }
+
+      // Lesson 1 route
+      if(currentLesson===1){
+        if(step===1) return l1Fact1();
+        if(step===2) return l1Fact2();
+        if(step===3) return l1Check1();
+        if(step===4) return l1Check2();
+        if(step===5) return l1Check3();
+        if(step===6) return l1Check4();
+        if(step===7) return quickFireIntro();
+        if(step===8) return quickFireStep();
+        if(step===9) return conceptScreen();
+        if(step===10) return celebrationScreen();
+      }
+
+      // Lesson 2 route
+      if(currentLesson===2){
+        if(step===1) return l2Fact1();
+        if(step===2) return l2Fact2();
+        if(step===3) return l2Check1();
+        if(step===4) return quickFireIntro();
+        if(step===5) return quickFireStep();
+        if(step===6) return conceptScreen();
+        if(step===7) return celebrationScreen();
+      }
+
+      // fallback
+      renderMainPage();
+    }
+
+    renderMainPage();
+  </script>
 </body>
 </html>
