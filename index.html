@@ -32,7 +32,7 @@
       cursor:pointer;font-weight:700;font-size:20px;color:#1f3c5b;text-align:center;
     }
 
-    .content{flex:1;max-width:1100px;margin:0 auto;padding:20px;width:100%;}
+    .content{flex:1;max-width:1120px;margin:0 auto;padding:20px;width:100%;}
     .progress-text{margin:0 0 8px;font-size:18px;color:#2c3e50;}
     .progress{width:100%;height:18px;background:#ddd;border-radius:20px;overflow:hidden;margin-bottom:14px;}
     .progress-fill{height:100%;background:var(--green);transition:.35s;}
@@ -53,8 +53,8 @@
     .secondary{background:#e9eef5;color:#2b3f56;}
     .submit-bar{display:block;width:100%;text-align:center;}
 
-    input[type=checkbox]{transform:scale(1.6);margin-right:12px;vertical-align:middle;}
-    input[type=text]{width:100%;padding:12px;border-radius:12px;border:1px solid #ccc;margin-top:8px;}
+    input[type=checkbox]{transform:scale(1.35);margin-right:10px;vertical-align:middle;}
+    input[type=text]{width:100%;padding:12px;border-radius:12px;border:1px solid #ccc;margin-top:8px;font-size:18px;color:#163a5f;}
 
     .option{
       display:block;width:100%;border:1px solid #ccc;background:#fff;text-align:left;border-radius:12px;
@@ -125,6 +125,8 @@
     .flash-back.wrong{background:#ffd8d8;border:1px solid var(--red);}
     .flash-title{font-size:18px;color:#000;margin:0 0 12px;}
     .flash-front p,.flash-back p,.flash-front input[type=text]{font-size:18px;color:var(--darkBlue);}
+    .qf-options{margin-top:10px;}
+    .qf-options label{display:block;margin:10px 0;font-size:18px;color:#163a5f;}
 
     /* Lesson 3 pathway */
     .path-wrap{display:grid;grid-template-columns:1.35fr 1fr;gap:18px;align-items:start;}
@@ -159,7 +161,7 @@
     .path-controls{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;}
     .path-controls button{font-size:20px;}
 
-    /* Lesson 4 Check 1 chips */
+    /* Lesson 4 check 1 chips */
     .row{
       border:2px solid #e2e8f0;border-radius:14px;padding:14px;margin:12px 0;background:#fbfdff;
     }
@@ -174,29 +176,63 @@
       background:#ffe8a3;border-color:#ffb300;transform:translateY(-1px);font-weight:700;
     }
 
-    /* Lesson 4 Check 5 pathway */
-    .l4-wrap{display:grid;grid-template-columns:1.2fr 1fr;gap:20px;align-items:start;}
-    .l4-pathway{border:2px dashed #d5deea;border-radius:14px;background:#fcfeff;padding:16px;}
-    .l4-node{
-      border:2px solid #1f2d3d;border-radius:12px;padding:12px;text-align:center;
-      font-size:22px;color:#163a5f;background:#fff;font-weight:700;
+    /* Lesson 4 Check 5 centered spine style */
+    .l4-bank-top{
+      display:grid;
+      grid-template-columns:repeat(3,minmax(220px,1fr));
+      gap:10px;
+      margin-bottom:20px;
     }
-    .l4-final{font-size:24px;color:#000;border-color:#000;font-weight:800;}
-    .l4-link-row{min-height:72px;display:flex;align-items:center;justify-content:center;gap:14px;}
-    .l4-arrow{font-size:36px;color:#2b3f56;line-height:1;user-select:none;}
-    .l4-blank{
-      min-width:270px;min-height:52px;border:2px dashed #556b82;border-radius:12px;background:#fff;
-      display:flex;align-items:center;justify-content:center;text-align:center;padding:8px 12px;cursor:pointer;
-      color:#163a5f;font-size:18px;user-select:none;
-    }
-    .l4-blank.filled{border-style:solid;background:#eef7ff;font-weight:700;}
-    .l4-bank{border:2px solid #d6dee8;border-radius:14px;background:#fff;padding:14px;}
     .l4-token{
-      border:2px solid #b7c5d5;border-radius:12px;padding:12px;margin:10px 0;text-align:center;
-      font-size:19px;color:#163a5f;background:#fff;cursor:pointer;user-select:none;
+      border:2px solid #b7c5d5;border-radius:12px;background:#fff;padding:12px;text-align:center;
+      font-size:18px;color:#163a5f;cursor:pointer;user-select:none;
     }
     .l4-token.selected{background:#ffe8a3;border-color:#ffb300;font-weight:700;}
     .l4-token.used{opacity:.45;cursor:not-allowed;}
+
+    .l4-pathway-wrap{
+      border:2px dashed #d0d9e4;border-radius:14px;background:#fcfeff;padding:20px;overflow-x:auto;
+    }
+    .l4-canvas{
+      position:relative;
+      width:980px;
+      height:700px;
+      margin:auto;
+    }
+    .l4-spine{
+      position:absolute;
+      left:50%;
+      transform:translateX(-50%);
+      width:380px;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+    }
+    .l4-node{
+      width:100%;
+      min-height:50px; /* thinner */
+      border:2px solid #1f2d3d;border-radius:12px;background:#fff;
+      display:flex;align-items:center;justify-content:center;text-align:center;
+      font-size:21px;color:#163a5f;font-weight:700;padding:6px 10px;
+    }
+    .l4-final{border-color:#000;color:#000;font-size:24px;font-weight:800;}
+    .l4-link-row{
+      position:relative;width:100%;height:70px;display:flex;align-items:center;justify-content:center;
+    }
+    .l4-arrow{font-size:40px;color:#2b3f56;line-height:1;user-select:none;z-index:2;}
+    .l4-blank{
+      position:absolute;
+      left:calc(50% + 115px);
+      top:50%;
+      transform:translateY(-50%);
+      width:350px;
+      min-height:46px; /* thinner */
+      border:2px dashed #556b82;border-radius:12px;background:#fff;
+      display:flex;align-items:center;justify-content:center;text-align:center;padding:6px 10px;
+      font-size:17px;color:#163a5f;cursor:pointer;user-select:none;
+    }
+    .l4-blank.filled{border-style:solid;background:#eef7ff;font-weight:700;}
+    .l4-blank.wrong{border:2px solid #e74c3c;background:#ffd8d8;}
 
     .flying-concept{
       position:fixed;z-index:9999;background:#fff8cc;border:2px solid #f3c623;border-radius:10px;padding:8px 10px;
@@ -245,7 +281,7 @@
     @media (max-width:980px){
       .layout{flex-direction:column;}
       .sidebar{width:100%;height:auto;position:relative;border-right:none;border-bottom:1px solid #e5e7eb;}
-      .path-wrap,.l4-wrap{grid-template-columns:1fr;}
+      .path-wrap{grid-template-columns:1fr;}
       .path-board{height:700px;}
       .quick-text{font-size:40px;}
       .fire-icon{font-size:56px;}
@@ -275,7 +311,7 @@
       wrongSlots: []
     };
 
-    let l4Path = { b1:null, b2:null, b3:null, selectedToken:null };
+    let l4Path = { b1:null, b2:null, b3:null, selectedToken:null, wrong:[] };
 
     let flashState = null;
     const app = document.getElementById("app");
@@ -301,39 +337,88 @@
       "1-11 Extrinsic signals come from the autonomic nerve fibers that synapse with the interneurons, motor neurons, and secretomotor neurons.",
       "1-12 Inhibition or stimulation of serotonin receptors could affect the signal transmission among the neurons in the ENS."
     ];
+    const L4_POPUP_CONCEPTS = [
+      "1-13 CGRP receptor agonist is used to treat certain type of migraine by causing vasodilation.",
+      "1-14 Opioid receptor activation is inhibitory in nature and its agonist is used to treat certain type of pain."
+    ];
 
     const L1_FLASH = [
-      { q:"Name the ENS in the muscularis externa", answers:["myenteric","myenteric plexus","auerbach plexus","auerbachs plexus"], feedback:"Myenteric plexus" },
-      { q:"Name the ENS in the submucosa", answers:["submucosal","submucosal plexus","meissner plexus","meissners plexus"], feedback:"Submucosal plexus" },
-      { q:"Primary activity in the GI tract regulated by the myenteric plexus", answers:["motility","gi motility","gastrointestinal motility"], feedback:"Motility" },
-      { q:"Primary activity in the GI tract regulated by the submucosal plexus", answers:["secretion","secretions","secretion and local blood flow","local blood flow and secretion"], feedback:"Secretion and local blood flow" }
+      { type:"text", q:"Name the ENS in the muscularis externa", answers:["myenteric","myenteric plexus","auerbach plexus","auerbachs plexus"], feedback:"Myenteric plexus" },
+      { type:"text", q:"Name the ENS in the submucosa", answers:["submucosal","submucosal plexus","meissner plexus","meissners plexus"], feedback:"Submucosal plexus" },
+      { type:"text", q:"Primary activity in the GI tract regulated by the myenteric plexus", answers:["motility","gi motility","gastrointestinal motility"], feedback:"Motility" },
+      { type:"text", q:"Primary activity in the GI tract regulated by the submucosal plexus", answers:["secretion","secretions","secretion and local blood flow","local blood flow and secretion"], feedback:"Secretion and local blood flow" }
     ];
     const L2_ONLY_FLASH = [
-      { q:"Name the neurons in the plexus that release neurotransmitters to smooth muscles.", answers:["motor","motor neuron","motor neurons","enteric motor neuron","enteric motor neurons"], feedback:"Motor neurons" },
-      { q:"Name the neurons in the plexus that release neurotransmitters to glands.", answers:["secretomotor","secretomotor neuron","secretomotor neurons"], feedback:"Secretomotor neurons" },
-      { q:"Name the neurons that integrate local and extrinsic input signals.", answers:["ipans and interneurons","ipans & interneurons","intrinsic primary afferent neurons and interneurons","afferent neurons and interneurons"], feedback:"IPANs and interneurons" }
+      { type:"text", q:"Name the neurons in the plexus that release neurotransmitters to smooth muscles.", answers:["motor","motor neuron","motor neurons","enteric motor neuron","enteric motor neurons"], feedback:"Motor neurons" },
+      { type:"text", q:"Name the neurons in the plexus that release neurotransmitters to glands.", answers:["secretomotor","secretomotor neuron","secretomotor neurons"], feedback:"Secretomotor neurons" },
+      { type:"text", q:"Name the neurons that integrate local and extrinsic input signals.", answers:["ipans and interneurons","ipans & interneurons","intrinsic primary afferent neurons and interneurons","afferent neurons and interneurons"], feedback:"IPANs and interneurons" }
     ];
     const L3_ONLY_FLASH = [
-      { q:"Name the neurotransmitter released by enterochromaffin (EC) cells in the GI tract.", answers:["serotonin","5ht","5 ht","5 hydroxytryptamine"], feedback:"Serotonin" },
-      { q:"Name the primary neuron in the ENS that expresses 5-HT4 receptors.", answers:["ipans","ipan","intrinsic primary afferent neurons","intrinsic primary afferent neuron"], feedback:"IPANs" },
-      { q:"Name the parasympathetic nerves that synapse with neurons in the ENS.", answers:["vagus","vagus nerve","vagus and pelvic splanchnic","vagus pelvic splanchnic","vagus + pelvic splanchnic","vagus and pelvic splanchnic nerves","vagus pelvic splanchnic nerves"], feedback:"Vagus nerve (and pelvic splanchnic nerves are also parasympathetic inputs)" },
-      { q:"Name the neurotransmitter released by postganglionic sympathetic nerves that synapse with the neurons in the ENS.", answers:["norepinephrine","noradrenaline"], feedback:"Norepinephrine (noradrenaline)" }
+      { type:"text", q:"Name the neurotransmitter released by enterochromaffin (EC) cells in the GI tract.", answers:["serotonin","5ht","5 ht","5 hydroxytryptamine"], feedback:"Serotonin" },
+      { type:"text", q:"Name the primary neuron in the ENS that expresses 5-HT4 receptors.", answers:["ipans","ipan","intrinsic primary afferent neurons","intrinsic primary afferent neuron"], feedback:"IPANs" },
+      { type:"text", q:"Name the parasympathetic nerves that synapse with neurons in the ENS.", answers:["vagus","vagus nerve","vagus and pelvic splanchnic","vagus pelvic splanchnic","vagus + pelvic splanchnic","vagus and pelvic splanchnic nerves","vagus pelvic splanchnic nerves"], feedback:"Vagus nerve (and pelvic splanchnic nerves are also parasympathetic inputs)" },
+      { type:"text", q:"Name the neurotransmitter released by postganglionic sympathetic nerves that synapse with the neurons in the ENS.", answers:["norepinephrine","noradrenaline"], feedback:"Norepinephrine (noradrenaline)" }
+    ];
+
+    // Lesson 4 quick-fire select cards from old Check 2/3/4
+    const L4_SELECT_FLASH = [
+      {
+        type:"multi",
+        q:"Substance P and acetylcholine cause (select all that apply)",
+        options:[
+          {v:"contraction", t:"GI smooth muscles contraction"},
+          {v:"relaxation", t:"GI smooth muscles relaxation"},
+          {v:"vasodilation", t:"Local vasodilation"},
+          {v:"secretion", t:"Increased GI secretion"}
+        ],
+        correct:["contraction","vasodilation"],
+        feedback:"Correct answers: GI smooth muscles contraction, Local vasodilation."
+      },
+      {
+        type:"multi",
+        q:"VIP and NO causes (select all that apply)",
+        options:[
+          {v:"contraction", t:"GI smooth muscles contraction"},
+          {v:"relaxation", t:"GI smooth muscles relaxation"},
+          {v:"vasodilation", t:"Local vasodilation"},
+          {v:"secretion", t:"Increased GI secretion"}
+        ],
+        correct:["relaxation","vasodilation"],
+        feedback:"Correct answers: GI smooth muscles relaxation, Local vasodilation."
+      },
+      {
+        type:"multi",
+        q:"Acetylcholine and VIP causes (select all that apply)",
+        options:[
+          {v:"contraction", t:"GI smooth muscles contraction"},
+          {v:"relaxation", t:"GI smooth muscles relaxation"},
+          {v:"vasodilation", t:"Local vasodilation"},
+          {v:"secretion", t:"Increased GI secretion"}
+        ],
+        correct:["vasodilation","secretion"],
+        feedback:"Correct answers: Local vasodilation, Increased GI secretion."
+      }
     ];
 
     function normalize(t){ return (t||"").toLowerCase().replace(/[^\w\s&+]/g,"").replace(/\s+/g," ").trim(); }
     function inAnswers(input, answers){ return answers.map(normalize).includes(normalize(input)); }
+    function sameSet(a,b){
+      const x=[...a].sort(), y=[...b].sort();
+      return x.length===y.length && x.every((v,i)=>v===y[i]);
+    }
 
     function lessonBaseFlashCount(lesson){
       if(lesson===1) return L1_FLASH.length;
       if(lesson===2) return L2_ONLY_FLASH.length + L1_FLASH.length;
       if(lesson===3) return L3_ONLY_FLASH.length + L1_FLASH.length + L2_ONLY_FLASH.length;
+      if(lesson===4) return L4_SELECT_FLASH.length + L3_ONLY_FLASH.length;
       return 0;
     }
     function lessonTotalProgress(lesson){
       if(lesson===1) return 7 + lessonBaseFlashCount(1);
       if(lesson===2) return 4 + lessonBaseFlashCount(2);
       if(lesson===3) return 9 + lessonBaseFlashCount(3);
-      if(lesson===4) return 9; // Fact1, Fact2, Check1, Fact3, Fact4, Check2, Check3, Check4, Check5
+      if(lesson===4) return 8 + lessonBaseFlashCount(4); // fact1 fact2 check1 popup fact3 fact4 check5 + quickfire cards
       return 1;
     }
     function currentProgress(){
@@ -354,7 +439,9 @@
         if(step===11) return lessonTotalProgress(3);
       }
       if(currentLesson===4){
-        if(step<=9) return step;
+        if(step<=7) return step;
+        if(step===9 && flashState) return 7 + Math.min(flashState.idx+1, flashState.baseDeck.length);
+        if(step===10) return lessonTotalProgress(4);
       }
       return 0;
     }
@@ -363,20 +450,20 @@
       if((currentLesson===1 && (step===7 || step===10)) ||
          (currentLesson===2 && (step===4 || step===7)) ||
          (currentLesson===3 && (step===9 || step===12)) ||
-         (currentLesson===4 && step===10)) return false;
+         (currentLesson===4 && (step===8 || step===10))) return false;
       return true;
     }
     function progressHTML(){
-  const total = lessonTotalProgress(currentLesson);
-  const curr = currentProgress();
-  const pct = Math.min(100,(curr/total)*100);
-  return `
-    <p class="progress-text">${curr} of ${total}</p>
-    <div class="progress">
-      <div class="progress-fill" style="width:${pct}%"></div>
-    </div>
-  `;
-}
+      const total = lessonTotalProgress(currentLesson);
+      const curr = currentProgress();
+      const pct = Math.min(100,(curr/total)*100);
+      return `
+        <p class="progress-text">${curr} of ${total}</p>
+        <div class="progress">
+          <div class="progress-fill" style="width:${pct}%"></div>
+        </div>
+      `;
+    }
 
     function renderLayout(mainHtml, extraHtml=""){
       app.innerHTML = `
@@ -454,11 +541,11 @@
         mode,currentLesson,step,attempts,collectedConcepts,lessonCompleted,
         selected,matches,interactionLocked,l2selLeft,l2selMid,l2matched,l3Path,l4Path,flashState
       };
-      localStorage.setItem("ens_save_v6", JSON.stringify(state));
+      localStorage.setItem("ens_save_v7", JSON.stringify(state));
       alert("Game saved!");
     }
     function loadGame(){
-      const raw = localStorage.getItem("ens_save_v6");
+      const raw = localStorage.getItem("ens_save_v7");
       if(!raw){ alert("No saved game found."); return; }
       try{
         const s = JSON.parse(raw);
@@ -475,7 +562,7 @@
         l2selMid = s.l2selMid ?? null;
         l2matched = s.l2matched ?? 0;
         l3Path = s.l3Path || {slots:{L1:null,L2:null,L3:null,L4:null,L5:null,R1:null,R2:null,R3:null},history:[],selectedToken:null,wrongSlots:[]};
-        l4Path = s.l4Path || {b1:null,b2:null,b3:null,selectedToken:null};
+        l4Path = s.l4Path || {b1:null,b2:null,b3:null,selectedToken:null,wrong:[]};
         flashState = s.flashState ?? null;
         render();
         alert("Game loaded!");
@@ -508,12 +595,12 @@
       selected = null; matches = 0; interactionLocked = false;
       l2selLeft = null; l2selMid = null; l2matched = 0;
       l3Path = {slots:{L1:null,L2:null,L3:null,L4:null,L5:null,R1:null,R2:null,R3:null},history:[],selectedToken:null,wrongSlots:[]};
-      l4Path = {b1:null,b2:null,b3:null,selectedToken:null};
+      l4Path = {b1:null,b2:null,b3:null,selectedToken:null,wrong:[]};
       flashState = null;
       render();
     }
 
-    // ----- LESSON 1 (unchanged content) -----
+    // ----- LESSON 1 -----
     function l1Fact1(){ renderLayout(`<div class="card"><h2 class="check-title">Fact 1</h2><p>The ENS is located within the submucosa and muscularis externa of the GI tract wall.</p><button class="primary submit-bar" onclick="nextStep()">Continue</button></div>`); }
     function l1Fact2(){ renderLayout(`<div class="card"><h2 class="check-title">Fact 2</h2><p>The ENS can be divided into two plexuses:</p><ol><li>Myenteric plexus is located in the muscularis externa and primarily regulates motility.</li><li>Submucosal plexus is located in the submucosa and primarily regulates secretion and local blood flow.</li></ol><button class="primary submit-bar" onclick="nextStep()">Continue</button></div>`); }
 
@@ -686,18 +773,27 @@
     }
 
     function collectPharmaConcepts(){
-      const missing = L3_POPUP_CONCEPTS.filter(c=>!collectedConcepts.includes(c));
+      collectConceptListWithFly(L3_POPUP_CONCEPTS, "pharma-c", "pharmaNote", "pharmaBtns", ()=>{ step=6; render(); });
+    }
+
+    function collectConceptListWithFly(concepts, srcPrefix, noteId, btnWrapId, continueFn){
+      const missing = concepts.filter(c=>!collectedConcepts.includes(c));
       const done = () => {
-        document.getElementById("pharmaNote").style.display = "block";
+        const note = document.getElementById(noteId);
+        if(note) note.style.display = "block";
         refreshInventoryModalContent();
-        document.getElementById("pharmaBtns").innerHTML = `<button class="primary submit-bar" onclick="afterPharmaContinue()">Continue</button>`;
+        const wrap = document.getElementById(btnWrapId);
+        if(wrap) wrap.innerHTML = `<button class="primary submit-bar" onclick="runCollectedContinue()">Continue</button>`;
+        window._afterCollectContinue = continueFn;
       };
+
       if(!missing.length){ done(); return; }
 
       const inv = document.getElementById("inventoryBtn").getBoundingClientRect();
+
       missing.forEach((concept,i)=>{
         setTimeout(()=>{
-          const srcEl = document.getElementById(i===0 ? "pharma-c0" : "pharma-c1");
+          const srcEl = document.getElementById(`${srcPrefix}${i}`);
           if(!srcEl) return;
           const src = srcEl.getBoundingClientRect();
           const fly = document.createElement("div");
@@ -705,8 +801,10 @@
           fly.textContent = concept;
           fly.style.left = src.left + "px"; fly.style.top = src.top + "px";
           document.body.appendChild(fly);
+
           const dx = inv.left - src.left + 30, dy = inv.top - src.top + 20;
           fly.animate([{transform:"translate(0,0) scale(1)",opacity:1},{transform:`translate(${dx}px,${dy}px) scale(.35)`,opacity:.7}],{duration:700,easing:"ease-in-out"});
+
           setTimeout(()=>{
             fly.remove();
             if(!collectedConcepts.includes(concept)) collectedConcepts.push(concept);
@@ -715,9 +813,10 @@
           },700);
         }, i*350);
       });
-      setTimeout(done,1300);
+
+      setTimeout(done, 1200);
     }
-    function afterPharmaContinue(){ step=6; render(); }
+    function runCollectedContinue(){ if(typeof window._afterCollectContinue === "function") window._afterCollectContinue(); }
 
     function l3Fact3(){ renderLayout(`<div class="card"><h2 class="check-title">Fact 3</h2><p>Extrinsic input to the ENS is primarily the autonomic nerves.</p><p>Specifically, the preganglionic parasympathetic neurons in the vagus nerve and pelvic splanchnic nerves; and the postganglionic sympathetic neurons from the prevertebral ganglia.</p><p>These neurons release acetylcholine and norepinephrine that bind to their respective receptors found on interneurons, motor neurons, and secretomotor neurons.</p><button class="primary submit-bar" onclick="nextStep()">Continue</button></div>`); }
 
@@ -832,35 +931,311 @@
       }
     }
 
+    // ----- LESSON 4 -----
+    function l4Fact1(){
+      renderLayout(`
+        <div class="card">
+          <h2 class="check-title">Fact 1</h2>
+          <p>Activated IPANs release neurotransmitters including CGRP and Acetylcholine.</p>
+          <p>These neurotransmitters bind to their receptors (CGRP and nicotinic receptors) on ENS interneurons.</p>
+          <button class="primary submit-bar" onclick="nextStep()">Continue</button>
+        </div>
+      `);
+    }
+
+    function l4Fact2(){
+      renderLayout(`
+        <div class="card">
+          <h2 class="check-title">Fact 2</h2>
+          <p>ENS interneurons receive these signals and release neurotransmitters including Acetylcholine, Enkephalin, and Dopamine.</p>
+          <p>These neurotransmitters bind to their receptors (nicotinic, opioid, dopaminergic receptors) on motor neurons and secretomotor neurons.</p>
+          <button class="primary submit-bar" onclick="nextStep()">Continue</button>
+        </div>
+      `);
+    }
+
+    function l4Check1(){
+      renderLayout(`
+        <div class="card">
+          <h2 class="check-title">Check 1</h2>
+          <p>Match the neuron/cell to the neurotransmitters released.</p>
+          <p class="hint-grey">Tap all neurotransmitters that apply for each row.</p>
+
+          <div class="row">
+            <div class="row-title">IPANs</div>
+            <div class="chip-grid">
+              ${chip("ipans","cgrp","CGRP")}
+              ${chip("ipans","enkephalin","Enkephalin")}
+              ${chip("ipans","serotonin","Serotonin")}
+              ${chip("ipans","acetylcholine","Acetylcholine")}
+              ${chip("ipans","dopamine","Dopamine")}
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="row-title">Interneurons</div>
+            <div class="chip-grid">
+              ${chip("interneurons","cgrp","CGRP")}
+              ${chip("interneurons","enkephalin","Enkephalin")}
+              ${chip("interneurons","serotonin","Serotonin")}
+              ${chip("interneurons","acetylcholine","Acetylcholine")}
+              ${chip("interneurons","dopamine","Dopamine")}
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="row-title">EC cells</div>
+            <div class="chip-grid">
+              ${chip("ec","cgrp","CGRP")}
+              ${chip("ec","enkephalin","Enkephalin")}
+              ${chip("ec","serotonin","Serotonin")}
+              ${chip("ec","acetylcholine","Acetylcholine")}
+              ${chip("ec","dopamine","Dopamine")}
+            </div>
+          </div>
+
+          <button class="primary submit-bar" onclick="l4SubmitCheck1()">Submit</button>
+          <div id="feedback" class="feedback"></div>
+        </div>
+      `);
+    }
+    function chip(name,val,label){
+      return `<label><input type="checkbox" name="${name}" value="${val}"><span class="chip">${label}</span></label>`;
+    }
+    function getChecked(name){ return [...document.querySelectorAll(`input[name="${name}"]:checked`)].map(x=>x.value).sort(); }
+    function l4SubmitCheck1(){
+      const correct = {
+        ipans:["acetylcholine","cgrp"].sort(),
+        interneurons:["acetylcholine","dopamine","enkephalin"].sort(),
+        ec:["serotonin"].sort()
+      };
+      const user = {
+        ipans:getChecked("ipans"),
+        interneurons:getChecked("interneurons"),
+        ec:getChecked("ec")
+      };
+      const ok = sameSet(user.ipans,correct.ipans) && sameSet(user.interneurons,correct.interneurons) && sameSet(user.ec,correct.ec);
+
+      if(ok){
+        showFeedback("correct","✅ Correct","<p>Excellent mapping.</p>","Continue",()=>{ step=4; render(); });
+      }else{
+        attempts++;
+        if(attempts===1){
+          showFeedback("wrong","❌ Not quite","<p>Some selections are incorrect.</p>","Try again",()=>render());
+        }else{
+          showFeedback("wrong","❌ Not quite","<p>Correct mapping:<br><b>IPANs:</b> CGRP, Acetylcholine<br><b>Interneurons:</b> Acetylcholine, Enkephalin, Dopamine<br><b>EC cells:</b> Serotonin</p>","Continue",()=>{ step=4; render(); });
+        }
+      }
+    }
+
+    function l4PharmaPopupStep(){
+      const extra = `
+        <div id="l4pharmaModal" class="modal show">
+          <div class="modal-content">
+            <h3>💡 Something Pharmacologically Important Has Been Detected!</h3>
+            <ol>
+              <li id="l4pharma-c0">CGRP receptor agonist is used to treat certain type of migraine by causing vasodilation.</li>
+              <li id="l4pharma-c1">Opioid receptor activation is inhibitory in nature and its agonist is used to treat certain type of pain.</li>
+            </ol>
+            <div id="l4pharmaNote" class="concept-note" style="display:none;">The concepts are now in your Concept Inventory!</div>
+            <div id="l4pharmaBtns"><button class="primary submit-bar" onclick="collectL4PharmaConcepts()">Collect Concept</button></div>
+          </div>
+        </div>
+      `;
+      renderLayout(`<div class="card center"><h2 class="check-title">Pharmacology Insight</h2><p>Please review the pop-up information.</p></div>`, extra);
+      playDing();
+    }
+    function collectL4PharmaConcepts(){
+      collectConceptListWithFly(L4_POPUP_CONCEPTS, "l4pharma-c", "l4pharmaNote", "l4pharmaBtns", ()=>{ step=5; render(); });
+    }
+
+    function l4Fact3(){
+      renderLayout(`
+        <div class="card">
+          <h2 class="check-title">Fact 3</h2>
+          <p>Motor neurons and secretomotor neurons in the myenteric plexus and submucosal plexus, respectively, release neurotransmitters that act on smooth muscle and glands, respectively!</p>
+          <button class="primary submit-bar" onclick="nextStep()">Next</button>
+        </div>
+      `);
+    }
+
+    function l4Fact4(){
+      renderLayout(`
+        <div class="card">
+          <h2 class="check-title">Fact 4</h2>
+          <p>Some interneurons in the ENS along the GI tract project in the orad direction (in the direction of the mouth), while some others project in the aborad direction (in the direction of the anus). This design is important in fine-tuning peristalsis (in Unit 2).</p>
+          <p>Orad interneurons release enkephalin that binds to inhibitory motor neurons to reduce VIP and NO release. Excitatory motor neurons become more dominant, release substance P and acetylcholine, causing smooth muscle contraction in the orad direction.</p>
+          <p>Aborad interneurons release enkephalin that binds to excitatory motor neurons to reduce substance P and acetylcholine release. Inhibitory motor neurons become more dominant, release VIP and NO, causing smooth muscle relaxation in the aborad direction.</p>
+          <button class="primary submit-bar" onclick="nextStep()">Next</button>
+        </div>
+      `);
+    }
+
+    function l4Check5(){
+      renderLayout(`
+        <div class="card">
+          <h2 class="check-title">Check 5</h2>
+          <p>Using the pathway from Lesson 3, fill in the neurotransmitters that are released at each point.</p>
+
+          <div class="l4-bank-top">
+            ${l4Token("Serotonin")}
+            ${l4Token("CGRP and acetylcholine")}
+            ${l4Token("Enkephalin, acetylcholine, dopamine")}
+          </div>
+
+          <div class="l4-pathway-wrap">
+            <div class="l4-canvas">
+              <div class="l4-spine">
+                <div class="l4-node">EC cells</div>
+
+                <div class="l4-link-row">
+                  <div class="l4-arrow">↓</div>
+                  <div id="l4b1" class="l4-blank ${l4Path.b1?'filled':''} ${l4Path.wrong.includes('b1')?'wrong':''}" onclick="l4Place('b1')">${l4Path.b1 || ""}</div>
+                </div>
+
+                <div class="l4-node">IPANs</div>
+
+                <div class="l4-link-row">
+                  <div class="l4-arrow">↓</div>
+                  <div id="l4b2" class="l4-blank ${l4Path.b2?'filled':''} ${l4Path.wrong.includes('b2')?'wrong':''}" onclick="l4Place('b2')">${l4Path.b2 || ""}</div>
+                </div>
+
+                <div class="l4-node">Interneurons</div>
+
+                <div class="l4-link-row">
+                  <div class="l4-arrow">↓</div>
+                  <div id="l4b3" class="l4-blank ${l4Path.b3?'filled':''} ${l4Path.wrong.includes('b3')?'wrong':''}" onclick="l4Place('b3')">${l4Path.b3 || ""}</div>
+                </div>
+
+                <div class="l4-node">Motor and secretomotor neurons</div>
+
+                <div class="l4-link-row"><div class="l4-arrow">↓</div></div>
+
+                <div class="l4-node l4-final">Motility and secretion</div>
+              </div>
+            </div>
+          </div>
+
+          <button class="secondary" style="font-size:18px;margin-top:12px;" onclick="l4ResetAllPath()">Reset All</button>
+          <button class="primary" style="font-size:18px;margin-top:12px;" onclick="l4SubmitCheck5()">Submit</button>
+
+          <div id="feedback" class="feedback"></div>
+        </div>
+      `);
+    }
+
+    function l4Token(txt){
+      const used = [l4Path.b1,l4Path.b2,l4Path.b3].includes(txt);
+      return `<div class="l4-token ${l4Path.selectedToken===txt?'selected':''} ${used?'used':''}" onclick="l4SelectToken('${txt.replace(/'/g,"\\'")}')">${txt}</div>`;
+    }
+    function l4SelectToken(token){
+      if([l4Path.b1,l4Path.b2,l4Path.b3].includes(token)) return;
+      l4Path.selectedToken = token;
+      l4Check5();
+    }
+    function l4Place(slot){
+      if(!l4Path.selectedToken) return;
+      ["b1","b2","b3"].forEach(k=>{ if(l4Path[k]===l4Path.selectedToken) l4Path[k]=null; });
+      l4Path[slot] = l4Path.selectedToken;
+      l4Path.selectedToken = null;
+      l4Path.wrong = [];
+      l4Check5();
+    }
+    function l4ResetAllPath(){ l4Path={b1:null,b2:null,b3:null,selectedToken:null,wrong:[]}; l4Check5(); }
+    function l4SubmitCheck5(){
+      const correct = { b1:"Serotonin", b2:"CGRP and acetylcholine", b3:"Enkephalin, acetylcholine, dopamine" };
+      const wrong = [];
+      ["b1","b2","b3"].forEach(k=>{ if(l4Path[k]!==correct[k]) wrong.push(k); });
+      l4Path.wrong = wrong;
+
+      if(!wrong.length){
+        showFeedback("correct","✅ Correct","<p>EC cells release serotonin<br>IPANs release CGRP and acetylcholine<br>Interneurons release Acetylcholine, enkephalin, dopamine</p>","Continue",()=>nextStep());
+      }else{
+        l4Check5();
+        attempts++;
+        if(attempts===1){
+          showFeedback("wrong","❌ Not quite","<p>Wrong blanks are highlighted in red.</p>","Try again",()=>l4Check5());
+        }else{
+          showFeedback("wrong","❌ Not quite","<p>EC cells release serotonin<br>IPANs release CGRP and acetylcholine<br>Interneurons release Acetylcholine, enkephalin, dopamine</p>","Continue",()=>nextStep());
+        }
+      }
+    }
+
     // ----- QUICK FIRE -----
     function quickFireIntro(){
       renderLayout(`<div class="card quick-intro-screen"><div class="quick-wrap"><div class="fire-icon">🔥</div><div class="quick-text">Quick Fire Round</div></div></div>`);
       setTimeout(()=>nextStep(),1300);
     }
+
     function initFlashForLesson(){
       let base=[];
       if(currentLesson===1) base=[...L1_FLASH];
       if(currentLesson===2) base=[...L2_ONLY_FLASH,...L1_FLASH];
       if(currentLesson===3) base=[...L3_ONLY_FLASH,...L1_FLASH,...L2_ONLY_FLASH];
+      if(currentLesson===4) base=[...L4_SELECT_FLASH,...L3_ONLY_FLASH]; // requested: check2-4 as quickfire + lesson3 only
+
       flashState = { phase:"base", baseDeck:[...base], deck:[...base], idx:0, wrong:[] };
     }
+
     function quickFireStep(){
       if(!flashState) initFlashForLesson();
+
       if(flashState.phase==="reviewIntro"){
         renderLayout(`<div class="card center"><h2 class="check-title">Review questions you got wrong</h2><p>Let's reinforce the tricky ones.</p><button class="primary" onclick="startReviewRound()">Continue</button></div>`);
         return;
       }
+
       const card = flashState.deck[flashState.idx];
       if(!card){ endQuickFire(); return; }
 
-      renderLayout(`<div class="flash-wrap"><div class="flash-inner" id="flashInner"><div class="flash-front"><h2 class="flash-title">Quick Fire</h2><p>${card.q}</p><input id="flashInput" type="text" autocomplete="off" /><button class="primary submit-bar" onclick="submitFlash()">Submit</button></div><div class="flash-back" id="flashBack"></div></div></div>`);
-      document.getElementById("flashInput")?.focus();
+      if(card.type==="multi"){
+        renderLayout(`
+          <div class="flash-wrap">
+            <div class="flash-inner" id="flashInner">
+              <div class="flash-front">
+                <h2 class="flash-title">Quick Fire</h2>
+                <p>${card.q}</p>
+                <div class="qf-options">
+                  ${card.options.map((o,i)=>`<label><input type="checkbox" value="${o.v}" id="qfopt-${i}"> ${o.t}</label>`).join("")}
+                </div>
+                <button class="primary submit-bar" onclick="submitFlash()">Submit</button>
+              </div>
+              <div class="flash-back" id="flashBack"></div>
+            </div>
+          </div>
+        `);
+      }else{
+        renderLayout(`
+          <div class="flash-wrap">
+            <div class="flash-inner" id="flashInner">
+              <div class="flash-front">
+                <h2 class="flash-title">Quick Fire</h2>
+                <p>${card.q}</p>
+                <input id="flashInput" type="text" autocomplete="off" />
+                <button class="primary submit-bar" onclick="submitFlash()">Submit</button>
+              </div>
+              <div class="flash-back" id="flashBack"></div>
+            </div>
+          </div>
+        `);
+        document.getElementById("flashInput")?.focus();
+      }
     }
+
     function submitFlash(){
       const card = flashState.deck[flashState.idx];
-      const ok = inAnswers(document.getElementById("flashInput").value, card.answers);
       const back = document.getElementById("flashBack");
       const inner = document.getElementById("flashInner");
+
+      let ok = false;
+      if(card.type==="multi"){
+        const picked = [...document.querySelectorAll(".qf-options input:checked")].map(x=>x.value);
+        ok = sameSet(picked, card.correct);
+      }else{
+        const user = document.getElementById("flashInput").value;
+        ok = inAnswers(user, card.answers);
+      }
+
       if(ok){
         back.className = "flash-back correct";
         back.innerHTML = `<h2 class="flash-title">✅ Correct</h2><p>${card.feedback}</p><button class="primary submit-bar" onclick="continueFlash()">Continue</button>`;
@@ -869,8 +1244,10 @@
         back.className = "flash-back wrong";
         back.innerHTML = `<h2 class="flash-title">❌ Not quite</h2><p>Feedback: <b>${card.feedback}</b></p><button class="primary submit-bar" onclick="continueFlash()">Continue</button>`;
       }
+
       inner.classList.add("flipped");
     }
+
     function continueFlash(){ flashState.idx++; quickFireStep(); }
     function endQuickFire(){
       if(flashState.phase==="base"){
@@ -947,269 +1324,9 @@
       `);
     }
 
-    // ----- LESSON 4 -----
-    function l4Fact1(){
-      renderLayout(`
-        <div class="card">
-          <h2 class="check-title">Fact 1</h2>
-          <p>Activated IPANs release neurotransmitters including CGRP and Acetylcholine.</p>
-          <p>These neurotransmitters bind to their receptors (CGRP and nicotinic receptors) on ENS interneurons.</p>
-          <button class="primary submit-bar" onclick="nextStep()">Continue</button>
-        </div>
-      `);
-    }
-
-    function l4Fact2(){
-      renderLayout(`
-        <div class="card">
-          <h2 class="check-title">Fact 2</h2>
-          <p>ENS interneurons receive these signals and release neurotransmitters including Acetylcholine, Enkephalin, and Dopamine.</p>
-          <p>These neurotransmitters bind to their receptors (nicotinic, opioid, dopaminergic receptors) on motor neurons and secretomotor neurons.</p>
-          <button class="primary submit-bar" onclick="nextStep()">Continue</button>
-        </div>
-      `);
-    }
-
-    function l4Check1(){
-      renderLayout(`
-        <div class="card">
-          <h2 class="check-title">Check 1</h2>
-          <p>Match the neuron/cell to the neurotransmitters released.</p>
-          <p class="hint-grey">Tap all neurotransmitters that apply for each row.</p>
-
-          <div class="row">
-            <div class="row-title">IPANs</div>
-            <div class="chip-grid">
-              ${chip("ipans","cgrp","CGRP")}
-              ${chip("ipans","enkephalin","Enkephalin")}
-              ${chip("ipans","serotonin","Serotonin")}
-              ${chip("ipans","acetylcholine","Acetylcholine")}
-              ${chip("ipans","dopamine","Dopamine")}
-            </div>
-          </div>
-
-          <div class="row">
-            <div class="row-title">Interneurons</div>
-            <div class="chip-grid">
-              ${chip("interneurons","cgrp","CGRP")}
-              ${chip("interneurons","enkephalin","Enkephalin")}
-              ${chip("interneurons","serotonin","Serotonin")}
-              ${chip("interneurons","acetylcholine","Acetylcholine")}
-              ${chip("interneurons","dopamine","Dopamine")}
-            </div>
-          </div>
-
-          <div class="row">
-            <div class="row-title">EC cells</div>
-            <div class="chip-grid">
-              ${chip("ec","cgrp","CGRP")}
-              ${chip("ec","enkephalin","Enkephalin")}
-              ${chip("ec","serotonin","Serotonin")}
-              ${chip("ec","acetylcholine","Acetylcholine")}
-              ${chip("ec","dopamine","Dopamine")}
-            </div>
-          </div>
-
-          <button class="primary submit-bar" onclick="l4SubmitCheck1()">Submit</button>
-          <div id="feedback" class="feedback"></div>
-        </div>
-      `);
-    }
-    function chip(name,val,label){
-      return `<label><input type="checkbox" name="${name}" value="${val}"><span class="chip">${label}</span></label>`;
-    }
-    function getChecked(name){
-      return [...document.querySelectorAll(`input[name="${name}"]:checked`)].map(x=>x.value).sort();
-    }
-    function sameSet(a,b){ return a.length===b.length && a.every((v,i)=>v===b[i]); }
-    function l4SubmitCheck1(){
-      const correct = {
-        ipans:["acetylcholine","cgrp"].sort(),
-        interneurons:["acetylcholine","dopamine","enkephalin"].sort(),
-        ec:["serotonin"].sort()
-      };
-      const user = {
-        ipans:getChecked("ipans"),
-        interneurons:getChecked("interneurons"),
-        ec:getChecked("ec")
-      };
-      const ok = sameSet(user.ipans,correct.ipans) && sameSet(user.interneurons,correct.interneurons) && sameSet(user.ec,correct.ec);
-
-      if(ok){
-        showFeedback("correct","✅ Correct","<p>Excellent mapping.</p>","Continue",()=>nextStep());
-      }else{
-        attempts++;
-        if(attempts===1){
-          showFeedback("wrong","❌ Not quite","<p>Some selections are incorrect.</p>","Try again",()=>render());
-        }else{
-          showFeedback("wrong","❌ Not quite","<p>Correct mapping:<br><b>IPANs:</b> CGRP, Acetylcholine<br><b>Interneurons:</b> Acetylcholine, Enkephalin, Dopamine<br><b>EC cells:</b> Serotonin</p>","Continue",()=>nextStep());
-        }
-      }
-    }
-
-    function l4Fact3(){
-      renderLayout(`
-        <div class="card">
-          <h2 class="check-title">Fact 3</h2>
-          <p>Motor neurons and secretomotor neurons in the myenteric plexus and submucosal plexus, respectively, release neurotransmitters that act on smooth muscle and glands, respectively!</p>
-          <button class="primary submit-bar" onclick="nextStep()">Continue</button>
-        </div>
-      `);
-    }
-
-    function l4Fact4(){
-      renderLayout(`
-        <div class="card">
-          <h2 class="check-title">Fact 4</h2>
-          <p>Secretomotor neurons in the submucosal plexus also release substance P, acetylcholine, VIP, and NO to cause local vasodilation.</p>
-          <button class="primary submit-bar" onclick="nextStep()">Continue</button>
-        </div>
-      `);
-    }
-
-    function l4Check2(){
-      renderLayout(`
-        <div class="card">
-          <h2 class="check-title">Check 2</h2>
-          <p>Substance P and acetylcholine cause (select all that apply)</p>
-          <label><input type="checkbox" value="contraction">GI smooth muscles contraction</label><br><br>
-          <label><input type="checkbox" value="relaxation">GI smooth muscles relaxation</label><br><br>
-          <label><input type="checkbox" value="vasodilation">Local vasodilation</label><br><br>
-          <label><input type="checkbox" value="secretion">Increased GI secretion</label><br><br>
-          <button class="primary submit-bar" onclick="l4SubmitCheck2()">Submit</button>
-          <div id="feedback" class="feedback"></div>
-        </div>
-      `);
-    }
-    function l4SubmitCheck2(){
-      const c = [...document.querySelectorAll("input[type='checkbox']:checked")].map(x=>x.value);
-      const ok = c.length===2 && c.includes("contraction") && c.includes("vasodilation");
-      if(ok) showFeedback("correct","✅ Correct","<p>Well done.</p>","Continue",()=>nextStep());
-      else{
-        attempts++;
-        if(attempts===1) showFeedback("wrong","❌ Not quite","<p>Try again.</p>","Try again",()=>render());
-        else showFeedback("wrong","❌ Not quite","<p>Correct answers: GI smooth muscles contraction, Local vasodilation.</p>","Continue",()=>nextStep());
-      }
-    }
-
-    function l4Check3(){
-      renderLayout(`
-        <div class="card">
-          <h2 class="check-title">Check 3</h2>
-          <p>VIP and NO causes (select all that apply)</p>
-          <label><input type="checkbox" value="contraction">GI smooth muscles contraction</label><br><br>
-          <label><input type="checkbox" value="relaxation">GI smooth muscles relaxation</label><br><br>
-          <label><input type="checkbox" value="vasodilation">Local vasodilation</label><br><br>
-          <label><input type="checkbox" value="secretion">Increased GI secretion</label><br><br>
-          <button class="primary submit-bar" onclick="l4SubmitCheck3()">Submit</button>
-          <div id="feedback" class="feedback"></div>
-        </div>
-      `);
-    }
-    function l4SubmitCheck3(){
-      const c = [...document.querySelectorAll("input[type='checkbox']:checked")].map(x=>x.value);
-      const ok = c.length===2 && c.includes("relaxation") && c.includes("vasodilation");
-      if(ok) showFeedback("correct","✅ Correct","<p>Well done.</p>","Continue",()=>nextStep());
-      else{
-        attempts++;
-        if(attempts===1) showFeedback("wrong","❌ Not quite","<p>Try again.</p>","Try again",()=>render());
-        else showFeedback("wrong","❌ Not quite","<p>Correct answers: GI smooth muscles relaxation, Local vasodilation.</p>","Continue",()=>nextStep());
-      }
-    }
-
-    function l4Check4(){
-      renderLayout(`
-        <div class="card">
-          <h2 class="check-title">Check 4</h2>
-          <p>Acetylcholine and VIP causes (select all that apply)</p>
-          <label><input type="checkbox" value="contraction">GI smooth muscles contraction</label><br><br>
-          <label><input type="checkbox" value="relaxation">GI smooth muscles relaxation</label><br><br>
-          <label><input type="checkbox" value="vasodilation">Local vasodilation</label><br><br>
-          <label><input type="checkbox" value="secretion">Increased GI secretion</label><br><br>
-          <button class="primary submit-bar" onclick="l4SubmitCheck4()">Submit</button>
-          <div id="feedback" class="feedback"></div>
-        </div>
-      `);
-    }
-    function l4SubmitCheck4(){
-      const c = [...document.querySelectorAll("input[type='checkbox']:checked")].map(x=>x.value);
-      const ok = c.length===3 && c.includes("relaxation") && c.includes("vasodilation") && c.includes("secretion");
-      if(ok) showFeedback("correct","✅ Correct","<p>Well done.</p>","Continue",()=>nextStep());
-      else{
-        attempts++;
-        if(attempts===1) showFeedback("wrong","❌ Not quite","<p>Try again.</p>","Try again",()=>render());
-        else showFeedback("wrong","❌ Not quite","<p>Correct answers: GI smooth muscles relaxation, Local vasodilation, Increased GI secretion.</p>","Continue",()=>nextStep());
-      }
-    }
-
-    function l4Check5(){
-      renderLayout(`
-        <div class="card">
-          <h2 class="check-title">Check 5</h2>
-          <p>Fill the neurotransmitter blanks beside the arrows.</p>
-
-          <div class="l4-wrap">
-            <div class="l4-pathway">
-              <div class="l4-node">EC cells</div>
-              <div class="l4-link-row"><div class="l4-arrow">↓</div><div class="l4-blank ${l4Path.b1?'filled':''}" onclick="l4Place('b1')">${l4Path.b1 || ""}</div></div>
-
-              <div class="l4-node">IPANs</div>
-              <div class="l4-link-row"><div class="l4-arrow">↓</div><div class="l4-blank ${l4Path.b2?'filled':''}" onclick="l4Place('b2')">${l4Path.b2 || ""}</div></div>
-
-              <div class="l4-node">Interneurons</div>
-              <div class="l4-link-row"><div class="l4-arrow">↓</div><div class="l4-blank ${l4Path.b3?'filled':''}" onclick="l4Place('b3')">${l4Path.b3 || ""}</div></div>
-
-              <div class="l4-node">Motor and secretomotor neurons</div>
-              <div class="l4-link-row"><div class="l4-arrow">↓</div></div>
-              <div class="l4-node l4-final">Motility and secretion</div>
-            </div>
-
-            <div class="l4-bank">
-              ${l4Token("Serotonin")}
-              ${l4Token("CGRP and acetylcholine")}
-              ${l4Token("Enkephalin, acetylcholine, dopamine")}
-              <button class="secondary" style="font-size:18px;margin-top:8px;" onclick="l4ResetAllPath()">Reset All</button>
-              <button class="primary" style="font-size:18px;margin-top:8px;" onclick="l4SubmitCheck5()">Submit</button>
-            </div>
-          </div>
-
-          <div id="feedback" class="feedback"></div>
-        </div>
-      `);
-    }
-    function l4Token(txt){
-      const used = [l4Path.b1,l4Path.b2,l4Path.b3].includes(txt);
-      return `<div class="l4-token ${l4Path.selectedToken===txt?'selected':''} ${used?'used':''}" onclick="l4SelectToken('${txt.replace(/'/g,"\\'")}')">${txt}</div>`;
-    }
-    function l4SelectToken(token){
-      if([l4Path.b1,l4Path.b2,l4Path.b3].includes(token)) return;
-      l4Path.selectedToken = token;
-      l4Check5();
-    }
-    function l4Place(slot){
-      if(!l4Path.selectedToken) return;
-      l4Path[slot] = l4Path.selectedToken;
-      l4Path.selectedToken = null;
-      l4Check5();
-    }
-    function l4ResetAllPath(){ l4Path = {b1:null,b2:null,b3:null,selectedToken:null}; l4Check5(); }
-    function l4SubmitCheck5(){
-      const ok = l4Path.b1==="Serotonin" &&
-                 l4Path.b2==="CGRP and acetylcholine" &&
-                 l4Path.b3==="Enkephalin, acetylcholine, dopamine";
-      if(ok){
-        showFeedback("correct","✅ Correct","<p>Great pathway mapping.</p>","Continue",()=>nextStep());
-      }else{
-        attempts++;
-        if(attempts===1) showFeedback("wrong","❌ Not quite","<p>Some placements are incorrect.</p>","Try again",()=>l4Check5());
-        else showFeedback("wrong","❌ Not quite","<p>Correct order: Serotonin → CGRP and acetylcholine → Enkephalin, acetylcholine, dopamine.</p>","Continue",()=>nextStep());
-      }
-    }
-
     function render(){
       if(mode==="main"){ renderMainPage(); return; }
 
-      // Lesson 1
       if(currentLesson===1){
         if(step===1) return l1Fact1();
         if(step===2) return l1Fact2();
@@ -1223,7 +1340,6 @@
         if(step===10) return celebrationScreen();
       }
 
-      // Lesson 2
       if(currentLesson===2){
         if(step===1) return l2Fact1();
         if(step===2) return l2Fact2();
@@ -1234,7 +1350,6 @@
         if(step===7) return celebrationScreen();
       }
 
-      // Lesson 3
       if(currentLesson===3){
         if(step===1) return l3Fact1();
         if(step===2) return l3Check1();
@@ -1250,17 +1365,16 @@
         if(step===12) return celebrationScreen();
       }
 
-      // Lesson 4
       if(currentLesson===4){
         if(step===1) return l4Fact1();
         if(step===2) return l4Fact2();
         if(step===3) return l4Check1();
-        if(step===4) return l4Fact3();
-        if(step===5) return l4Fact4();
-        if(step===6) return l4Check2();
-        if(step===7) return l4Check3();
-        if(step===8) return l4Check4();
-        if(step===9) return l4Check5();
+        if(step===4) return l4PharmaPopupStep();
+        if(step===5) return l4Fact3();
+        if(step===6) return l4Fact4();
+        if(step===7) return l4Check5();
+        if(step===8) return quickFireIntro();
+        if(step===9) return quickFireStep();
         if(step===10) return celebrationScreen();
       }
 
