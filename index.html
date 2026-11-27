@@ -527,4 +527,407 @@
     renderLayout(`
       <div class="card">
         <h2 class="check-title">Fact 1</h2>
-        <
+        <p>The ENS is located within the submucosa and muscularis externa of the GI tract wall.</p>
+        <button class="primary submit-bar" onclick="nextStep()">Next</button>
+      </div>
+    `);
+  }
+
+  function fact2(){
+    renderLayout(`
+      <div class="card">
+        <h2 class="check-title">Fact 2</h2>
+        <p>The ENS can be divided into two plexuses:</p>
+        <ol>
+          <li>Myenteric plexus is located in the muscularis externa and primarily regulates motility.</li>
+          <li>Submucosal plexus is located in the submucosa and primarily regulates secretion and local blood flow.</li>
+        </ol>
+        <button class="primary submit-bar" onclick="nextStep()">Next</button>
+      </div>
+    `);
+  }
+
+  function check1(){
+    renderLayout(`
+      <div class="card">
+        <h2 class="check-title">Check 1</h2>
+        <p>The ENS is located in which layer of the wall of the GI tract? Select all that apply.</p>
+
+        <label><input type="checkbox" value="muc">Mucosa</label><br><br>
+        <label><input type="checkbox" value="sub">Submucosa</label><br><br>
+        <label><input type="checkbox" value="mus">Muscularis externa</label><br><br>
+        <label><input type="checkbox" value="ser">Serosa</label><br><br>
+
+        <button class="primary submit-bar" onclick="submitCheck1()">Submit</button>
+        <div id="feedback" class="feedback"></div>
+      </div>
+    `);
+  }
+
+  function submitCheck1(){
+    const c = [...document.querySelectorAll("input[type='checkbox']:checked")].map(x=>x.value);
+    const ok = c.length===2 && c.includes("sub") && c.includes("mus");
+
+    if(ok){
+      showFeedback("correct","✅ Correct","<p>Great job.</p>","Continue",()=>nextStep());
+    }else{
+      attempts++;
+      if(attempts===1){
+        showFeedback("wrong","❌ Not quite","<p>That is not correct yet.</p>","Try again",()=>render());
+      }else{
+        showFeedback(
+          "wrong",
+          "❌ Not quite",
+          "<p>The ENS is located within the submucosa and muscularis externa of the GI tract wall</p>",
+          "Continue",
+          ()=>nextStep()
+        );
+      }
+    }
+  }
+
+  function check2(){
+    selected = null; matches = 0; interactionLocked = false;
+    renderLayout(`
+      <div class="card">
+        <h2 class="check-title">Check 2</h2>
+        <p>The ENS can be divided into two: myenteric plexus and submucosal plexus.</p>
+        <p>Match the plexus to the correct location.</p>
+
+        <div class="match-grid">
+          <div id="myenteric" class="match-card" data-side="left" onclick="pickLeft(this,'myenteric')">Myenteric plexus</div>
+          <div class="match-card" onclick="matchLocation(this,'submucosa')">Submucosa</div>
+
+          <div id="submucosal" class="match-card" data-side="left" onclick="pickLeft(this,'submucosal')">Submucosal plexus</div>
+          <div class="match-card" onclick="matchLocation(this,'muscularis')">Muscularis externa</div>
+        </div>
+
+        <div id="feedback" class="feedback"></div>
+      </div>
+    `);
+  }
+
+  function pickLeft(card,val){
+    if(interactionLocked || card.classList.contains("correct")) return;
+    document.querySelectorAll(".match-card[data-side='left']").forEach(c=>c.classList.remove("selected"));
+    card.classList.add("selected");
+    selected = val;
+  }
+
+  function matchLocation(card,target){
+    if(interactionLocked || !selected || card.classList.contains("correct")) return;
+    const ok = (selected==="myenteric" && target==="muscularis") || (selected==="submucosal" && target==="submucosa");
+    const left = document.getElementById(selected);
+
+    if(ok){
+      left.classList.remove("selected");
+      left.classList.add("correct");
+      card.classList.add("correct");
+      selected = null;
+      matches++;
+      if(matches===2){
+        interactionLocked = true;
+        showFeedback("correct","✅ Correct","<p>Excellent matching.</p>","Continue",()=>nextStep());
+      }
+    }else{
+      left.classList.add("wrong");
+      card.classList.add("wrong");
+      interactionLocked = true;
+      attempts++;
+      if(attempts===1){
+        showFeedback("wrong","❌ Not quite","<p>That pair is incorrect.</p>","Try again",()=>render());
+      }else{
+        showFeedback(
+          "wrong",
+          "❌ Not quite",
+          "<p>Correct matches:</p><ul><li>Myenteric plexus → Muscularis externa</li><li>Submucosal plexus → Submucosa</li></ul>",
+          "Continue",
+          ()=>nextStep()
+        );
+      }
+    }
+  }
+
+  function check3(){
+    selected = null; matches = 0; interactionLocked = false;
+    renderLayout(`
+      <div class="card">
+        <h2 class="check-title">Check 3</h2>
+        <p>Each plexus regulates a certain activity of the GI tract. Match the plexus to the primary activity they regulate.</p>
+
+        <div class="match-grid">
+          <div id="myenteric" class="match-card" data-side="left" onclick="pickLeft(this,'myenteric')">Myenteric plexus</div>
+          <div class="match-card" onclick="matchFunction(this,'secretion')">Secretion and local blood flow</div>
+
+          <div id="submucosal" class="match-card" data-side="left" onclick="pickLeft(this,'submucosal')">Submucosal plexus</div>
+          <div class="match-card" onclick="matchFunction(this,'motility')">Motility</div>
+        </div>
+
+        <div id="feedback" class="feedback"></div>
+      </div>
+    `);
+  }
+
+  function matchFunction(card,val){
+    if(interactionLocked || !selected || card.classList.contains("correct")) return;
+    const ok = (selected==="myenteric" && val==="motility") || (selected==="submucosal" && val==="secretion");
+    const left = document.getElementById(selected);
+
+    if(ok){
+      left.classList.remove("selected");
+      left.classList.add("correct");
+      card.classList.add("correct");
+      selected = null;
+      matches++;
+      if(matches===2){
+        interactionLocked = true;
+        showFeedback(
+          "correct",
+          "✅ Correct",
+          "<p><b>Useful mnemonic:</b><br><b>M</b>yenteric → <b>M</b>otility<br><b>S</b>ubmucosal → <b>S</b>ecretion (and local blood flow)</p>",
+          "Continue",
+          ()=>nextStep()
+        );
+      }
+    }else{
+      left.classList.add("wrong");
+      card.classList.add("wrong");
+      interactionLocked = true;
+      attempts++;
+      if(attempts===1){
+        showFeedback("wrong","❌ Not quite","<p>That pair is incorrect.</p>","Try again",()=>render());
+      }else{
+        showFeedback(
+          "wrong",
+          "❌ Not quite",
+          "<p>Correct matches:</p><ul><li>Myenteric plexus → Motility</li><li>Submucosal plexus → Secretion and local blood flow</li></ul>",
+          "Continue",
+          ()=>nextStep()
+        );
+      }
+    }
+  }
+
+  function check4(){
+    renderLayout(`
+      <div class="card">
+        <h2 class="check-title">Check 4</h2>
+        <p>Hirschsprung disease is also known as congenital aganglionic megacolon.</p>
+        <p>Aganglionic means absence of ganglion cells (the neurons) in the wall of the large intestine (colon).</p>
+        <p>What is expected to happen?</p>
+
+        <button class="option" onclick="submitCheck4(true)">Reduced colonic motility causing constipation</button>
+        <button class="option" onclick="submitCheck4(false)">Increased colonic motility causing diarrhea</button>
+
+        <div id="feedback" class="feedback"></div>
+      </div>
+    `);
+  }
+
+  function submitCheck4(correct){
+    if(correct){
+      showFeedback("correct","✅ Correct","<p>Exactly.</p>","Continue",()=>nextStep());
+    }else{
+      attempts++;
+      if(attempts===1){
+        showFeedback("wrong","❌ Not quite","<p>That is not correct yet.</p>","Try again",()=>render());
+      }else{
+        showFeedback(
+          "wrong",
+          "❌ Not quite",
+          "<p>Expected finding: <b>Reduced colonic motility causing constipation</b>.</p>",
+          "Continue",
+          ()=>nextStep()
+        );
+      }
+    }
+  }
+
+  function quickFireIntro(){
+    renderLayout(`
+      <div class="card quick-intro center">
+        <h1>🔥 Quick Fire Round</h1>
+      </div>
+    `,{showProgress:false});
+    setTimeout(()=>nextStep(),1400);
+  }
+
+  function renderFlash(idx){
+    const item = flashcards[idx];
+    renderLayout(`
+      <div class="flash-wrap">
+        <div class="flash-inner" id="flashInner">
+          <div class="flash-front">
+            <h2 class="flash-title">Quick Fire</h2>
+            <p>${item.q}</p>
+            <input id="flashInput" type="text" autocomplete="off" />
+            <button class="primary submit-bar" onclick="submitFlash(${idx})">Submit</button>
+          </div>
+          <div class="flash-back" id="flashBack"></div>
+        </div>
+      </div>
+    `);
+
+    const inp = document.getElementById("flashInput");
+    if(inp) inp.focus();
+  }
+
+  function submitFlash(idx){
+    const item = flashcards[idx];
+    const ans = normalize(document.getElementById("flashInput").value);
+    const accepted = item.answers.map(normalize);
+    const flashInner = document.getElementById("flashInner");
+    const flashBack = document.getElementById("flashBack");
+
+    if(accepted.includes(ans)){
+      flashBack.className = "flash-back correct";
+      flashBack.innerHTML = `
+        <h2 class="flash-title">✅ Correct</h2>
+        <p>${item.answers[0]}</p>
+        <button class="primary submit-bar" onclick="nextStep()">Continue</button>
+      `;
+      flashInner.classList.add("flipped");
+    }else{
+      flashAttempts[idx]++;
+      if(flashAttempts[idx]===1){
+        flashBack.className = "flash-back wrong";
+        flashBack.innerHTML = `
+          <h2 class="flash-title">❌ Not quite</h2>
+          <p>Try again.</p>
+          <button class="primary submit-bar" onclick="flashTryAgain()">Try again</button>
+        `;
+      }else{
+        flashBack.className = "flash-back wrong";
+        flashBack.innerHTML = `
+          <h2 class="flash-title">❌ Not quite</h2>
+          <p>Correct answer: <b>${item.answers[0]}</b></p>
+          <button class="primary submit-bar" onclick="nextStep()">Continue</button>
+        `;
+      }
+      flashInner.classList.add("flipped");
+    }
+  }
+
+  function flashTryAgain(){
+    const flashInner = document.getElementById("flashInner");
+    flashInner.classList.remove("flipped");
+    setTimeout(()=>{
+      const inp = document.getElementById("flashInput");
+      if(inp) inp.focus();
+    },350);
+  }
+
+  function conceptsEarnedScreen(){
+    renderLayout(`
+      <div class="card">
+        <h2 class="check-title">Concepts earned:</h2>
+        <ul>
+          <li id="concept-0">1-1 ENS located in submucosa and muscularis externa.</li>
+          <li id="concept-1">1-2 Myenteric plexus regulates motility.</li>
+          <li id="concept-2">1-3 Submucosal plexus regulates secretion and local blood flow.</li>
+        </ul>
+
+        <button class="primary submit-bar" onclick="collectConcepts()">Collect Concepts</button>
+        <div id="conceptNote" class="concept-note">The concept is now available in your Concept Inventory!</div>
+      </div>
+    `);
+  }
+
+  function collectConcepts(){
+    const missing = LESSON_CONCEPTS.filter(c => !collectedConcepts.includes(c));
+    if(!missing.length){
+      step = 13;
+      render();
+      return;
+    }
+
+    const inventoryBtn = document.getElementById("inventoryBtn");
+    const invRect = inventoryBtn.getBoundingClientRect();
+
+    missing.forEach((concept, i) => {
+      setTimeout(() => {
+        const srcIndex = LESSON_CONCEPTS.indexOf(concept);
+        const srcEl = document.getElementById("concept-" + srcIndex);
+        if(!srcEl) return;
+
+        const srcRect = srcEl.getBoundingClientRect();
+        const fly = document.createElement("div");
+        fly.className = "flying-concept";
+        fly.textContent = concept;
+        fly.style.left = srcRect.left + "px";
+        fly.style.top = srcRect.top + "px";
+        document.body.appendChild(fly);
+
+        const dx = invRect.left - srcRect.left + 30;
+        const dy = invRect.top - srcRect.top + 15;
+        fly.animate([
+          { transform:"translate(0,0) scale(1)", opacity:1 },
+          { transform:`translate(${dx}px, ${dy}px) scale(.35)`, opacity:.7 }
+        ], { duration:700, easing:"ease-in-out" });
+
+        setTimeout(() => {
+          fly.remove();
+          if(!collectedConcepts.includes(concept)) collectedConcepts.push(concept);
+          const countEl = document.getElementById("invCount");
+          if(countEl) countEl.textContent = collectedConcepts.length;
+        },700);
+      }, i * 420);
+    });
+
+    setTimeout(() => {
+      const note = document.getElementById("conceptNote");
+      if(note) note.style.display = "block";
+    }, missing.length * 420 + 500);
+
+    setTimeout(() => {
+      step = 13;
+      render();
+    }, missing.length * 420 + 1700);
+  }
+
+  function celebrationScreen(){
+    renderLayout(`
+      <div class="card celebration">
+        <div class="firework" style="left:12%;top:20%;color:#ff5252;--tx:60px;--ty:-40px;animation-delay:0s"></div>
+        <div class="firework" style="left:25%;top:65%;color:#ffd400;--tx:20px;--ty:-90px;animation-delay:.3s"></div>
+        <div class="firework" style="left:40%;top:30%;color:#00c2ff;--tx:-80px;--ty:-20px;animation-delay:.6s"></div>
+        <div class="firework" style="left:55%;top:70%;color:#8dff5a;--tx:90px;--ty:-70px;animation-delay:.9s"></div>
+        <div class="firework" style="left:70%;top:24%;color:#ff7ad9;--tx:-40px;--ty:-80px;animation-delay:1.2s"></div>
+        <div class="firework" style="left:85%;top:62%;color:#ff9f1a;--tx:-70px;--ty:-30px;animation-delay:1.5s"></div>
+
+        <div class="trophy-wrap">
+          <div class="trophy">🏆</div>
+          <div class="trophy-label">Lesson Complete!</div><br>
+          <button class="primary" style="margin-top:18px;" onclick="alert('Main page not built yet.')">Back to Main Page</button>
+        </div>
+      </div>
+    `,{showProgress:false});
+  }
+
+  // ---------------- ROUTER ----------------
+  function render(){
+    switch(step){
+      case 0: startPage(); break;
+      case 1: fact1(); break;
+      case 2: fact2(); break;
+      case 3: check1(); break;
+      case 4: check2(); break;
+      case 5: check3(); break;
+      case 6: check4(); break;
+      case 7: quickFireIntro(); break;
+      case 8: renderFlash(0); break;
+      case 9: renderFlash(1); break;
+      case 10: renderFlash(2); break;
+      case 11: renderFlash(3); break;
+      case 12: conceptsEarnedScreen(); break;
+      case 13: celebrationScreen(); break;
+      default:
+        step = 0;
+        render();
+    }
+  }
+
+  render();
+</script>
+</body>
+</html>
