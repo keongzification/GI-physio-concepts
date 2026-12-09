@@ -31,18 +31,22 @@
       margin-top:16px;background:#f8fafc;border:2px solid #dbe5ef;border-radius:14px;padding:14px;
       cursor:pointer;font-weight:700;font-size:20px;color:#1f3c5b;text-align:center;
     }
+
     .content{flex:1;max-width:1120px;margin:0 auto;padding:20px;width:100%;}
     .progress-text{margin:0 0 8px;font-size:18px;color:#2c3e50;}
     .progress{width:100%;height:18px;background:#ddd;border-radius:20px;overflow:hidden;margin-bottom:14px;}
     .progress-fill{height:100%;background:var(--green);transition:.35s;}
+
     .card{background:#fff;border-radius:20px;padding:25px;box-shadow:0 2px 10px rgba(0,0,0,.12);}
     .center{text-align:center;}
     .check-title{font-size:18px;color:#000;margin:0 0 14px;}
+
     .card p,.card li,.card label,.match-card,.option,input[type=text]{
       font-size:24px;color:var(--darkBlue);line-height:1.35;
     }
     .card ul{margin:8px 0 0 0;padding-left:28px;}
     .card li{margin:10px 0;}
+
     button{
       border:none;border-radius:12px;cursor:pointer;margin-top:10px;font-weight:700;
       font-size:24px;padding:12px 18px;
@@ -50,12 +54,17 @@
     .primary{background:var(--green);color:#fff;}
     .secondary{background:#e9eef5;color:#2b3f56;}
     .submit-bar{display:block;width:100%;text-align:center;}
+
     input[type=checkbox]{transform:scale(1.2);margin-right:10px;vertical-align:middle;}
-    input[type=text]{width:100%;padding:12px;border-radius:12px;border:1px solid #ccc;margin-top:8px;font-size:18px;color:#163a5f;}
+    input[type=text]{
+      width:100%;padding:12px;border-radius:12px;border:1px solid #ccc;margin-top:8px;
+      font-size:18px;color:#163a5f;
+    }
     .option{
       display:block;width:100%;border:1px solid #ccc;background:#fff;text-align:left;border-radius:12px;
       margin-top:12px;padding:14px;
     }
+
     .hint-grey{color:var(--gray)!important;font-size:20px!important;margin-top:8px;}
     .match-grid-2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px;}
     .match-card{
@@ -65,6 +74,7 @@
     .match-card.selected{background:#ffe8a3;border:3px solid #ffb300;transform:scale(1.02);}
     .match-card.correct{background:#d4f8d4;border:3px solid var(--green);cursor:default;}
     .match-card.wrong{background:#ffd8d8;border:3px solid red;}
+
     .feedback{
       display:none;margin-top:16px;border-radius:14px;padding:16px;box-shadow:0 2px 8px rgba(0,0,0,.08);
     }
@@ -119,6 +129,7 @@
       margin-top:14px;padding:12px;border-radius:10px;background:#ecfdf3;border:1px solid #9ee6b1;color:#116530;
       font-size:20px;font-weight:700;display:none;
     }
+
     .modal{
       display:none;position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:2000;align-items:center;justify-content:center;
     }
@@ -130,6 +141,7 @@
     .close-x{position:absolute;right:14px;top:10px;font-size:30px;line-height:1;cursor:pointer;color:#333;font-weight:700;}
     .modal-content h3{margin:0 0 12px;font-size:28px;color:#000;}
     .modal-content li{font-size:22px;color:var(--darkBlue);margin:8px 0;}
+
     .celebration{min-height:520px;display:flex;align-items:center;justify-content:center;text-align:center;}
     .trophy{font-size:180px;line-height:1;}
     .trophy-label{
@@ -147,6 +159,7 @@
 </head>
 <body>
   <div id="app"></div>
+
   <script>
     let mode = "main";
     let currentLesson = null;
@@ -155,8 +168,10 @@
     let pendingAction = null;
     let selected = null, matches = 0, interactionLocked = false;
     let flashState = null;
+
     let collectedConcepts = [];
     let lessonCompleted = {1:false,2:false,3:false,4:false};
+
     const app = document.getElementById("app");
 
     const L1_CONCEPTS = [
@@ -169,6 +184,11 @@
       "2-4 Peristalsis = Push forward (contract behind, relax ahead)",
       "2-5 Segmentation = Mix without net forward propulsion",
       "2-6 Tonic contraction = Steady squeeze of sphincter to keep compartments separate until timing is right"
+    ];
+
+    const L3_CONCEPTS = [
+      "2-7 Every region of the GI tract uses the same three movements for their purpose--peristalsis, segmentation, tonic contraction",
+      "2-8 Every region of the GI tract uses the same neurotransmitters to trigger contraction/relaxation (Ach/substance P vs NO/VIP)"
     ];
 
     const L1_FLASH = [
@@ -184,6 +204,13 @@
       {q:"Tonic contraction is mainly for sphincter control. True or false?", answers:["true","t"], fb:"True."}
     ];
 
+    const L3_FLASH = [
+      {q:"NO and VIP at LES mainly cause contraction or relaxation?", answers:["relaxation","relax"], fb:"Relaxation."},
+      {q:"Loss of inhibitory myenteric neurons at LES can cause achalasia. True or false?", answers:["true","t"], fb:"True."},
+      {q:"GLP-1 agonists slow down or speed up gastric emptying?", answers:["slow down","slow","slows down"], fb:"Slow down gastric emptying."},
+      {q:"Migrating motor complex (MMC) is mainly active during fasting. True or false?", answers:["true","t"], fb:"True."}
+    ];
+
     function shuffle(arr){
       const a = [...arr];
       for(let i=a.length-1;i>0;i--){
@@ -196,29 +223,46 @@
     function inAnswers(input, answers){ return answers.map(normalize).includes(normalize(input)); }
 
     function lessonTotalProgress(lesson){
-      if(lesson===1) return 5 + L1_FLASH.length; // 4 concept pages + concepts + quickfire
-      if(lesson===2) return 5 + L2_FLASH.length; // 3 concept pages + check + concepts + quickfire
+      if(lesson===1) return 5 + L1_FLASH.length; // 4 pages + concepts + qf cards
+      if(lesson===2) return 5 + L2_FLASH.length; // 4 pages + concepts + qf cards
+      if(lesson===3) return 11 + L3_FLASH.length; // 10 pages + concepts + qf cards
       return 1;
     }
+
     function currentProgress(){
       if(mode!=="lesson") return 0;
+
       if(currentLesson===1){
         if(step<=4) return step;
         if(step===6 && flashState) return 4 + Math.min(flashState.idx+1, flashState.deck.length);
         if(step===7) return lessonTotalProgress(1);
       }
+
       if(currentLesson===2){
         if(step<=4) return step;
         if(step===6 && flashState) return 4 + Math.min(flashState.idx+1, flashState.deck.length);
         if(step===7) return lessonTotalProgress(2);
       }
+
+      if(currentLesson===3){
+        if(step<=10) return step;
+        if(step===12 && flashState) return 10 + Math.min(flashState.idx+1, flashState.deck.length);
+        if(step===13) return lessonTotalProgress(3);
+      }
+
       return 0;
     }
+
     function showProgressBar(){
       if(mode!=="lesson") return false;
-      if((currentLesson===1 && (step===5 || step===8)) || (currentLesson===2 && (step===5 || step===8))) return false;
+      if(
+        (currentLesson===1 && (step===5 || step===8)) ||
+        (currentLesson===2 && (step===5 || step===8)) ||
+        (currentLesson===3 && (step===11 || step===14))
+      ) return false;
       return true;
     }
+
     function progressHTML(){
       const total = lessonTotalProgress(currentLesson);
       const curr = currentProgress();
@@ -269,7 +313,11 @@
         }
       `;
     }
-    function openInventoryModal(){ refreshInventoryModalContent(); document.getElementById("inventoryModal")?.classList.add("show"); }
+
+    function openInventoryModal(){
+      refreshInventoryModalContent();
+      document.getElementById("inventoryModal")?.classList.add("show");
+    }
     function closeInventoryModal(evt){
       if(!evt || evt.target.id==="inventoryModal" || evt.target.classList.contains("close-x")){
         document.getElementById("inventoryModal")?.classList.remove("show");
@@ -283,18 +331,36 @@
       box.className = `feedback ${type}`;
       box.innerHTML = `<h3>${title}</h3><div>${msg}</div><button class="primary" onclick="runFeedbackAction()">${btn}</button>`;
     }
-    function runFeedbackAction(){ if(typeof pendingAction==="function"){ const fn = pendingAction; pendingAction=null; fn(); } }
+    function runFeedbackAction(){
+      if(typeof pendingAction==="function"){
+        const fn = pendingAction;
+        pendingAction = null;
+        fn();
+      }
+    }
 
     function goMainFromSidebar(){ renderMainPage(); }
-    function nextStep(){ step++; attempts=0; selected=null; matches=0; interactionLocked=false; render(); }
+
+    function nextStep(){
+      step++;
+      attempts=0;
+      selected=null;
+      matches=0;
+      interactionLocked=false;
+      render();
+    }
 
     function saveGame(){
-      const state = {mode,currentLesson,step,attempts,collectedConcepts,lessonCompleted,selected,matches,interactionLocked,flashState};
-      localStorage.setItem("gi_physio_u2_v1", JSON.stringify(state));
+      const state = {
+        mode,currentLesson,step,attempts,collectedConcepts,lessonCompleted,
+        selected,matches,interactionLocked,flashState
+      };
+      localStorage.setItem("gi_physio_u2_v2", JSON.stringify(state));
       alert("Game saved!");
     }
+
     function loadGame(){
-      const raw = localStorage.getItem("gi_physio_u2_v1");
+      const raw = localStorage.getItem("gi_physio_u2_v2");
       if(!raw){ alert("No saved game found."); return; }
       try{
         const s = JSON.parse(raw);
@@ -310,18 +376,23 @@
         flashState = s.flashState ?? null;
         render();
         alert("Game loaded!");
-      }catch(e){ alert("Failed to load save."); }
+      }catch(e){
+        alert("Failed to load save.");
+      }
     }
 
     function renderMainPage(){
-      mode="main"; currentLesson=null; step=0; flashState=null;
+      mode="main";
+      currentLesson=null;
+      step=0;
+      flashState=null;
       renderLayout(`
         <div class="card roadmap">
           <div class="unit-node">Unit 2</div>
           <div class="lesson-row">
             <button class="lesson-node" onclick="startLesson(1)">Lesson 1 <small>${lessonCompleted[1]?"Completed":"Open"}</small></button>
             <button class="lesson-node" onclick="startLesson(2)">Lesson 2 <small>${lessonCompleted[2]?"Completed":"Open"}</small></button>
-            <button class="lesson-node locked">Lesson 3 <small>Coming soon</small></button>
+            <button class="lesson-node" onclick="startLesson(3)">Lesson 3 <small>${lessonCompleted[3]?"Completed":"Open"}</small></button>
             <button class="lesson-node locked">Lesson 4 <small>Coming soon</small></button>
           </div>
         </div>
@@ -329,8 +400,14 @@
     }
 
     function startLesson(n){
-      mode="lesson"; currentLesson=n; step=1; attempts=0;
-      selected=null; matches=0; interactionLocked=false; flashState=null;
+      mode="lesson";
+      currentLesson=n;
+      step=1;
+      attempts=0;
+      selected=null;
+      matches=0;
+      interactionLocked=false;
+      flashState=null;
       render();
     }
 
@@ -439,7 +516,6 @@
 
     function l2Check1(){
       selected=null; matches=0; interactionLocked=false;
-
       const left = shuffle([
         {id:"p", text:"Peristalsis"},
         {id:"s", text:"Segmentation"},
@@ -450,7 +526,6 @@
         {id:"s", text:"Mix without net forward propulsion"},
         {id:"t", text:"Steady squeeze of sphincter until timing is right"}
       ]);
-
       renderLayout(`
         <div class="card">
           <h2 class="check-title">Check 1</h2>
@@ -487,14 +562,217 @@
           showFeedback("correct","✅ Correct","<p>Nice. You got all 3.</p>","Continue",()=>nextStep());
         }
       }else{
-        attempts++; interactionLocked=true;
-        left.classList.add("wrong"); card.classList.add("wrong");
+        attempts++;
+        interactionLocked=true;
+        left.classList.add("wrong");
+        card.classList.add("wrong");
         if(attempts===1){
           showFeedback("wrong","❌ Not quite","<p>That pair is incorrect.</p>","Try again",()=>render());
         }else{
           showFeedback("wrong","❌ Not quite","<p>Peristalsis = push forward; Segmentation = mix; Tonic contraction = sphincter steady squeeze.</p>","Continue",()=>nextStep());
         }
       }
+    }
+
+    // -------- Lesson 3 --------
+    function l3Fact1(){
+      renderLayout(`
+        <div class="card">
+          <h2 class="check-title">Concept explanation: Different regions of GI tract, same sets of movement</h2>
+          <ul>
+            <li>Core idea: bolus arrives at LES, LES needs to relax so that bolus can get into the stomach</li>
+            <li>To do so, NO and VIP from myenteric neurons causes relaxation of smooth muscles.</li>
+          </ul>
+          <button class="primary submit-bar" onclick="nextStep()">Continue</button>
+        </div>
+      `);
+    }
+
+    function l3Check1(){
+      renderLayout(`
+        <div class="card">
+          <h2 class="check-title">Check 1</h2>
+          <p>If neurons that produce NO and VIP are lost, LES fail to relax, what happen?</p>
+          <button class="option" onclick="l3SubmitCheck1('A')">A. bolus back up in the esophagus</button>
+          <button class="option" onclick="l3SubmitCheck1('B')">B. bolus enters stomach at higher rate</button>
+          <div id="feedback" class="feedback"></div>
+        </div>
+      `);
+    }
+
+    function l3SubmitCheck1(choice){
+      if(choice==="A"){
+        showFeedback("correct","✅ Correct",
+          `<p>without NO and VIP to relax the smooth muscle, LES fail to relax, and bolus back up in the esophagus (a condition called achalasia)</p>
+           <p>Certain autoimmune disease or parasite can destroy these neurons. In Chagas disease, the parasite Trypanosoma cruzi destroys these neurons in the myenteric plexus, causing secondary achalasia.</p>`,
+          "Continue",()=>nextStep());
+      }else{
+        attempts++;
+        if(attempts===1){
+          showFeedback("wrong","❌ Not quite","<p>Try again.</p>","Try again",()=>render());
+        }else{
+          showFeedback("wrong","❌ Not quite",
+            `<p>without NO and VIP to relax the smooth muscle, LES fail to relax, and bolus back up in the esophagus (a condition called achalasia).</p>`,
+            "Continue",()=>nextStep());
+        }
+      }
+    }
+
+    function l3Fact2(){
+      renderLayout(`
+        <div class="card">
+          <h2 class="check-title">Concept explanation: Stomach stores and digests</h2>
+          <ul>
+            <li>Core idea: Stomach stores and digests, but the more solid bolus is no good.</li>
+            <li>To store, when bolus enters the stomach, it has to relax like a compliant bag--this is receptive relaxation (relax upon receiving food)—stomach distension stimulates this reflex.</li>
+            <li>Bolus mixes with digestive juice and get liquefied into chyme.</li>
+            <li>Stomach uses strong peristalsis to slam it against a closed pyloric sphincter, crushing the solid--this is grinding</li>
+            <li>smaller chunk can squirt through the pyloric sphincter</li>
+            <li>Larger chunk bounce backward to get slammed and mixed with gastric juice, again and again.</li>
+          </ul>
+          <button class="primary submit-bar" onclick="nextStep()">Continue</button>
+        </div>
+      `);
+    }
+
+    function l3Fact3(){
+      renderLayout(`
+        <div class="card">
+          <h2 class="check-title">Concept explanation: Gastric emptying speed</h2>
+          <ul>
+            <li>Core idea: how fast should gastric emptying (release of chyme into duodenum) be?</li>
+            <li>It depends on how acidic and how fatty</li>
+            <li>Needs to neutralize the acidity for optimal pH for digestion, needs to emulsify fat for optimal digestion</li>
+            <li>Use negative feedback—duodenum tells stomach to stop</li>
+            <li>Stretching of duodenum, acidity, hypertonicity quickly slows down gastric emptying</li>
+            <li>Acidity and fats causes release of enterogastrone (e.g. secretin, CCK, <b>GLP-1</b>) into the blood, to also also down gastric emptying.</li>
+          </ul>
+          <button class="primary submit-bar" onclick="nextStep()">Continue</button>
+        </div>
+      `);
+    }
+
+    function l3Check2(){
+      renderLayout(`
+        <div class="card">
+          <h2 class="check-title">Check 2</h2>
+          <p>In severe diabetes, vagus nerve to the stomach may be damaged. What happens to the solid food inside the stomach?</p>
+          <button class="option" onclick="l3SubmitCheck2('A')">A. Dump rapidly into the duodenum</button>
+          <button class="option" onclick="l3SubmitCheck2('B')">B. Stay in the stomach for a longer time</button>
+          <div id="feedback" class="feedback"></div>
+        </div>
+      `);
+    }
+
+    function l3SubmitCheck2(choice){
+      if(choice==="B"){
+        showFeedback("correct","✅ Correct",
+          `<p>stimulation by vagus nerve and coordinated movement controlled by ICCS are needed for motility; if damaged, the motility (grinding and retropulsion) becomes too weak to liquefy the solid chunks and push them past the pyloric sphincter, causing gastroparesis—where gastric emptying is abnormally slow, causing feeling of fullness, bloating, and even vomiting of undigested food.</p>`,
+          "Continue",()=>nextStep());
+      }else{
+        attempts++;
+        if(attempts===1){
+          showFeedback("wrong","❌ Not quite","<p>Try again.</p>","Try again",()=>render());
+        }else{
+          showFeedback("wrong","❌ Not quite","<p>Correct answer: B. Stay in the stomach for a longer time.</p>","Continue",()=>nextStep());
+        }
+      }
+    }
+
+    function l3Check3(){
+      renderLayout(`
+        <div class="card">
+          <h2 class="check-title">Check 3</h2>
+          <p>Surgeons and anesthesiologists now routinely ask patients before surgery if they are taking a <b>GLP-1 agonist</b> for weight loss. Based on what you just learned, what are they worried about?</p>
+          <button class="option" onclick="l3SubmitCheck3('A')">A. Food dumps rapidly into the duodenum</button>
+          <button class="option" onclick="l3SubmitCheck3('B')">B. Food stays in the stomach for a longer time</button>
+          <div id="feedback" class="feedback"></div>
+        </div>
+      `);
+    }
+
+    function l3SubmitCheck3(choice){
+      if(choice==="B"){
+        showFeedback("correct","✅ Correct",
+          `<p>GLP-1 agonist slows down gastric emptying. Even after pre-op fasting, residual food can remain in the stomach. Under general anesthesia, the LES relaxes and protective airway reflexes are suppressed—creating a serious risk that the stomach contents regurgitate and enter the lungs (aspiration)</p>`,
+          "Continue",()=>nextStep());
+      }else{
+        attempts++;
+        if(attempts===1){
+          showFeedback("wrong","❌ Not quite","<p>Try again.</p>","Try again",()=>render());
+        }else{
+          showFeedback("wrong","❌ Not quite","<p>Correct answer: B. Food stays in the stomach for a longer time.</p>","Continue",()=>nextStep());
+        }
+      }
+    }
+
+    function l3Fact4(){
+      renderLayout(`
+        <div class="card">
+          <h2 class="check-title">Concept explanation: Small intestine digest and absorb</h2>
+          <ul>
+            <li>Core idea: Small intestine digest and absorb</li>
+            <li>Use segmentation to mix the chyme with bile juice and pancreatic juice, and against the villi.</li>
+            <li>Use slow peristalsis to move the chyme forward slowly</li>
+          </ul>
+          <button class="primary submit-bar" onclick="nextStep()">Continue</button>
+        </div>
+      `);
+    }
+
+    function l3Fact5(){
+      renderLayout(`
+        <div class="card">
+          <h2 class="check-title">Concept explanation: Interdigestive housekeeping in small intestine</h2>
+          <ul>
+            <li>Core idea: in between meal, we want to clear the intestine so that undigested, unabsorbed substances are pushed toward the anus</li>
+            <li>Use motilin to trigger migrating motor complex--basically a strong peristalsis during fasting to push toward ileum, once every 2 hours</li>
+            <li>If MMC is absent, residual bacteria may grow in small intestine.</li>
+          </ul>
+          <button class="primary submit-bar" onclick="nextStep()">Continue</button>
+        </div>
+      `);
+    }
+
+    function l3Check4(){
+      renderLayout(`
+        <div class="card">
+          <h2 class="check-title">Check 4</h2>
+          <p>A person snacks continuously every 30 minutes all day long. What happens to the Migrating Motor Complex?</p>
+          <button class="option" onclick="l3SubmitCheck4('A')">A. fire continuously to clear the snacks</button>
+          <button class="option" onclick="l3SubmitCheck4('B')">B. got shuts off</button>
+          <div id="feedback" class="feedback"></div>
+        </div>
+      `);
+    }
+
+    function l3SubmitCheck4(choice){
+      if(choice==="B"){
+        showFeedback("correct","✅ Correct","<p>Logically, motilin needed for MMC is released in fasting state. So feeding suppresses motilin, and therefore no MMC.</p>","Continue",()=>nextStep());
+      }else{
+        attempts++;
+        if(attempts===1){
+          showFeedback("wrong","❌ Not quite","<p>Try again.</p>","Try again",()=>render());
+        }else{
+          showFeedback("wrong","❌ Not quite","<p>Correct answer: B. got shuts off.</p>","Continue",()=>nextStep());
+        }
+      }
+    }
+
+    function l3Fact6(){
+      renderLayout(`
+        <div class="card">
+          <h2 class="check-title">Concept explanation: Large intestine extracts water and store stool</h2>
+          <ul>
+            <li>Core idea: large intestine extracts water and store stool</li>
+            <li>Use haustration (basically a segmentation) to move back and forth to maximize water absorption</li>
+            <li>Use mass movement (basically peristalsis) to sweep the feces into rectum, 1-3 times a day</li>
+            <li>Once rectum pressure is high enough, it triggers defecation--use NO/VIP to relax internal anal sphincter.</li>
+            <li>But if not a convenient time, keep the external anal sphincter contracted!</li>
+          </ul>
+          <button class="primary submit-bar" onclick="nextStep()">Continue</button>
+        </div>
+      `);
     }
 
     // ----- Quick Fire -----
@@ -511,7 +789,7 @@
     }
 
     function initFlashForLesson(){
-      const base = currentLesson===1 ? [...L1_FLASH] : [...L2_FLASH];
+      const base = currentLesson===1 ? [...L1_FLASH] : currentLesson===2 ? [...L2_FLASH] : [...L3_FLASH];
       flashState = {phase:"base",deck:[...base],idx:0,wrong:[]};
     }
 
@@ -552,7 +830,6 @@
       const card = flashState.deck[flashState.idx];
       const user = document.getElementById("flashInput").value;
       const ok = inAnswers(user, card.answers);
-
       const back = document.getElementById("flashBack");
       const inner = document.getElementById("flashInner");
 
@@ -568,14 +845,22 @@
     }
 
     function continueFlash(){ flashState.idx++; quickFireStep(); }
+
     function endQuickFire(){
       if(flashState.phase==="base"){
-        if(flashState.wrong.length){ flashState.phase="reviewIntro"; quickFireStep(); }
-        else { flashState=null; nextStep(); }
+        if(flashState.wrong.length){
+          flashState.phase="reviewIntro";
+          quickFireStep();
+        }else{
+          flashState=null;
+          nextStep();
+        }
       }else{
-        flashState=null; nextStep();
+        flashState=null;
+        nextStep();
       }
     }
+
     function startReviewRound(){
       flashState.phase="review";
       flashState.deck=[...flashState.wrong];
@@ -587,6 +872,7 @@
     function getCurrentLessonConcepts(){
       if(currentLesson===1) return L1_CONCEPTS;
       if(currentLesson===2) return L2_CONCEPTS;
+      if(currentLesson===3) return L3_CONCEPTS;
       return [];
     }
 
@@ -650,6 +936,23 @@
         if(step===6) return quickFireStep();
         if(step===7) return conceptsScreen();
         if(step===8) return celebrationScreen();
+      }
+
+      if(currentLesson===3){
+        if(step===1) return l3Fact1();
+        if(step===2) return l3Check1();
+        if(step===3) return l3Fact2();
+        if(step===4) return l3Fact3();
+        if(step===5) return l3Check2();
+        if(step===6) return l3Check3();
+        if(step===7) return l3Fact4();
+        if(step===8) return l3Fact5();
+        if(step===9) return l3Check4();
+        if(step===10) return l3Fact6();
+        if(step===11) return quickFireIntro();
+        if(step===12) return quickFireStep();
+        if(step===13) return conceptsScreen();
+        if(step===14) return celebrationScreen();
       }
 
       renderMainPage();
