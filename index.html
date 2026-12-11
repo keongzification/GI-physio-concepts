@@ -141,6 +141,7 @@
     .close-x{position:absolute;right:14px;top:10px;font-size:30px;line-height:1;cursor:pointer;color:#333;font-weight:700;}
     .modal-content h3{margin:0 0 12px;font-size:28px;color:#000;}
     .modal-content li{font-size:22px;color:var(--darkBlue);margin:8px 0;}
+    .modal-content p{font-size:22px;color:var(--darkBlue);}
 
     .celebration{min-height:520px;display:flex;align-items:center;justify-content:center;text-align:center;}
     .trophy{font-size:180px;line-height:1;}
@@ -169,8 +170,15 @@
     let selected = null, matches = 0, interactionLocked = false;
     let flashState = null;
 
-    // Lesson 4 local branch state
-    let l4State = { stage: "prompt" }; // prompt | aFollowup
+    // lesson 4 state
+    let l4State = {
+      case1Stage: "prompt", // prompt | A_follow
+      case2Stage: "prompt", // prompt | B_follow
+      case3Stage: "prompt"  // prompt | C_follow
+    };
+
+    // info popup callback
+    let infoContinueAction = null;
 
     let collectedConcepts = [];
     let lessonCompleted = {1:false,2:false,3:false,4:false};
@@ -229,7 +237,7 @@
       if(lesson===1) return 5 + L1_FLASH.length; // 4 pages + concepts + qf cards
       if(lesson===2) return 5 + L2_FLASH.length; // 4 pages + concepts + qf cards
       if(lesson===3) return 11 + L3_FLASH.length; // 10 pages + concepts + qf cards
-      if(lesson===4) return 2; // intro + case 1
+      if(lesson===4) return 4; // intro + case1 + case2 + case3
       return 1;
     }
 
@@ -255,8 +263,8 @@
       }
 
       if(currentLesson===4){
-        if(step<=2) return step;
-        if(step===3) return lessonTotalProgress(4);
+        if(step<=4) return step;
+        if(step===5) return lessonTotalProgress(4);
       }
 
       return 0;
@@ -268,7 +276,7 @@
         (currentLesson===1 && (step===5 || step===8)) ||
         (currentLesson===2 && (step===5 || step===8)) ||
         (currentLesson===3 && (step===11 || step===14)) ||
-        (currentLesson===4 && step===3)
+        (currentLesson===4 && step===5)
       ) return false;
       return true;
     }
@@ -301,10 +309,19 @@
             ${mainHtml}
           </main>
         </div>
+
         <div id="inventoryModal" class="modal" onclick="closeInventoryModal(event)">
           <div class="modal-content" onclick="event.stopPropagation()">
             <div class="close-x" onclick="closeInventoryModal()">×</div>
             <div id="inventoryModalBody"></div>
+          </div>
+        </div>
+
+        <div id="infoModal" class="modal" onclick="closeInfoModal(event)">
+          <div class="modal-content" onclick="event.stopPropagation()">
+            <h3>Message</h3>
+            <p id="infoModalText"></p>
+            <button class="primary submit-bar" onclick="continueInfoModal()">Continue</button>
           </div>
         </div>
       `;
@@ -331,6 +348,26 @@
     function closeInventoryModal(evt){
       if(!evt || evt.target.id==="inventoryModal" || evt.target.classList.contains("close-x")){
         document.getElementById("inventoryModal")?.classList.remove("show");
+      }
+    }
+
+    function openInfoModal(msg, onContinue){
+      infoContinueAction = onContinue || null;
+      const box = document.getElementById("infoModalText");
+      if(box) box.innerHTML = msg;
+      document.getElementById("infoModal")?.classList.add("show");
+    }
+    function closeInfoModal(evt){
+      if(!evt || evt.target.id==="infoModal"){
+        document.getElementById("infoModal")?.classList.remove("show");
+      }
+    }
+    function continueInfoModal(){
+      document.getElementById("infoModal")?.classList.remove("show");
+      if(typeof infoContinueAction==="function"){
+        const fn = infoContinueAction;
+        infoContinueAction = null;
+        fn();
       }
     }
 
@@ -384,7 +421,7 @@
         matches = s.matches ?? 0;
         interactionLocked = !!s.interactionLocked;
         flashState = s.flashState ?? null;
-        l4State = s.l4State || {stage:"prompt"};
+        l4State = s.l4State || {case1Stage:"prompt",case2Stage:"prompt",case3Stage:"prompt"};
         render();
         alert("Game loaded!");
       }catch(e){
@@ -419,9 +456,11 @@
       matches=0;
       interactionLocked=false;
       flashState=null;
+
       if(n===4){
-        l4State = {stage:"prompt"};
+        l4State = {case1Stage:"prompt",case2Stage:"prompt",case3Stage:"prompt"};
       }
+
       render();
     }
 
@@ -808,23 +847,23 @@
       `);
     }
 
+    // Case 1
     function l4Case1(){
-      if(l4State.stage==="prompt"){
+      if(l4State.case1Stage==="prompt"){
         renderLayout(`
           <div class="card">
             <h2 class="check-title">Case 1</h2>
             <p>A man underwent surgical removal of a damaged segment of the jejunum, and the two remaining ends are re-anastomosed. A few days later, he has abdominal bloating and vomiting. Real time imaging and ultrasound show the intestine is completely open, i.e. there is no physical blockage or scar tissue that is closing it off, and the bowel wall just is still actively contracting. Yet, chyme is piled up just beyond the re-anastomosed site.</p>
             <p><b>What is your impression of the problem?</b></p>
-            <button class="option" onclick="l4PickMain('A')">A. something wrong with the electrical activity in the GI tract</button>
-            <button class="option" onclick="l4PickMain('B')">B. something wrong with the enteric neurons/neurotransmitters</button>
-            <button class="option" onclick="l4PickMain('C')">C. something wrong with the reflex control of the GI tract</button>
+            <button class="option" onclick="l4Case1PickMain('A')">A. something wrong with the electrical activity in the GI tract</button>
+            <button class="option" onclick="l4Case1PickMain('B')">B. something wrong with the enteric neurons/neurotransmitters</button>
+            <button class="option" onclick="l4Case1PickMain('C')">C. something wrong with the reflex control of the GI tract</button>
             <div id="feedback" class="feedback"></div>
           </div>
         `);
         return;
       }
 
-      // stage: aFollowup
       renderLayout(`
         <div class="card">
           <h2 class="check-title">Case 1</h2>
@@ -832,21 +871,20 @@
           <p>We know that different parts of the GI tract have different frequency of contractions because it depends on the ICCs present in that region. But normally, the faster upstream ICCs drive the slower downstream ICCs, so that the motility is well-coordinated (just like the heart, where the heart rate normally follows the SA node, rather than the AV node).</p>
           <p>Since we cannot re-anastomose the gap junctions, the proximal and distal parts at the re-anastomosis site become uncoordinated.</p>
           <p><b>Now, pinpoint the exactly what happen:</b></p>
-          <button class="option" onclick="l4PickA('A1')">A1. Maximum frequency of contraction decreases</button>
-          <button class="option" onclick="l4PickA('A2')">A2. Maximum frequency of contraction increases</button>
+          <button class="option" onclick="l4Case1PickA('A1')">A1. Maximum frequency of contraction decreases</button>
+          <button class="option" onclick="l4Case1PickA('A2')">A2. Maximum frequency of contraction increases</button>
           <div id="feedback" class="feedback"></div>
         </div>
       `);
     }
 
-    function l4PickMain(choice){
+    function l4Case1PickMain(choice){
       if(choice==="A"){
-        l4State.stage="aFollowup";
+        l4State.case1Stage="A_follow";
         attempts=0;
         render();
         return;
       }
-
       if(choice==="B"){
         showFeedback(
           "wrong",
@@ -855,11 +893,10 @@
            <p><b>If</b> the problem is with the neurons that produce ACh/Substance P or NO/VIP, or with the neurotransmitters themselves, <b>then</b> the smooth muscle wouldn't be able to contract or relax properly. But real time imaging shows that the bowel is still actively contracting.</p>
            <p>[return to the prompt and make new choices]</p>`,
           "Back to prompt",
-          ()=>{ l4State.stage="prompt"; render(); }
+          ()=>{ l4State.case1Stage="prompt"; render(); }
         );
         return;
       }
-
       if(choice==="C"){
         showFeedback(
           "wrong",
@@ -868,19 +905,24 @@
            <p>If the problem is with reflex control, then the problem should affect the entire region and even the sphincter, not right at the re-anastomosed site.</p>
            <p>[return to the prompt and make new choices]</p>`,
           "Back to prompt",
-          ()=>{ l4State.stage="prompt"; render(); }
+          ()=>{ l4State.case1Stage="prompt"; render(); }
         );
       }
     }
 
-    function l4PickA(choice){
+    function l4Case1PickA(choice){
       if(choice==="A1"){
         showFeedback(
           "correct",
           "✅ Correct",
           `<p>The chyme reaches the re-anastomosis site at a faster rate. But beyond that site, it is propelled forward at a slower rate--this is functional obstruction!</p>`,
           "Continue to next prompt",
-          ()=>nextStep()
+          ()=>{
+            openInfoModal(
+              "For the subsequent problem-solving, use the ‘If…then…’ statement to help you navigate through the reasoning process.",
+              ()=>nextStep()
+            );
+          }
         );
       }else{
         attempts++;
@@ -893,22 +935,179 @@
             `<p>Best answer is A1: Maximum frequency of contraction decreases.</p>
              <p>The chyme reaches the re-anastomosis site at a faster rate. But beyond that site, it is propelled forward at a slower rate--this is functional obstruction!</p>`,
             "Continue to next prompt",
-            ()=>nextStep()
+            ()=>{
+              openInfoModal(
+                "For the subsequent problem-solving, use the ‘If…then…’ statement to help you navigate through the reasoning process.",
+                ()=>nextStep()
+              );
+            }
           );
         }
       }
     }
 
-    function l4NextPromptPlaceholder(){
-      lessonCompleted[4] = true;
+    // Case 2
+    function l4Case2(){
+      if(l4State.case2Stage==="prompt"){
+        renderLayout(`
+          <div class="card">
+            <h2 class="check-title">Case 2</h2>
+            <p>A woman complains that she feels like solid food, and increasingly even liquids, get stuck in the middle of her chest after swallowing. A real-time imaging shows that her LES is tightly closed when a bolus arrive. There is no tumor or scar that narrows the esophagus.</p>
+            <p><b>What is your impression of the problem?</b></p>
+            <button class="option" onclick="l4Case2PickMain('A')">A. Something wrong with the electrical activity in the GI tract</button>
+            <button class="option" onclick="l4Case2PickMain('B')">B. Something wrong with the enteric neurons or neurotransmitters</button>
+            <button class="option" onclick="l4Case2PickMain('C')">C. Something wrong with the reflex control of the GI tract</button>
+            <div id="feedback" class="feedback"></div>
+          </div>
+        `);
+        return;
+      }
+
       renderLayout(`
-        <div class="card center">
-          <h2 class="check-title">Case 1 complete</h2>
-          <p>[continue to next prompt]</p>
-          <p>Next Lesson 4 case can be added in the next update.</p>
-          <button class="primary" onclick="renderMainPage()">Back to Main Page</button>
+        <div class="card">
+          <h2 class="check-title">Case 2</h2>
+          <p>LES is 'ahead' of bolus, so when bolus arrives, LES should be triggered to relax. Since bolus reaches the LES without a problem, that means the mechanism that relaxes LES is missing.</p>
+          <p><b>Which specific neurotransmitter signal is missing at the LES?</b></p>
+          <button class="option" onclick="l4Case2PickB('B1')">B1. ACh and substance P</button>
+          <button class="option" onclick="l4Case2PickB('B2')">B2. NO and VIP</button>
+          <div id="feedback" class="feedback"></div>
         </div>
       `);
+    }
+
+    function l4Case2PickMain(choice){
+      if(choice==="A"){
+        showFeedback(
+          "wrong",
+          "❌ Not quite",
+          `<p>You think it is a problem with the electrical activity in the GI tract. Let's test this with an 'If...then...' statement:</p>
+           <p>If the problem were with electrical activity in the GI tract, then you would expect a change in the rhythm or frequency of contractions, rather than just a sphincter that refuses to open when a bolus arrives.</p>`,
+          "Back to prompt",
+          ()=>{ l4State.case2Stage="prompt"; render(); }
+        );
+        return;
+      }
+
+      if(choice==="C"){
+        showFeedback(
+          "wrong",
+          "❌ Not quite",
+          `<p>You think it is a problem with the reflex or hormonal control of the GI tract. Let's test this with an 'If...then...' statement:</p>
+           <p>If the problem were with reflex control, then the food wouldn't make it all the way down to the bottom of esophagus. She was able to swallow, and the swallowing reflex should automatically trigger peristalsis that push the food all the way down. That means the problem is with the LES being incapable of relaxation. So, we can localize the problem to the LES itself.</p>`,
+          "Back to prompt",
+          ()=>{ l4State.case2Stage="prompt"; render(); }
+        );
+        return;
+      }
+
+      if(choice==="B"){
+        l4State.case2Stage="B_follow";
+        attempts=0;
+        render();
+      }
+    }
+
+    function l4Case2PickB(choice){
+      if(choice==="B2"){
+        showFeedback(
+          "correct",
+          "✅ Correct",
+          `<p>This is a case of achalasia. Loss of neurons that release NO/VIP prevents relaxation of smooth muscles. In this case, LES fails to relax to allow bolus to enter into the stomach, causing it to back up into the esophagus--a functional obstruction.</p>`,
+          "Continue to Case 3",
+          ()=>nextStep()
+        );
+      }else{
+        showFeedback(
+          "wrong",
+          "❌ Not quite",
+          `<p>ACh/Substance P are excitatory signals. Here the missing signal is inhibitory relaxation at LES.</p>`,
+          "Try again",
+          ()=>render()
+        );
+      }
+    }
+
+    // Case 3
+    function l4Case3(){
+      if(l4State.case3Stage==="prompt"){
+        renderLayout(`
+          <div class="card">
+            <h2 class="check-title">Case 3</h2>
+            <p>A man recently started taking a weekly injection for weight management. Since starting the medication, he feels uncomfortably full and nauseous after eating just a few bites of a meal. A gastric emptying study is ordered at the Nuclear Medicine Department and shows that the test meal stays in his stomach much longer than normal. However, there is no physical blockage at the pyloric sphincter.</p>
+            <p><b>What is your impression of the problem?</b></p>
+            <button class="option" onclick="l4Case3PickMain('A')">A. Something wrong with the electrical activity in the GI tract</button>
+            <button class="option" onclick="l4Case3PickMain('B')">B. Something wrong with the enteric neurons or neurotransmitters</button>
+            <button class="option" onclick="l4Case3PickMain('C')">C. Something wrong with the reflex control of the GI tract</button>
+            <div id="feedback" class="feedback"></div>
+          </div>
+        `);
+        return;
+      }
+
+      renderLayout(`
+        <div class="card">
+          <h2 class="check-title">Case 3</h2>
+          <p><b>Good call.</b> Recall the concept about gastric emptying: the stomach slows down to give the duodenum time to neutralize acid and emulsify fat. This is achieved by intestinal feedback: low duodenal pH, high fat, and nutrients trigger enterogastrones—<b>secretin, CCK, and GLP-1</b>—to slow down gastric emptying.</p>
+          <p>Modern weekly weight-management injections (such as semaglutide) are <b>GLP-1 receptor agonists</b>—meaning they mimic and amplify this exact <b>GLP-1</b> feedback brake.</p>
+          <p><b>Based on what you learned in Lesson 3, how does amplifying this GLP-1 feedback brake slow down gastric emptying?</b></p>
+          <button class="option" onclick="l4Case3PickC('C1')"><b>C1.</b> It weakens antral grinding contractions and keeps the pyloric sphincter tighter, holding food in the stomach longer.</button>
+          <button class="option" onclick="l4Case3PickC('C2')"><b>C2.</b> It relaxes the pyloric sphincter wide open while stopping all peristalsis in the duodenum, causing food to pool in the stomach.</button>
+          <div id="feedback" class="feedback"></div>
+        </div>
+      `);
+    }
+
+    function l4Case3PickMain(choice){
+      if(choice==="A"){
+        showFeedback(
+          "wrong",
+          "❌ Not quite",
+          `<p>You think it is a problem with the electrical activity in the GI tract. Let's test this with an 'If...then...' statement:</p>
+           <p>If the problem were caused by the drugs disrupting the electrical activity (ICCs, slow wave, gap junctions etc), then the contraction rhythm of the entire GI tract would be disrupted or become uncoordinated, not just the stomach slowing down its emptying.</p>
+           <p>In this case, the medication is simply 'telling' the stomach to hold food back longer after a meal.</p>`,
+          "Back to prompt",
+          ()=>{ l4State.case3Stage="prompt"; render(); }
+        );
+        return;
+      }
+
+      if(choice==="B"){
+        showFeedback(
+          "wrong",
+          "❌ Not quite",
+          `<p>You think it is a problem with the enteric neurons or neurotransmitters. Let's test this with an <b>'If...then...'</b> statement:</p>
+           <p><b>If</b> the problem were caused by the drug damaging enteric neurons or blocking neurotransmitters (<b>ACh/Substance P</b> or <b>NO/VIP</b>), <b>then</b> smooth muscle along the GI tract would lose its ability to squeeze or relax properly—causing widespread paralysis or a sphincter locked shut, rather than simply telling the stomach to hold food back longer after a meal.</p>`,
+          "Back to prompt",
+          ()=>{ l4State.case3Stage="prompt"; render(); }
+        );
+        return;
+      }
+
+      if(choice==="C"){
+        l4State.case3Stage="C_follow";
+        attempts=0;
+        render();
+      }
+    }
+
+    function l4Case3PickC(choice){
+      if(choice==="C1"){
+        showFeedback(
+          "correct",
+          "✅ Correct",
+          `<p>Exactly. Amplifying GLP-1 feedback weakens antral grinding and tightens pyloric outflow, so food is retained longer in the stomach, causing early satiety and nausea.</p>`,
+          "Finish Lesson 4",
+          ()=>nextStep()
+        );
+      }else{
+        showFeedback(
+          "wrong",
+          "❌ Not quite",
+          `<p>Think about the gate: if the pyloric sphincter relaxed wide open, food would dump rapidly into the duodenum—the exact opposite of delayed gastric emptying. Try again.</p>`,
+          "Try again",
+          ()=>render()
+        );
+      }
     }
 
     // ----- Quick Fire -----
@@ -1094,7 +1293,9 @@
       if(currentLesson===4){
         if(step===1) return l4Intro();
         if(step===2) return l4Case1();
-        if(step===3) return l4NextPromptPlaceholder();
+        if(step===3) return l4Case2();
+        if(step===4) return l4Case3();
+        if(step===5) return celebrationScreen();
       }
 
       renderMainPage();
