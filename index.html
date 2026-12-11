@@ -169,6 +169,9 @@
     let selected = null, matches = 0, interactionLocked = false;
     let flashState = null;
 
+    // Lesson 4 local branch state
+    let l4State = { stage: "prompt" }; // prompt | aFollowup
+
     let collectedConcepts = [];
     let lessonCompleted = {1:false,2:false,3:false,4:false};
 
@@ -226,6 +229,7 @@
       if(lesson===1) return 5 + L1_FLASH.length; // 4 pages + concepts + qf cards
       if(lesson===2) return 5 + L2_FLASH.length; // 4 pages + concepts + qf cards
       if(lesson===3) return 11 + L3_FLASH.length; // 10 pages + concepts + qf cards
+      if(lesson===4) return 2; // intro + case 1
       return 1;
     }
 
@@ -250,6 +254,11 @@
         if(step===13) return lessonTotalProgress(3);
       }
 
+      if(currentLesson===4){
+        if(step<=2) return step;
+        if(step===3) return lessonTotalProgress(4);
+      }
+
       return 0;
     }
 
@@ -258,7 +267,8 @@
       if(
         (currentLesson===1 && (step===5 || step===8)) ||
         (currentLesson===2 && (step===5 || step===8)) ||
-        (currentLesson===3 && (step===11 || step===14))
+        (currentLesson===3 && (step===11 || step===14)) ||
+        (currentLesson===4 && step===3)
       ) return false;
       return true;
     }
@@ -353,7 +363,7 @@
     function saveGame(){
       const state = {
         mode,currentLesson,step,attempts,collectedConcepts,lessonCompleted,
-        selected,matches,interactionLocked,flashState
+        selected,matches,interactionLocked,flashState,l4State
       };
       localStorage.setItem("gi_physio_u2_v2", JSON.stringify(state));
       alert("Game saved!");
@@ -374,6 +384,7 @@
         matches = s.matches ?? 0;
         interactionLocked = !!s.interactionLocked;
         flashState = s.flashState ?? null;
+        l4State = s.l4State || {stage:"prompt"};
         render();
         alert("Game loaded!");
       }catch(e){
@@ -393,7 +404,7 @@
             <button class="lesson-node" onclick="startLesson(1)">Lesson 1 <small>${lessonCompleted[1]?"Completed":"Open"}</small></button>
             <button class="lesson-node" onclick="startLesson(2)">Lesson 2 <small>${lessonCompleted[2]?"Completed":"Open"}</small></button>
             <button class="lesson-node" onclick="startLesson(3)">Lesson 3 <small>${lessonCompleted[3]?"Completed":"Open"}</small></button>
-            <button class="lesson-node locked">Lesson 4 <small>Coming soon</small></button>
+            <button class="lesson-node" onclick="startLesson(4)">Lesson 4 <small>${lessonCompleted[4]?"Completed":"Open"}</small></button>
           </div>
         </div>
       `);
@@ -408,6 +419,9 @@
       matches=0;
       interactionLocked=false;
       flashState=null;
+      if(n===4){
+        l4State = {stage:"prompt"};
+      }
       render();
     }
 
@@ -775,6 +789,128 @@
       `);
     }
 
+    // -------- Lesson 4 --------
+    function l4Intro(){
+      renderLayout(`
+        <div class="card">
+          <h2 class="check-title">Lesson 4</h2>
+          <p>Congratulation on unlocking this lesson!</p>
+          <p>For GI motility, we've covered:</p>
+          <ul>
+            <li>Lesson 1: the electrophysiology in GI tract - slow waves and spike potential</li>
+            <li>Lesson 2: the three main activities - peristalsis, segmentation, tonic contraction</li>
+            <li>Lesson 3: activities in each region - esophagus, stomach, small & large intestines</li>
+          </ul>
+          <p>When encountering a motility problem, use these to help you form a hypothesis/impression about the problem, and as algorithm to identify the problem.</p>
+          <p>Let's test your mental model about GI motility!</p>
+          <button class="primary submit-bar" onclick="nextStep()">Continue</button>
+        </div>
+      `);
+    }
+
+    function l4Case1(){
+      if(l4State.stage==="prompt"){
+        renderLayout(`
+          <div class="card">
+            <h2 class="check-title">Case 1</h2>
+            <p>A man underwent surgical removal of a damaged segment of the jejunum, and the two remaining ends are re-anastomosed. A few days later, he has abdominal bloating and vomiting. Real time imaging and ultrasound show the intestine is completely open, i.e. there is no physical blockage or scar tissue that is closing it off, and the bowel wall just is still actively contracting. Yet, chyme is piled up just beyond the re-anastomosed site.</p>
+            <p><b>What is your impression of the problem?</b></p>
+            <button class="option" onclick="l4PickMain('A')">A. something wrong with the electrical activity in the GI tract</button>
+            <button class="option" onclick="l4PickMain('B')">B. something wrong with the enteric neurons/neurotransmitters</button>
+            <button class="option" onclick="l4PickMain('C')">C. something wrong with the reflex control of the GI tract</button>
+            <div id="feedback" class="feedback"></div>
+          </div>
+        `);
+        return;
+      }
+
+      // stage: aFollowup
+      renderLayout(`
+        <div class="card">
+          <h2 class="check-title">Case 1</h2>
+          <p>Cutting through the GI tract, means cutting through the muscularis externa, which damaged two things: ICCs in that region and the gap junction--both of which are lost even after re-anastomosis.</p>
+          <p>We know that different parts of the GI tract have different frequency of contractions because it depends on the ICCs present in that region. But normally, the faster upstream ICCs drive the slower downstream ICCs, so that the motility is well-coordinated (just like the heart, where the heart rate normally follows the SA node, rather than the AV node).</p>
+          <p>Since we cannot re-anastomose the gap junctions, the proximal and distal parts at the re-anastomosis site become uncoordinated.</p>
+          <p><b>Now, pinpoint the exactly what happen:</b></p>
+          <button class="option" onclick="l4PickA('A1')">A1. Maximum frequency of contraction decreases</button>
+          <button class="option" onclick="l4PickA('A2')">A2. Maximum frequency of contraction increases</button>
+          <div id="feedback" class="feedback"></div>
+        </div>
+      `);
+    }
+
+    function l4PickMain(choice){
+      if(choice==="A"){
+        l4State.stage="aFollowup";
+        attempts=0;
+        render();
+        return;
+      }
+
+      if(choice==="B"){
+        showFeedback(
+          "wrong",
+          "❌ Not quite",
+          `<p>You think it is a problem with the enteric neurons/neurotransmitter. Let's test this with a 'If...then...' statement</p>
+           <p><b>If</b> the problem is with the neurons that produce ACh/Substance P or NO/VIP, or with the neurotransmitters themselves, <b>then</b> the smooth muscle wouldn't be able to contract or relax properly. But real time imaging shows that the bowel is still actively contracting.</p>
+           <p>[return to the prompt and make new choices]</p>`,
+          "Back to prompt",
+          ()=>{ l4State.stage="prompt"; render(); }
+        );
+        return;
+      }
+
+      if(choice==="C"){
+        showFeedback(
+          "wrong",
+          "❌ Not quite",
+          `<p>You think it is a problem with the reflex control of the GI tract. Let's test this with a 'If...then...' statement</p>
+           <p>If the problem is with reflex control, then the problem should affect the entire region and even the sphincter, not right at the re-anastomosed site.</p>
+           <p>[return to the prompt and make new choices]</p>`,
+          "Back to prompt",
+          ()=>{ l4State.stage="prompt"; render(); }
+        );
+      }
+    }
+
+    function l4PickA(choice){
+      if(choice==="A1"){
+        showFeedback(
+          "correct",
+          "✅ Correct",
+          `<p>The chyme reaches the re-anastomosis site at a faster rate. But beyond that site, it is propelled forward at a slower rate--this is functional obstruction!</p>`,
+          "Continue to next prompt",
+          ()=>nextStep()
+        );
+      }else{
+        attempts++;
+        if(attempts===1){
+          showFeedback("wrong","❌ Not quite","<p>Try again.</p>","Try again",()=>render());
+        }else{
+          showFeedback(
+            "wrong",
+            "❌ Not quite",
+            `<p>Best answer is A1: Maximum frequency of contraction decreases.</p>
+             <p>The chyme reaches the re-anastomosis site at a faster rate. But beyond that site, it is propelled forward at a slower rate--this is functional obstruction!</p>`,
+            "Continue to next prompt",
+            ()=>nextStep()
+          );
+        }
+      }
+    }
+
+    function l4NextPromptPlaceholder(){
+      lessonCompleted[4] = true;
+      renderLayout(`
+        <div class="card center">
+          <h2 class="check-title">Case 1 complete</h2>
+          <p>[continue to next prompt]</p>
+          <p>Next Lesson 4 case can be added in the next update.</p>
+          <button class="primary" onclick="renderMainPage()">Back to Main Page</button>
+        </div>
+      `);
+    }
+
     // ----- Quick Fire -----
     function quickFireIntro(){
       renderLayout(`
@@ -953,6 +1089,12 @@
         if(step===12) return quickFireStep();
         if(step===13) return conceptsScreen();
         if(step===14) return celebrationScreen();
+      }
+
+      if(currentLesson===4){
+        if(step===1) return l4Intro();
+        if(step===2) return l4Case1();
+        if(step===3) return l4NextPromptPlaceholder();
       }
 
       renderMainPage();
